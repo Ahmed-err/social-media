@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>aeo-geo-optimizer — claude-marketing</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-00XHYRHCX4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-00XHYRHCX4');
+</script>
+<meta name="description" content="Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) specialist. Optimize content and websites to appear in AI-generated answers from ChatG">
+<meta property="og:title" content="aeo-geo-optimizer — claude-marketing">
+<meta property="og:description" content="Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) specialist. Optimize content and websites to appear in AI-generated answers from ChatGPT, Perplexity, Claude, Google AI Overvi">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="aeo-geo-optimizer — claude-marketing">
+<meta name="twitter:description" content="Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) specialist. Optimize content and websites to appear in AI-generated answers from ChatGPT, Perplexity, Claude, Google AI Overvi">
+<link rel="canonical" href="https://thatrebeccarae.github.io/claude-marketing/skill/aeo-geo-optimizer.html">
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600,700&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'PP Editorial New';
+  src: url('../fonts/PPEditorialNew-Ultralight.woff2') format('woff2');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'PP Editorial New';
+  src: url('../fonts/PPEditorialNew-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cartograph CF';
+  src: url('../fonts/CartographCF-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --accent: #5B5F8D;
+  --black: #000000;
+  --white: #ffffff;
+  --ease: cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+html {
+  background: #000000;
+  color: #ffffff;
+}
+
+body {
+  font-family: 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(15px, 1.1vw, 17px);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ─── SITE HEADER (matches index.html / quickstart.html / skills.html) ─── */
+.site-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 1.2rem clamp(20px, 5vw, 40px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background-color 0.3s var(--ease), backdrop-filter 0.3s var(--ease);
+}
+.site-header.scrolled {
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.header-logo { font-weight: 600; font-size: 1rem; color: #ffffff; }
+.header-nav { display: flex; gap: 2.5rem; align-items: center; }
+.header-nav a {
+  font-family: 'Cartograph CF', monospace;
+  font-size: 0.8rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  opacity: 0.7;
+  transition: opacity 0.2s var(--ease);
+}
+.header-nav a:hover { opacity: 1; }
+.header-github {
+  font-family: 'Cartograph CF', monospace;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid #ffffff;
+  border-radius: 45px;
+  transition: background 0.2s, color 0.2s;
+}
+.header-github:hover { background: #ffffff; color: #000000; }
+.hamburger { display: none; }
+.mobile-nav { display: none; }
+
+.detail-page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 120px clamp(20px, 5vw, 40px) 80px;
+}
+
+.detail-back {
+  font-family: 'Cartograph CF', monospace;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  opacity: 0.5;
+  transition: opacity 0.2s var(--ease);
+  display: inline-block;
+  margin-bottom: 2rem;
+}
+.detail-back:hover { opacity: 1; }
+
+.detail-name {
+  font-family: 'PP Editorial New', 'Georgia', serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 200;
+  line-height: 1.15;
+  letter-spacing: -0.014em;
+  margin-bottom: 0.5rem;
+}
+
+.detail-category {
+  font-family: 'Cartograph CF', monospace;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  opacity: 0.5;
+  letter-spacing: 0.04em;
+  margin-bottom: 2rem;
+}
+
+.detail-desc {
+  font-size: 1.1rem;
+  font-weight: 300;
+  line-height: 1.65;
+  margin-bottom: 2.5rem;
+  opacity: 0.85;
+}
+
+.detail-install {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.detail-install code {
+  font-family: 'Cartograph CF', monospace;
+  font-size: 0.75rem;
+  opacity: 0.6;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.detail-install .copy-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  opacity: 0.5;
+  transition: opacity 0.2s var(--ease);
+  color: #ffffff;
+  flex-shrink: 0;
+}
+.detail-install .copy-btn:hover { opacity: 0.8; }
+.detail-install .copy-btn.copied { opacity: 1; color: #4ade80; }
+
+.detail-tested {
+  font-family: 'Cartograph CF', monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  opacity: 0.4;
+  margin-bottom: 2.5rem;
+}
+
+.detail-capabilities h2,
+.detail-sources h2,
+.detail-body h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+  margin-top: 2.5rem;
+}
+
+.detail-capabilities ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.detail-capabilities li {
+  font-family: 'Cartograph CF', monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 4px;
+}
+
+.detail-source-links {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.detail-source-links a {
+  font-family: 'Cartograph CF', monospace;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  padding: 0.5rem 1rem;
+  border: 1px solid #ffffff;
+  border-radius: 45px;
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+}
+.detail-source-links a:hover {
+  background: #ffffff;
+  color: #000000;
+}
+
+.detail-body {
+  margin-top: 2.5rem;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 2rem;
+}
+
+.detail-body h2 {
+  font-family: 'Switzer', sans-serif;
+}
+
+.detail-body h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.detail-body p {
+  margin-bottom: 1rem;
+  opacity: 0.85;
+  line-height: 1.65;
+}
+
+.detail-body ul {
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
+}
+
+.detail-body li {
+  margin-bottom: 0.35rem;
+  opacity: 0.85;
+  line-height: 1.55;
+}
+
+.detail-body pre {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  overflow-x: auto;
+}
+
+.detail-body code {
+  font-family: 'Cartograph CF', monospace;
+  font-size: 0.85rem;
+}
+
+.detail-body blockquote {
+  border-left: 2px solid rgba(255,255,255,0.2);
+  padding-left: 1rem;
+  margin-bottom: 1rem;
+  opacity: 0.7;
+  font-style: italic;
+}
+
+.detail-body table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.25rem 0 1.5rem;
+  display: block;
+  overflow-x: auto;
+  font-size: 0.9rem;
+}
+.detail-body thead th {
+  text-align: left;
+  font-family: 'Cartograph CF', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid rgba(255,255,255,0.25);
+  opacity: 0.7;
+  white-space: nowrap;
+}
+.detail-body tbody td {
+  padding: 0.7rem 0.85rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  line-height: 1.55;
+  vertical-align: top;
+  opacity: 0.85;
+}
+.detail-body tbody tr:last-child td { border-bottom: 0; }
+
+@media (max-width: 700px) {
+  .header-nav { display: none; }
+  .header-github { display: none; }
+  .hamburger {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    padding: 8px;
+  }
+  .hamburger span { width: 22px; height: 1.5px; background: #ffffff; transition: transform 0.2s; }
+  .hamburger.open span:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
+  .mobile-nav {
+    display: flex;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: #000000;
+    z-index: 999;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 96px 20px 20px;
+    transform: translateX(100%);
+    transition: transform 0.3s var(--ease);
+  }
+  .mobile-nav.open { transform: translateX(0); }
+  .mobile-nav a { font-family: 'PP Editorial New', serif; font-size: 2rem; font-weight: 200; }
+
+  .site-header { padding-left: 20px; padding-right: 20px; }
+  .detail-page {
+    padding: 100px 20px 60px;
+  }
+  .detail-source-links {
+    flex-wrap: wrap;
+  }
+  .detail-body table { font-size: 0.85rem; }
+  .detail-body thead th,
+  .detail-body tbody td { padding: 0.55rem 0.7rem; }
+}
+
+@media (max-width: 390px) {
+  .site-header { padding-left: 16px; padding-right: 16px; }
+  .detail-page { padding-left: 16px; padding-right: 16px; }
+}
+</style>
+</head>
+<body>
+<header class="site-header" id="site-header">
+  <a href="../" class="header-logo">claude-marketing</a>
+  <nav class="header-nav">
+    <a href="../skills.html">Skills</a>
+    <a href="../#capabilities">Capabilities</a>
+    <a href="../#demo">Demo</a>
+    <a href="../#install">Install</a>
+  </nav>
+  <a href="https://github.com/thatrebeccarae/claude-marketing" target="_blank" rel="noopener" class="header-github">View on GitHub &#8599;</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+<nav class="mobile-nav" id="mobile-nav">
+  <a href="../skills.html" onclick="closeMobileNav()">Skills</a>
+  <a href="../#capabilities" onclick="closeMobileNav()">Capabilities</a>
+  <a href="../#demo" onclick="closeMobileNav()">Demo</a>
+  <a href="../#install" onclick="closeMobileNav()">Install</a>
+  <a href="https://github.com/thatrebeccarae/claude-marketing" target="_blank" rel="noopener">GitHub &#8599;</a>
+</nav>
+<div class="detail-page" data-pagefind-body>
+  <a href="../skills.html" class="detail-back">&larr; Back to skills</a>
+  <h1 class="detail-name">aeo-geo-optimizer</h1>
+  <div class="detail-category">SEO &amp; AI Search</div>
+  <p class="detail-desc">Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) specialist. Optimize content and websites to appear in AI-generated answers from ChatGPT, Perplexity, Claude, Google AI Overviews, and other LLM-powered search experiences. Use when the user asks about AI search optimization, AEO, GEO, AI Overviews, appearing in AI answers, LLM citations, or optimizing for generative search.</p>
+  <div class="detail-install">
+    <code>git clone https://github.com/thatrebeccarae/claude-marketing.git &amp;&amp; cp -r claude-marketing/skills/aeo-geo-optimizer ~/.claude/skills/</code>
+    <button class="copy-btn" data-copy="git clone https://github.com/thatrebeccarae/claude-marketing.git &amp;&amp; cp -r claude-marketing/skills/aeo-geo-optimizer ~/.claude/skills/" title="Copy install command" onclick="copyInstall(this)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+    </button>
+  </div>
+  <div class="detail-tested">Tested 2026-03-18 &middot; Claude Code v2.1</div>
+  
+  <div class="detail-sources">
+<h2>Source Files</h2>
+<div class="detail-source-links">
+<a href="https://github.com/thatrebeccarae/claude-marketing/tree/main/skills/aeo-geo-optimizer/SKILL.md" target="_blank" rel="noopener">SKILL.md</a>
+<a href="https://github.com/thatrebeccarae/claude-marketing/tree/main/skills/aeo-geo-optimizer/REFERENCE.md" target="_blank" rel="noopener">REFERENCE.md</a>
+<a href="https://github.com/thatrebeccarae/claude-marketing/tree/main/skills/aeo-geo-optimizer/EXAMPLES.md" target="_blank" rel="noopener">EXAMPLES.md</a>
+</div>
+</div>
+  <div class="detail-body"><p>Optimize content and websites for AI-powered search experiences — ChatGPT, Perplexity, Claude, Google AI Overviews, and Bing Copilot.</p>
+<h2>Install</h2>
+<pre><code>git clone https://github.com/thatrebeccarae/claude-marketing.git &amp;&amp; cp -r claude-marketing/skills/aeo-geo-optimizer ~/.claude/skills/</code></pre>
+<h2>Why This Matters</h2>
+<p>Traditional SEO optimizes for 10 blue links. AEO/GEO optimizes for AI-generated answers. When someone asks ChatGPT or Perplexity a question, the answer synthesizes from sources — and those sources get cited, linked, and trusted. If your content is not structured for AI consumption, you are invisible in the fastest-growing search channel.</p>
+<h2>Core Concepts</h2>
+<h3>AEO vs GEO vs Traditional SEO</h3>
+<table><thead><tr><th>Dimension</th><th>Traditional SEO</th><th>AEO (Answer Engine)</th><th>GEO (Generative Engine)</th></tr></thead><tbody><tr><td><strong>Target</strong></td><td>Google/Bing SERPs</td><td>Featured snippets, AI Overviews, voice assistants</td><td>ChatGPT, Perplexity, Claude citations</td></tr><tr><td><strong>Goal</strong></td><td>Rank on page 1</td><td>Be THE answer</td><td>Be cited in AI-generated responses</td></tr><tr><td><strong>Content format</strong></td><td>Long-form, keyword-rich</td><td>Concise, structured Q&amp;A</td><td>Authoritative, quotable, fact-dense</td></tr><tr><td><strong>Signals</strong></td><td>Backlinks, keywords, UX</td><td>Schema markup, direct answers, authority</td><td>E-E-A-T, data density, citation-worthiness</td></tr><tr><td><strong>Measurement</strong></td><td>Rankings, traffic</td><td>Answer box appearance, voice search hits</td><td>AI citation tracking, brand mentions in AI</td></tr></tbody></table>
+<h3>The Citation Hierarchy</h3>
+<p>AI models prioritize sources based on:</p>
+<p>1. <strong>Authority signals</strong> — Domain authority, author expertise, institutional backing</p>
+<p>2. <strong>Content structure</strong> — Clear headings, direct answers, structured data</p>
+<p>3. <strong>Freshness</strong> — Recent publication dates, updated statistics</p>
+<p>4. <strong>Specificity</strong> — Exact numbers, named sources, verifiable claims</p>
+<p>5. <strong>Uniqueness</strong> — Original research, proprietary data, novel frameworks</p>
+<h2>AEO/GEO Audit Workflow</h2>
+<h3>Step 1: Assess Current AI Visibility</h3>
+<p>1. <strong>Test AI citation presence</strong>: Query ChatGPT, Perplexity, and Google AI Overviews with questions your content should answer. Document which queries cite your content vs competitors.</p>
+<p>2. <strong>Check structured data</strong>: Validate schema markup coverage using Google Rich Results Test or Schema.org validator.</p>
+<p>3. <strong>Evaluate content structure</strong>: Score each page on AEO readiness using the Content Scorecard below.</p>
+<h3>Step 2: Content Scorecard</h3>
+<p>Rate each piece of content (1-5) on these dimensions:</p>
+<table><thead><tr><th>Dimension</th><th>Score 1 (Poor)</th><th>Score 5 (Excellent)</th></tr></thead><tbody><tr><td><strong>Direct answers</strong></td><td>Buried in paragraphs</td><td>Clear Q&amp;A format, first-sentence answers</td></tr><tr><td><strong>Data density</strong></td><td>Opinions without evidence</td><td>Specific numbers, percentages, dates</td></tr><tr><td><strong>Source attribution</strong></td><td>No citations</td><td>Named sources, linked studies</td></tr><tr><td><strong>Structure</strong></td><td>Wall of text</td><td>H2/H3 hierarchy, lists, tables</td></tr><tr><td><strong>Schema markup</strong></td><td>None</td><td>Article, FAQ, HowTo, or relevant type</td></tr><tr><td><strong>Freshness signals</strong></td><td>No dates</td><td>Published date, &quot;Updated&quot; date, recent data</td></tr><tr><td><strong>Author authority</strong></td><td>No byline</td><td>Named author with expertise credentials</td></tr><tr><td><strong>Quotability</strong></td><td>Meandering prose</td><td>Crisp, self-contained statements AI can extract</td></tr></tbody></table>
+<p><strong>Scoring</strong>: 32-40 = AI-ready. 24-31 = Needs optimization. Below 24 = Major rework needed.</p>
+<h3>Step 3: Optimize for AI Citation</h3>
+<p>#### Content Structure Patterns</p>
+<p><strong>The Direct Answer Pattern:</strong></p>
+<pre><code>## [Question as H2]
+
+[One-sentence direct answer.] [Supporting context in 2-3 sentences.]
+
+**Key details:**
+- [Specific data point]
+- [Specific data point]
+- [Source attribution]</code></pre>
+<p><strong>The Definition Pattern:</strong></p>
+<pre><code>## What Is [Term]?
+
+[Term] is [clear, concise definition in one sentence]. [Elaboration with context.] [How it differs from related concepts.]</code></pre>
+<p><strong>The Comparison Pattern:</strong></p>
+<pre><code>## [X] vs [Y]: Key Differences
+
+| Dimension | [X] | [Y] |
+|-----------|-----|-----|
+| [Aspect 1] | [Specific detail] | [Specific detail] |
+| [Aspect 2] | [Specific detail] | [Specific detail] |
+
+**Bottom line:** [One-sentence recommendation with reasoning.]</code></pre>
+<p><strong>The Statistics Pattern:</strong></p>
+<pre><code>## [Topic] Statistics ([Year])
+
+- **[Stat 1]**: [Number] ([Source, Year])
+- **[Stat 2]**: [Number] ([Source, Year])
+- **[Stat 3]**: [Number] ([Source, Year])
+
+*Sources: [List with links]*</code></pre>
+<p>#### Writing for AI Extraction</p>
+<p>1. <strong>Lead with the answer.</strong> AI models extract the first sentence after a heading. Make it count.</p>
+<p>2. <strong>Use specific numbers.</strong> &quot;Revenue increased 47% year-over-year&quot; beats &quot;revenue increased significantly.&quot;</p>
+<p>3. <strong>Name your sources.</strong> &quot;According to a 2026 McKinsey report&quot; is citable; unsourced claims are not.</p>
+<p>4. <strong>Create self-contained paragraphs.</strong> Each paragraph should make sense extracted in isolation.</p>
+<p>5. <strong>Use comparison tables.</strong> AI models love structured comparisons — they are easy to synthesize.</p>
+<p>6. <strong>Include &quot;What is&quot; and &quot;How to&quot; headings.</strong> These directly match common AI queries.</p>
+<p>7. <strong>Add freshness signals.</strong> Include publication date, last-updated date, and date-stamp your statistics.</p>
+<p>8. <strong>Write quotable sentences.</strong> Crisp, declarative statements that AI can extract verbatim.</p>
+<p>#### Technical Optimization</p>
+<p>1. <strong>Schema markup</strong> — See the schema-markup-generator skill for implementation</p>
+<p>2. <strong>Canonical URLs</strong> — Ensure AI models find the authoritative version</p>
+<p>3. <strong>XML sitemap</strong> — Keep it current so AI crawlers find new content</p>
+<p>4. <strong>Page speed</strong> — AI crawlers respect crawl budgets; fast sites get crawled more</p>
+<p>5. <strong>robots.txt</strong> — Ensure AI crawlers (GPTBot, anthropic-ai, PerplexityBot) are not blocked</p>
+<h3>Step 4: Monitor AI Visibility</h3>
+<p>#### AI Crawler User Agents</p>
+<table><thead><tr><th>Crawler</th><th>User Agent</th><th>Purpose</th></tr></thead><tbody><tr><td>OpenAI</td><td>GPTBot</td><td>ChatGPT training and browsing</td></tr><tr><td>Anthropic</td><td>anthropic-ai, ClaudeBot</td><td>Claude training and citations</td></tr><tr><td>Perplexity</td><td>PerplexityBot</td><td>Perplexity search citations</td></tr><tr><td>Google</td><td>Google-Extended</td><td>Gemini/AI Overview training</td></tr><tr><td>Microsoft</td><td>Bingbot (+ AI signals)</td><td>Bing Copilot citations</td></tr><tr><td>Meta</td><td>Meta-ExternalAgent</td><td>Meta AI features</td></tr><tr><td>Apple</td><td>Applebot-Extended</td><td>Apple Intelligence</td></tr></tbody></table>
+<p>#### robots.txt Recommendations</p>
+<pre><code># Allow AI crawlers for maximum AI search visibility
+User-agent: GPTBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /</code></pre>
+<p><strong>Decision framework:</strong> If your goal is AI visibility (AEO/GEO), allow all AI crawlers. If you have licensing concerns about training data, selectively block training-only crawlers while allowing search/citation crawlers.</p>
+<p>#### Measurement Approaches</p>
+<table><thead><tr><th>Method</th><th>What It Tracks</th><th>Tools</th></tr></thead><tbody><tr><td><strong>Manual citation checks</strong></td><td>Query AI platforms, document citations</td><td>ChatGPT, Perplexity, Google</td></tr><tr><td><strong>Server log analysis</strong></td><td>AI crawler frequency and pages crawled</td><td>Log analyzers, custom scripts</td></tr><tr><td><strong>Brand mention monitoring</strong></td><td>Your brand/content mentioned in AI answers</td><td>Manual checks, brand monitoring tools</td></tr><tr><td><strong>Referral traffic</strong></td><td>Traffic from AI platforms</td><td>GA4 (check referral sources for chat.openai.com, perplexity.ai)</td></tr><tr><td><strong>Schema validation</strong></td><td>Structured data coverage and errors</td><td>Google Search Console, Rich Results Test</td></tr></tbody></table>
+<h2>Content Types and AI Optimization</h2>
+<h3>Blog Posts / Articles</h3>
+<ul>
+<li>Add FAQ schema for common questions</li>
+<li>Structure with clear H2 question headings</li>
+<li>Include &quot;Key Takeaways&quot; or &quot;TL;DR&quot; section</li>
+<li>Date-stamp all statistics</li>
+</ul>
+<h3>Product / Service Pages</h3>
+<ul>
+<li>Add Product or Service schema</li>
+<li>Include comparison tables vs alternatives</li>
+<li>Answer &quot;What is [product]?&quot; in first paragraph</li>
+<li>List specific features with quantified benefits</li>
+</ul>
+<h3>Documentation / How-To Content</h3>
+<ul>
+<li>Add HowTo schema with explicit steps</li>
+<li>Number every step</li>
+<li>Include time estimates and difficulty level</li>
+<li>Add &quot;Prerequisites&quot; and &quot;Common Mistakes&quot; sections</li>
+</ul>
+<h3>Research / Data Content</h3>
+<ul>
+<li>Add Dataset schema where applicable</li>
+<li>Lead with key findings before methodology</li>
+<li>Create a &quot;Key Statistics&quot; summary section</li>
+<li>Cite sample sizes, date ranges, and confidence levels</li>
+</ul>
+<h2>Anti-Patterns (Never Do)</h2>
+<p>1. <strong>Do not block AI crawlers</strong> if your goal is AI visibility</p>
+<p>2. <strong>Do not write &quot;click here&quot; or &quot;read more below&quot;</strong> — AI extracts content out of context</p>
+<p>3. <strong>Do not bury answers in long introductions</strong> — lead with the answer</p>
+<p>4. <strong>Do not use vague qualifiers</strong> — &quot;many,&quot; &quot;significant,&quot; &quot;some&quot; — use specific numbers</p>
+<p>5. <strong>Do not neglect author bylines</strong> — E-E-A-T signals matter to AI models</p>
+<p>6. <strong>Do not duplicate content across pages</strong> — AI models deduplicate and may ignore both</p>
+<p>7. <strong>Do not over-optimize for one AI platform</strong> — optimize for all of them</p>
+<p>8. <strong>Do not forget internal linking</strong> — AI crawlers follow links to build topical authority maps</p>
+<h2>Integration with Other Skills</h2>
+<ul>
+<li><strong>technical-seo-audit</strong> — Run technical audit first, then layer AEO/GEO optimization</li>
+<li><strong>schema-markup-generator</strong> — Generate the structured data this skill recommends</li>
+<li><strong>seo-content-writer</strong> — Apply AEO writing patterns during content creation</li>
+<li><strong>content-creator</strong> — Use brand voice analysis to maintain voice while optimizing for AI</li>
+</ul></div>
+</div>
+<script>
+(function () {
+  var header = document.getElementById('site-header');
+  if (header) {
+    var onScroll = function () { header.classList.toggle('scrolled', window.scrollY > 40); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+  var hamburger = document.getElementById('hamburger');
+  var mobileNav = document.getElementById('mobile-nav');
+  if (hamburger && mobileNav) {
+    hamburger.addEventListener('click', function () {
+      hamburger.classList.toggle('open');
+      mobileNav.classList.toggle('open');
+    });
+  }
+  window.closeMobileNav = function () {
+    if (hamburger) hamburger.classList.remove('open');
+    if (mobileNav) mobileNav.classList.remove('open');
+  };
+})();
+
+function copyInstall(btn) {
+  var text = btn.getAttribute('data-copy');
+  navigator.clipboard.writeText(text).then(function() {
+    btn.classList.add('copied');
+    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+    setTimeout(function() {
+      btn.classList.remove('copied');
+      btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+    }, 2000);
+  });
+}
+</script>
+</body>
+</html>

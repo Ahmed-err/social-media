@@ -1,0 +1,62 @@
+# .env and docker-compose references in documentation (not actual files)
+\.env
+docker-compose
+# Example/placeholder emails in docs
+@example\.com
+@yourdomain\.com
+@company\.com
+@coastalcandle\.com
+@project\.iam\.gserviceaccount\.com
+analytics-pipeline@
+\.iam\.gserviceaccount\.com
+# Example API keys in docs
+pk_your_key
+pk_test_
+sk_test_
+sk-ant-
+your[-_]key
+# Standard Docker/n8n paths in setup docs
+/home/node
+# GTM built-in trigger IDs (false positive as phone numbers)
+2147\d+
+# False positives: words matching Slack channel ID pattern
+CREDENTIALS
+CONVENTIONS
+CONTRIBUTING
+CUSTOM_EVENT
+# Example phone numbers (in Klaviyo REFERENCE.md docs)
+1555\d+
+\+1555\d+
+555-0
+# Epoch timestamps that look like phone numbers
+1700000000
+# GA property IDs
+properties/\d+
+# Paid media pack — example placeholder IDs and tokens in docs
+\+11234567890
+1234567890
+act_\d+
+customer@example
+fbevents\.js
+access_token
+CONVERSION_ID
+CONVERSION_LABEL
+YOUR_PIXEL_ID
+YOUR_TAG_ID
+YOUR_PROJECT_ID
+YOUR_ACCESS_TOKEN
+# Infrastructure paths in docs (example paths, not real)
+/path/to/
+# Example ad account and API placeholders
+AW-CONVERSION
+graph\.facebook\.com
+rest\.iad-\d+\.braze
+rest\.fra-\d+\.braze
+bingads\.microsoft\.com
+googleads\.googleapis\.com
+connect\.facebook\.net
+bat\.bing\.com
+clarity\.ms
+your-.*-here
+your-.*-token
+security@rebeccaraebarton\.com

@@ -1,0 +1,81 @@
+{
+  "name": "socialclaw",
+  "version": "0.1.22",
+  "description": "Social media scheduling CLI and OpenClaw skill for AI agents posting to X, LinkedIn, Instagram, Facebook Pages, TikTok, Discord, Telegram, YouTube, Reddit, WordPress, and Pinterest.",
+  "type": "module",
+  "license": "MIT",
+  "author": "SocialClaw",
+  "homepage": "https://getsocialclaw.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ndesv21/socialclaw.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ndesv21/socialclaw/issues"
+  },
+  "keywords": [
+    "social media",
+    "social media scheduling",
+    "social media scheduler",
+    "social media publishing",
+    "social media api",
+    "publishing api",
+    "scheduler",
+    "publishing",
+    "cli",
+    "oauth",
+    "mcp",
+    "model-context-protocol",
+    "model context protocol",
+    "mcp server",
+    "ai agent",
+    "agentic ai",
+    "claude",
+    "chatgpt",
+    "cursor",
+    "socialclaw",
+    "ai agents",
+    "openclaw",
+    "clawhub",
+    "claude code",
+    "codex",
+    "x",
+    "linkedin",
+    "instagram",
+    "facebook pages",
+    "tiktok",
+    "discord",
+    "telegram",
+    "youtube",
+    "reddit",
+    "wordpress",
+    "pinterest"
+  ],
+  "bin": {
+    "social": "src/index.mjs",
+    "socialclaw": "src/index.mjs"
+  },
+  "files": [
+    "src",
+    "skill",
+    "skills",
+    ".claude-plugin",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --check src/index.mjs",
+    "pack:check": "npm pack --dry-run",
+    "publish:package": "npm publish --access public",
+    "sync:version": "node tools/sync-plugin-version.mjs",
+    "sync:references": "node tools/sync-references.mjs",
+    "version": "node tools/sync-plugin-version.mjs && node tools/sync-references.mjs && git add .claude-plugin/ skills/socialclaw/references/"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "mcpName": "io.github.ndesv21/socialclaw"
+}

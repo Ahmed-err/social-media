@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>pro-report-builder — claude-marketing</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-00XHYRHCX4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-00XHYRHCX4');
+</script>
+<meta name="description" content="Create polished HTML technical reports and multi-page documents for consulting deliverables. Includes a customizable design system with dark cover page, warm cr">
+<meta property="og:title" content="pro-report-builder — claude-marketing">
+<meta property="og:description" content="Create polished HTML technical reports and multi-page documents for consulting deliverables. Includes a customizable design system with dark cover page, warm cream content pages (8.5x11 portrait), pro">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="pro-report-builder — claude-marketing">
+<meta name="twitter:description" content="Create polished HTML technical reports and multi-page documents for consulting deliverables. Includes a customizable design system with dark cover page, warm cream content pages (8.5x11 portrait), pro">
+<link rel="canonical" href="https://thatrebeccarae.github.io/claude-marketing/skill/pro-report-builder.html">
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500,600,700&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'PP Editorial New';
+  src: url('../fonts/PPEditorialNew-Ultralight.woff2') format('woff2');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'PP Editorial New';
+  src: url('../fonts/PPEditorialNew-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cartograph CF';
+  src: url('../fonts/CartographCF-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --accent: #5B5F8D;
+  --black: #000000;
+  --white: #ffffff;
+  --ease: cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+html {
+  background: #000000;
+  color: #ffffff;
+}
+
+body {
+  font-family: 'Switzer', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(15px, 1.1vw, 17px);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ─── SITE HEADER (matches index.html / quickstart.html / skills.html) ─── */
+.site-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 1.2rem clamp(20px, 5vw, 40px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background-color 0.3s var(--ease), backdrop-filter 0.3s var(--ease);
+}
+.site-header.scrolled {
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.header-logo { font-weight: 600; font-size: 1rem; color: #ffffff; }
+.header-nav { display: flex; gap: 2.5rem; align-items: center; }
+.header-nav a {
+  font-family: 'Cartograph CF', monospace;
+  font-size: 0.8rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  opacity: 0.7;
+  transition: opacity 0.2s var(--ease);
+}
+.header-nav a:hover { opacity: 1; }
+.header-github {
+  font-family: 'Cartograph CF', monospace;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid #ffffff;
+  border-radius: 45px;
+  transition: background 0.2s, color 0.2s;
+}
+.header-github:hover { background: #ffffff; color: #000000; }
+.hamburger { display: none; }
+.mobile-nav { display: none; }
+
+.detail-page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 120px clamp(20px, 5vw, 40px) 80px;
+}
+
+.detail-back {
+  font-family: 'Cartograph CF', monospace;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  opacity: 0.5;
+  transition: opacity 0.2s var(--ease);
+  display: inline-block;
+  margin-bottom: 2rem;
+}
+.detail-back:hover { opacity: 1; }
+
+.detail-name {
+  font-family: 'PP Editorial New', 'Georgia', serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 200;
+  line-height: 1.15;
+  letter-spacing: -0.014em;
+  margin-bottom: 0.5rem;
+}
+
+.detail-category {
+  font-family: 'Cartograph CF', monospace;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  opacity: 0.5;
+  letter-spacing: 0.04em;
+  margin-bottom: 2rem;
+}
+
+.detail-desc {
+  font-size: 1.1rem;
+  font-weight: 300;
+  line-height: 1.65;
+  margin-bottom: 2.5rem;
+  opacity: 0.85;
+}
+
+.detail-install {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.detail-install code {
+  font-family: 'Cartograph CF', monospace;
+  font-size: 0.75rem;
+  opacity: 0.6;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.detail-install .copy-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  opacity: 0.5;
+  transition: opacity 0.2s var(--ease);
+  color: #ffffff;
+  flex-shrink: 0;
+}
+.detail-install .copy-btn:hover { opacity: 0.8; }
+.detail-install .copy-btn.copied { opacity: 1; color: #4ade80; }
+
+.detail-tested {
+  font-family: 'Cartograph CF', monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  opacity: 0.4;
+  margin-bottom: 2.5rem;
+}
+
+.detail-capabilities h2,
+.detail-sources h2,
+.detail-body h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+  margin-top: 2.5rem;
+}
+
+.detail-capabilities ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.detail-capabilities li {
+  font-family: 'Cartograph CF', monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 4px;
+}
+
+.detail-source-links {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.detail-source-links a {
+  font-family: 'Cartograph CF', monospace;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  padding: 0.5rem 1rem;
+  border: 1px solid #ffffff;
+  border-radius: 45px;
+  transition: background 0.2s var(--ease), color 0.2s var(--ease);
+}
+.detail-source-links a:hover {
+  background: #ffffff;
+  color: #000000;
+}
+
+.detail-body {
+  margin-top: 2.5rem;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 2rem;
+}
+
+.detail-body h2 {
+  font-family: 'Switzer', sans-serif;
+}
+
+.detail-body h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.detail-body p {
+  margin-bottom: 1rem;
+  opacity: 0.85;
+  line-height: 1.65;
+}
+
+.detail-body ul {
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
+}
+
+.detail-body li {
+  margin-bottom: 0.35rem;
+  opacity: 0.85;
+  line-height: 1.55;
+}
+
+.detail-body pre {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  overflow-x: auto;
+}
+
+.detail-body code {
+  font-family: 'Cartograph CF', monospace;
+  font-size: 0.85rem;
+}
+
+.detail-body blockquote {
+  border-left: 2px solid rgba(255,255,255,0.2);
+  padding-left: 1rem;
+  margin-bottom: 1rem;
+  opacity: 0.7;
+  font-style: italic;
+}
+
+.detail-body table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.25rem 0 1.5rem;
+  display: block;
+  overflow-x: auto;
+  font-size: 0.9rem;
+}
+.detail-body thead th {
+  text-align: left;
+  font-family: 'Cartograph CF', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid rgba(255,255,255,0.25);
+  opacity: 0.7;
+  white-space: nowrap;
+}
+.detail-body tbody td {
+  padding: 0.7rem 0.85rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  line-height: 1.55;
+  vertical-align: top;
+  opacity: 0.85;
+}
+.detail-body tbody tr:last-child td { border-bottom: 0; }
+
+@media (max-width: 700px) {
+  .header-nav { display: none; }
+  .header-github { display: none; }
+  .hamburger {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    padding: 8px;
+  }
+  .hamburger span { width: 22px; height: 1.5px; background: #ffffff; transition: transform 0.2s; }
+  .hamburger.open span:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
+  .mobile-nav {
+    display: flex;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    background: #000000;
+    z-index: 999;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 96px 20px 20px;
+    transform: translateX(100%);
+    transition: transform 0.3s var(--ease);
+  }
+  .mobile-nav.open { transform: translateX(0); }
+  .mobile-nav a { font-family: 'PP Editorial New', serif; font-size: 2rem; font-weight: 200; }
+
+  .site-header { padding-left: 20px; padding-right: 20px; }
+  .detail-page {
+    padding: 100px 20px 60px;
+  }
+  .detail-source-links {
+    flex-wrap: wrap;
+  }
+  .detail-body table { font-size: 0.85rem; }
+  .detail-body thead th,
+  .detail-body tbody td { padding: 0.55rem 0.7rem; }
+}
+
+@media (max-width: 390px) {
+  .site-header { padding-left: 16px; padding-right: 16px; }
+  .detail-page { padding-left: 16px; padding-right: 16px; }
+}
+</style>
+</head>
+<body>
+<header class="site-header" id="site-header">
+  <a href="../" class="header-logo">claude-marketing</a>
+  <nav class="header-nav">
+    <a href="../skills.html">Skills</a>
+    <a href="../#capabilities">Capabilities</a>
+    <a href="../#demo">Demo</a>
+    <a href="../#install">Install</a>
+  </nav>
+  <a href="https://github.com/thatrebeccarae/claude-marketing" target="_blank" rel="noopener" class="header-github">View on GitHub &#8599;</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+<nav class="mobile-nav" id="mobile-nav">
+  <a href="../skills.html" onclick="closeMobileNav()">Skills</a>
+  <a href="../#capabilities" onclick="closeMobileNav()">Capabilities</a>
+  <a href="../#demo" onclick="closeMobileNav()">Demo</a>
+  <a href="../#install" onclick="closeMobileNav()">Install</a>
+  <a href="https://github.com/thatrebeccarae/claude-marketing" target="_blank" rel="noopener">GitHub &#8599;</a>
+</nav>
+<div class="detail-page" data-pagefind-body>
+  <a href="../skills.html" class="detail-back">&larr; Back to skills</a>
+  <h1 class="detail-name">pro-report-builder</h1>
+  <div class="detail-category">Reporting &amp; Deliverables</div>
+  <p class="detail-desc">Create polished HTML technical reports and multi-page documents for consulting deliverables. Includes a customizable design system with dark cover page, warm cream content pages (8.5x11 portrait), professional typography, and a curated component library (KPI cards, data tables with severity coloring, callout boxes, recommendation cards, priority banners). Trigger on report, audit report, technical document, written report, assessment, or multi-page document. Outputs standalone HTML files exported to PDF via Chrome headless.</p>
+  <div class="detail-install">
+    <code>git clone https://github.com/thatrebeccarae/claude-marketing.git &amp;&amp; cp -r claude-marketing/skills/pro-report-builder ~/.claude/skills/</code>
+    <button class="copy-btn" data-copy="git clone https://github.com/thatrebeccarae/claude-marketing.git &amp;&amp; cp -r claude-marketing/skills/pro-report-builder ~/.claude/skills/" title="Copy install command" onclick="copyInstall(this)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+    </button>
+  </div>
+  <div class="detail-tested">Tested 2026-03-18 &middot; Claude Code v2.1</div>
+  
+  <div class="detail-sources">
+<h2>Source Files</h2>
+<div class="detail-source-links">
+<a href="https://github.com/thatrebeccarae/claude-marketing/tree/main/skills/pro-report-builder/SKILL.md" target="_blank" rel="noopener">SKILL.md</a>
+<a href="https://github.com/thatrebeccarae/claude-marketing/tree/main/skills/pro-report-builder/REFERENCE.md" target="_blank" rel="noopener">REFERENCE.md</a>
+<a href="https://github.com/thatrebeccarae/claude-marketing/tree/main/skills/pro-report-builder/EXAMPLES.md" target="_blank" rel="noopener">EXAMPLES.md</a>
+</div>
+</div>
+  <div class="detail-body"><p>Polished consulting reports as standalone HTML. Export to PDF via Chrome headless.</p>
+<h2>Install</h2>
+<pre><code>git clone https://github.com/thatrebeccarae/claude-marketing.git &amp;&amp; cp -r claude-marketing/skills/pro-report-builder ~/.claude/skills/</code></pre>
+<h2>Quick Reference</h2>
+<table><thead><tr><th>Task</th><th>Approach</th></tr></thead><tbody><tr><td>Create report from scratch</td><td>Read [REFERENCE.md](REFERENCE.md) for CSS + HTML patterns</td></tr><tr><td>Add a new component type</td><td>Compose from existing components in REFERENCE.md</td></tr><tr><td>Export to PDF</td><td>Chrome headless `--print-to-pdf` (see Export section)</td></tr><tr><td>Customize brand tokens</td><td>Edit CSS custom properties in `:root` block</td></tr></tbody></table>
+<h3>When to Use This Skill vs pro-deck-builder</h3>
+<table><thead><tr><th></th><th>pro-report-builder</th><th>pro-deck-builder</th></tr></thead><tbody><tr><td><strong>Format</strong></td><td>8.5x11&quot; portrait pages</td><td>16:9 landscape slides</td></tr><tr><td><strong>Content flow</strong></td><td>Multi-page, flowing text</td><td>Single-slide compositions</td></tr><tr><td><strong>Export</strong></td><td>Chrome headless `--print-to-pdf`</td><td>Puppeteer</td></tr><tr><td><strong>Use for</strong></td><td>Audit reports, assessments, written deliverables</td><td>Presentation decks, pitch slides</td></tr></tbody></table>
+<p>---</p>
+<h2>Before You Start</h2>
+<h3>Step 1: Understand the Brief</h3>
+<p>Ask the user:</p>
+<p>1. <strong>What type of document?</strong> Audit report, assessment, technical brief, case study?</p>
+<p>2. <strong>How many pages roughly?</strong> Helps plan section flow and page distribution.</p>
+<p>3. <strong>What data do they have?</strong> Raw numbers, API exports, spreadsheets? Pull exact values -- never estimate when actuals exist.</p>
+<p>4. <strong>Where should the file be saved?</strong> Default: `./output/`</p>
+<h3>Step 2: Plan the Document Structure</h3>
+<p>Every report follows this structure:</p>
+<pre><code>Cover Page --&gt; Executive Summary --&gt; Analysis Sections (3-6) --&gt; Prioritized Recommendations --&gt; Quick Wins --&gt; Appendix</code></pre>
+<p>Each analysis section should occupy 1-2 pages. Recommendation cards are the most space-intensive component -- budget carefully.</p>
+<p>---</p>
+<h2>Design System</h2>
+<h3>Customizable Brand Identity</h3>
+<p>The included design system provides a professional default. All color tokens, typography, and spacing are defined as CSS custom properties in `:root`. <strong>Override these to match your brand.</strong></p>
+<h3>Color Tokens</h3>
+<pre><code>:root {
+  /* Accent -- change this to your brand color */
+  --accent:        #3D7A5C;
+  --accent-dim:    rgba(61, 122, 92, 0.08);
+  --accent-dark:   #2E6B4A;
+  --accent-light:  #6AB88A;
+
+  /* Severity */
+  --excellent:     #2e8b57;
+  --warning:       #D97706;
+  --critical:      #c0392b;
+
+  /* Light-mode backgrounds (warm cream) */
+  --bg-page:       #FAF7F2;
+  --bg-surface:    #F2EDE6;
+  --bg-elevated:   #EBE5DD;
+
+  /* Light-mode text */
+  --text-primary:  #0f0e0e;
+  --text-body:     #57606a;
+  --text-muted:    #8b949e;
+
+  /* Borders */
+  --border:        rgba(15, 14, 14, 0.1);
+  --border-dim:    rgba(15, 14, 14, 0.06);
+
+  /* Callout tints */
+  --tint-blue:     #eaf2ed;
+  --tint-green:    #eaf5ef;
+  --tint-red:      #fef2f2;
+  --tint-amber:    #fffbeb;
+
+  /* Dark mode (cover page only) */
+  --dark-bg:       #141414;
+  --dark-surface:  #1E1E1E;
+  --dark-text:     #f0f3f6;
+  --dark-muted:    #6e7681;
+  --dark-secondary:#9ca3af;
+  --dark-border:   rgba(255, 255, 255, 0.08);
+}</code></pre>
+<p><strong>Color rules:</strong></p>
+<ul>
+<li>Warm cream (`#FAF7F2`) backgrounds on ALL content pages -- NOT white. This is a brand differentiator.</li>
+<li>Dark mode (`#141414`) is reserved for the cover page only.</li>
+<li>Accent color for accent rules, table headers, bullet markers, priority banner accents, rec-card left stripes. Used deliberately, never for decoration.</li>
+<li>Severity colors (green/amber/red) ONLY for performance indicators. Never decorative.</li>
+<li>Callout tints (blue/green/red/amber) for left-bordered callout boxes matching their severity.</li>
+</ul>
+<h3>Typography</h3>
+<table><thead><tr><th>Role</th><th>Font</th><th>Weight</th><th>Size</th><th>Tracking</th><th>Notes</th></tr></thead><tbody><tr><td>Cover title</td><td>Switzer</td><td>Light (300)</td><td>36pt</td><td>-0.03em</td><td>Document name on dark cover.</td></tr><tr><td>Cover subtitle</td><td>Switzer</td><td>Regular (400)</td><td>16pt</td><td>normal</td><td>Below cover title. Color: `--dark-muted`.</td></tr><tr><td>Cover tag</td><td>Cartograph CF</td><td>Regular (400)</td><td>8pt</td><td>+0.15em</td><td>ALL CAPS. Color: `--accent`. Above title.</td></tr><tr><td>Section title</td><td>Switzer</td><td>Regular (400)</td><td>18pt</td><td>-0.02em</td><td>Content page h2. Followed by accent rule.</td></tr><tr><td>Subsection title</td><td>Switzer</td><td>SemiBold (600)</td><td>12.5pt</td><td>normal</td><td>Content page h3.</td></tr><tr><td>Body text</td><td>Switzer</td><td>Regular (400)</td><td>9.5pt</td><td>normal</td><td>Paragraphs, descriptions. Line-height: 1.6.</td></tr><tr><td>Table header</td><td>Cartograph CF</td><td>SemiBold (600)</td><td>7.5pt</td><td>+0.05em</td><td>ALL CAPS. White text on accent bg.</td></tr><tr><td>Table body</td><td>Switzer</td><td>Regular (400)</td><td>8.5pt</td><td>normal</td><td>Alternating row backgrounds.</td></tr><tr><td>KPI value</td><td>Cartograph CF</td><td>SemiBold (600)</td><td>16pt</td><td>-0.02em</td><td>KPI card numbers.</td></tr><tr><td>KPI label</td><td>Cartograph CF</td><td>Regular (400)</td><td>6.5pt</td><td>+0.06em</td><td>ALL CAPS. Below KPI values.</td></tr><tr><td>Rec-card label</td><td>Cartograph CF</td><td>SemiBold (600)</td><td>7.5pt</td><td>+0.04em</td><td>ALL CAPS. Field labels.</td></tr><tr><td>Priority banner</td><td>Cartograph CF</td><td>SemiBold (600)</td><td>9pt</td><td>+0.08em</td><td>ALL CAPS. Priority tier labels.</td></tr><tr><td>Page footer</td><td>Switzer</td><td>Regular (400)</td><td>7pt</td><td>+0.03em</td><td>Centered. Color: `--text-muted`.</td></tr></tbody></table>
+<p><strong>Critical typography rules:</strong></p>
+<p>1. <strong>Cover title uses Light (300), NOT Bold.</strong> Light at large sizes = confident, premium.</p>
+<p>2. <strong>Monospace font for ALL numeric/data content.</strong> KPI values, table headers, rec-card labels, priority banners.</p>
+<p>3. <strong>Body text at 9.5pt with 1.6 line-height.</strong> Reading-optimized document, not a slide.</p>
+<p>4. <strong>Table headers are ALL CAPS monospace on accent background.</strong> Distinctive table style.</p>
+<p><strong>Font defaults (swappable):</strong></p>
+<ul>
+<li>Switzer: loaded from Fontshare CDN (free). Fallback: `system-ui, sans-serif`</li>
+<li>Cartograph CF: commercial, loaded via `local()`. Fallback: `JetBrains Mono, monospace`</li>
+</ul>
+<h3>Page Dimensions</h3>
+<pre><code>Width:   8.5in
+Height:  11in
+Orientation: Portrait</code></pre>
+<h3>Spacing</h3>
+<table><thead><tr><th>Zone</th><th>Value</th></tr></thead><tbody><tr><td>Content padding</td><td>`0.6in 0.75in 0.7in`</td></tr><tr><td>Cover page padding</td><td>`0 1in 1in` (bottom-aligned)</td></tr><tr><td>Page footer</td><td>Absolute positioned, `bottom: 0`, `padding: 10px 0.75in 14px`</td></tr><tr><td>Section title margin-bottom</td><td>`4px` (then accent rule adds `20px` below)</td></tr><tr><td>Subsection title margin</td><td>`20px top, 8px bottom`</td></tr></tbody></table>
+<p>---</p>
+<h2>Component Library</h2>
+<p>All components are documented with full HTML + CSS in [REFERENCE.md](REFERENCE.md). Here is what is available:</p>
+<h3>Page Structure</h3>
+<table><thead><tr><th>Component</th><th>Class</th><th>Use</th></tr></thead><tbody><tr><td>Page Container</td><td>`.page`</td><td>8.5x11&quot; page with shadow.</td></tr><tr><td>Cover Page</td><td>`.cover-page`</td><td>Dark cover with bottom-aligned content.</td></tr><tr><td>Content Area</td><td>`.content`</td><td>Padded content region within a page.</td></tr><tr><td>Page Footer</td><td>`.page-footer`</td><td>Centered footer with doc name + page number.</td></tr><tr><td>Section Title</td><td>`.section-title` + `.accent-rule`</td><td>Section heading with accent underline.</td></tr><tr><td>Section Continued</td><td>`.section-continued`</td><td>&quot;(continued)&quot; tag for multi-page sections.</td></tr></tbody></table>
+<h3>Data Display</h3>
+<table><thead><tr><th>Component</th><th>Class</th><th>Use</th></tr></thead><tbody><tr><td>KPI Row</td><td>`.kpi-row` / `.kpi-card`</td><td>4-column grid of big-number cards.</td></tr><tr><td>KPI Card (Risk)</td><td>`.kpi-card--risk`</td><td>Red-tinted variant for risk/negative KPIs.</td></tr><tr><td>Data Table</td><td>`table` with severity classes</td><td>Striped rows, accent headers, severity colors.</td></tr></tbody></table>
+<h3>Content Blocks</h3>
+<table><thead><tr><th>Component</th><th>Class</th><th>Use</th></tr></thead><tbody><tr><td>Callout Box</td><td>`.callout` + `.callout-{color}`</td><td>Left-bordered insight box (blue/green/red/amber).</td></tr><tr><td>Body Text</td><td>`.body-text`</td><td>Standard paragraph text.</td></tr><tr><td>Bullet List</td><td>`.bullet-list`</td><td>Accent-colored dot bullets.</td></tr><tr><td>Numbered List</td><td>`.numbered-list`</td><td>Mono-font accent markers.</td></tr></tbody></table>
+<h3>Recommendations</h3>
+<table><thead><tr><th>Component</th><th>Class</th><th>Use</th></tr></thead><tbody><tr><td>Priority Banner</td><td>`.priority-banner` + level class</td><td>Tier label (CRITICAL/HIGH/MEDIUM/LOW).</td></tr><tr><td>Recommendation Card</td><td>`.rec-card` + level class</td><td>Multi-field card with left accent stripe.</td></tr><tr><td>Quick Wins Table</td><td>Table with `.qw-num`</td><td>Numbered action items table.</td></tr></tbody></table>
+<p>---</p>
+<h2>Document Compositions</h2>
+<h3>Mandatory Pages</h3>
+<p>Every report must include:</p>
+<p>1. <strong>Cover Page</strong> (`.cover-page`) -- Dark background, document title, metadata (date, account, period)</p>
+<p>2. <strong>Executive Summary</strong> -- KPI row + key findings callout + brief narrative</p>
+<p>3. <strong>Recommendations</strong> -- Prioritized rec-cards grouped by priority tier</p>
+<p>4. <strong>Quick Wins</strong> -- Short action table for immediate wins</p>
+<h3>Content Page Types</h3>
+<table><thead><tr><th>Type</th><th>When to Use</th><th>Key Components</th></tr></thead><tbody><tr><td>Data Table + Narrative</td><td>Inventory, benchmarking</td><td>Table + `.body-text` + `.bullet-list`</td></tr><tr><td>Callout Stack</td><td>Deep-dive on specific items</td><td>Multiple `.callout` boxes (green/red/amber)</td></tr><tr><td>Table + Callout</td><td>Performance data with insight</td><td>Table + single callout summary</td></tr><tr><td>Rec-Card Stack</td><td>Prioritized recommendations</td><td>`.priority-banner` + `.rec-card` stack</td></tr><tr><td>Mixed Analysis</td><td>Multi-part section</td><td>Tables + callouts + bullets + subsections</td></tr></tbody></table>
+<p>---</p>
+<h2>Narrative Rules</h2>
+<p>1. <strong>One section per page when possible.</strong> If a section spans multiple pages, use &quot;(continued)&quot; on subsequent pages.</p>
+<p>2. <strong>Lead with the data.</strong> Tables and KPI cards BEFORE the narrative explanation.</p>
+<p>3. <strong>Callout after evidence.</strong> Every data table should be followed by a callout summarizing the key insight.</p>
+<p>4. <strong>Never estimate when actuals exist.</strong> If the data has exact values, compute precise totals.</p>
+<p>5. <strong>Benchmark everything.</strong> Always show industry benchmarks alongside metrics.</p>
+<p>6. <strong>Severity colors = signal.</strong> Green/amber/red ONLY for performance indicators.</p>
+<p>7. <strong>Callout colors match severity.</strong> `.callout-green` for strengths, `.callout-red` for problems, `.callout-amber` for warnings, `.callout-blue` for neutral insights.</p>
+<p>8. <strong>Accent rules under section titles.</strong> Every `.section-title` is followed by `&lt;hr class=&quot;accent-rule&quot;&gt;`.</p>
+<p>9. <strong>Consistent rec-card fields.</strong> Every recommendation card should have at minimum: title bar, ISSUE, ACTION fields.</p>
+<p>---</p>
+<h2>Page Overflow Prevention</h2>
+<p>Pages are fixed at 11in tall. Content that exceeds the page container overflows visibly in the PDF. <strong>Every page must be budgeted before building.</strong></p>
+<h3>Height Budget</h3>
+<table><thead><tr><th>Zone</th><th>Height</th></tr></thead><tbody><tr><td>Content padding (top + bottom)</td><td>~1.3in</td></tr><tr><td>Page footer</td><td>~0.4in</td></tr><tr><td><strong>Usable content area</strong></td><td><strong>~9.3in</strong></td></tr></tbody></table>
+<h3>Component Density Limits</h3>
+<table><thead><tr><th>Component</th><th>Max items per page</th><th>Dense mode override</th></tr></thead><tbody><tr><td><strong>Rec-cards (full fields)</strong></td><td>3 cards</td><td>For 4+: drop optional fields</td></tr><tr><td><strong>Rec-cards (minimal)</strong></td><td>4-5 cards</td><td>Reduce margin to `8px 0 12px`</td></tr><tr><td><strong>Data tables</strong></td><td>10-12 rows</td><td>For 13+: reduce font to `7.5pt`, padding to `3px 8px`</td></tr><tr><td><strong>Callout boxes</strong></td><td>3-4 per page</td><td>Reduce padding to `10px 14px`</td></tr><tr><td><strong>Bullet lists</strong></td><td>6-8 items</td><td>Shorten descriptions</td></tr></tbody></table>
+<h3>Page Break Strategy</h3>
+<p>1. <strong>Test every page in the browser</strong> before exporting to PDF</p>
+<p>2. <strong>Redistribute content</strong> across pages when overflow occurs</p>
+<p>3. <strong>Each `&lt;div class=&quot;page&quot;&gt;` is one PDF page</strong></p>
+<p>4. <strong>Use `.keep-together`</strong> on components that should not split across pages</p>
+<p>5. <strong>Update ALL downstream page numbers</strong> when redistributing</p>
+<p>---</p>
+<h2>Anti-Patterns (Never Do)</h2>
+<p>1. <strong>No white backgrounds.</strong> Always `#FAF7F2` (warm cream) for content pages.</p>
+<p>2. <strong>No bold section titles.</strong> Use Regular (400) for `.section-title`.</p>
+<p>3. <strong>No decorative accent bars</strong> beyond the 40px accent rule under section titles.</p>
+<p>4. <strong>No emoji in reports.</strong> Unless the user explicitly requests them.</p>
+<p>5. <strong>No dark-mode content pages.</strong> Dark is only for the cover page.</p>
+<p>6. <strong>No walls of text.</strong> Break long prose into bullet lists. Max 3 sentences per callout.</p>
+<p>7. <strong>No unformatted numbers.</strong> Always use `$X,XXX` or `$XXXK` with tabular-nums.</p>
+<p>8. <strong>No inline styles when a class exists.</strong> Use the component library.</p>
+<p>9. <strong>No monospace fonts in page footers.</strong> Use body font for footers.</p>
+<p>10. <strong>No orphan rec-cards.</strong> Priority tier banner + first card must be on same page.</p>
+<p>11. <strong>No missing accent rules.</strong> Every `.section-title` must be followed by `&lt;hr class=&quot;accent-rule&quot;&gt;`.</p>
+<p>---</p>
+<h2>PDF Export</h2>
+<h3>Automated Export (Preferred)</h3>
+<p>Use Chrome headless for reliable 8.5x11&quot; portrait PDF generation:</p>
+<pre><code>&quot;/Applications/Google Chrome.app/Contents/MacOS/Google Chrome&quot; \
+  --headless \
+  --disable-gpu \
+  --print-to-pdf=&quot;/OUTPUT/PATH/report.pdf&quot; \
+  --no-pdf-header-footer \
+  --print-to-pdf-no-header \
+  &quot;file:///PATH/TO/report.html&quot;</code></pre>
+<h3>Manual Export (Fallback)</h3>
+<p>1. Open the HTML file in Chrome</p>
+<p>2. `Cmd+P` --&gt; Save as PDF</p>
+<p>3. Set margins to &quot;None&quot;</p>
+<p>4. Enable &quot;Background graphics&quot;</p>
+<p>5. Paper size: Letter (8.5&quot; x 11&quot;)</p>
+<h3>Required Print CSS</h3>
+<p>Every report MUST include this `@page` rule and `@media print` block:</p>
+<pre><code>@page { size: 8.5in 11in; margin: 0; }
+@media print {
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  body { background: white; margin: 0; }
+  .page {
+    margin: 0;
+    box-shadow: none;
+    page-break-after: always;
+    page-break-inside: avoid;
+    width: 8.5in;
+    min-height: 11in;
+  }
+  .page:last-child { page-break-after: avoid; }
+}</code></pre>
+<p>---</p>
+<h2>QA Checklist</h2>
+<p>Before delivering, verify:</p>
+<h3>Data Accuracy</h3>
+<ul>
+<li>[ ] All numbers are accurate and internally consistent</li>
+<li>[ ] Percentages add up where they should</li>
+<li>[ ] Revenue figures match across exec summary KPIs, tables, and rec-card references</li>
+</ul>
+<h3>Page Overflow (check EVERY page)</h3>
+<ul>
+<li>[ ] No content overflows page boundaries</li>
+<li>[ ] Rec-card pages have max 3 full-field cards</li>
+<li>[ ] Data tables with 13+ rows use dense mode</li>
+</ul>
+<h3>Visual Consistency</h3>
+<ul>
+<li>[ ] Every content page has a `.page-footer` with correct page number</li>
+<li>[ ] Cover page has NO `.page-footer`</li>
+<li>[ ] Every `.section-title` is followed by `&lt;hr class=&quot;accent-rule&quot;&gt;`</li>
+<li>[ ] Multi-page sections use &quot;(continued)&quot;</li>
+<li>[ ] Callout colors match their severity</li>
+<li>[ ] Priority banners use correct level class</li>
+</ul>
+<h3>PDF Export</h3>
+<ul>
+<li>[ ] `@page` rule present with `size: 8.5in 11in`</li>
+<li>[ ] `print-color-adjust: exact` applied globally</li>
+<li>[ ] All background colors render in PDF</li>
+</ul></div>
+</div>
+<script>
+(function () {
+  var header = document.getElementById('site-header');
+  if (header) {
+    var onScroll = function () { header.classList.toggle('scrolled', window.scrollY > 40); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+  var hamburger = document.getElementById('hamburger');
+  var mobileNav = document.getElementById('mobile-nav');
+  if (hamburger && mobileNav) {
+    hamburger.addEventListener('click', function () {
+      hamburger.classList.toggle('open');
+      mobileNav.classList.toggle('open');
+    });
+  }
+  window.closeMobileNav = function () {
+    if (hamburger) hamburger.classList.remove('open');
+    if (mobileNav) mobileNav.classList.remove('open');
+  };
+})();
+
+function copyInstall(btn) {
+  var text = btn.getAttribute('data-copy');
+  navigator.clipboard.writeText(text).then(function() {
+    btn.classList.add('copied');
+    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+    setTimeout(function() {
+      btn.classList.remove('copied');
+      btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+    }, 2000);
+  });
+}
+</script>
+</body>
+</html>
