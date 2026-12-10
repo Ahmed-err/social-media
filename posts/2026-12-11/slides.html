@@ -1,83 +1,221 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Inter:wght@600;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#000;font-family:'Tajawal',sans-serif}
-.s{width:1080px;height:1350px;background:#000F21;color:#fff;position:relative;overflow:hidden;padding:120px 96px;display:flex;flex-direction:column;justify-content:center;gap:48px}
-.s::before{content:"";position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,#0a4a8a55,transparent 70%);top:-250px;left:-250px}
-.num{position:absolute;top:64px;left:80px;font-size:40px;font-weight:700;color:#19C3EE;direction:ltr}
-.tag{position:absolute;top:64px;right:96px;font-size:34px;font-weight:500;color:#8FA3C7}
-.brand{position:absolute;bottom:56px;right:0;left:0;display:flex;justify-content:center}
-.brand img{height:64px}
-h1{font-size:92px;font-weight:800;line-height:1.25}
-h2{font-size:84px;font-weight:800;line-height:1.3}
-p{font-size:56px;line-height:1.6;font-weight:500;color:#DCE4F2}
-.gold{color:#19C3EE}
-.box{background:#071C36;border:3px solid #19C3EE55;border-radius:36px;padding:48px 56px}
-.url{direction:ltr;font-size:76px;font-weight:700;text-align:center;letter-spacing:1px}
-.url span{color:#19C3EE}
-.row{display:flex;gap:40px}
-.card{flex:1;background:#071C36;border-radius:36px;padding:56px 40px;text-align:center}
-.card .k{font-size:64px;font-weight:800;color:#19C3EE;margin-bottom:24px}
-.card .v{font-size:50px;font-weight:500;line-height:1.5}
-.swipe{font-size:44px;color:#8FA3C7;font-weight:500}
-ol{list-style:none;display:flex;flex-direction:column;gap:36px}
-ol li{font-size:60px;font-weight:700;display:flex;gap:28px;align-items:center}
-ol li i{font-style:normal;flex:0 0 96px;height:96px;border-radius:50%;background:linear-gradient(135deg,#1DA1F2,#12D8EA);color:#000F21;display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:800}
-.warn{font-size:44px;font-weight:700;color:#000F21;background:linear-gradient(135deg,#1DA1F2,#12D8EA);border-radius:999px;padding:14px 40px;align-self:flex-start}
-
-.tool{display:flex;align-items:center;gap:36px}
-.tool .n{flex:0 0 120px;height:120px;border-radius:32px;background:linear-gradient(135deg,#1DA1F2,#12D8EA);color:#000F21;display:flex;align-items:center;justify-content:center;font-size:72px;font-weight:800}
-.tool .name{direction:ltr;text-align:right;font-size:80px;font-weight:800;line-height:1.15}
-.free{font-size:40px;font-weight:700;color:#000F21;background:#19C3EE;border-radius:999px;padding:10px 34px;align-self:flex-start}
-.big{font-size:150px;font-weight:800;color:#19C3EE;line-height:1}
+.s{width:1080px;height:1350px;background:#000F21;color:#fff;position:relative;overflow:hidden;padding:150px 84px 150px}
+/* subtle dot grid + glow */
+.s::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff14 2px,transparent 2px);background-size:36px 36px;mask-image:linear-gradient(180deg,#000 0%,transparent 70%)}
+.s::after{content:"";position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,#1DA1F233,transparent 65%);top:-420px;right:-300px}
+.s>*{position:relative;z-index:1}
+.top{position:absolute;top:64px;left:84px;right:84px;display:flex;align-items:center;gap:28px;z-index:2}
+.bars{flex:1;display:flex;gap:10px}
+.bars i{flex:1;height:8px;border-radius:8px;background:#ffffff1f}
+.bars i.on{background:linear-gradient(90deg,#12D8EA,#1DA1F2)}
+.cnt{font-family:'Inter';font-weight:800;font-size:30px;color:#8FA3C7;direction:ltr;letter-spacing:1px}
+.brand{position:absolute;bottom:52px;left:84px;right:84px;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.brand img{height:54px}
+.brand .sw{font-size:34px;font-weight:700;color:#19C3EE;display:flex;align-items:center;gap:14px}
+.brand .sw b{font-size:44px}
+.g{color:#19C3EE}
+.hl{background:linear-gradient(180deg,transparent 58%,#1DA1F266 58%);padding:0 6px}
+/* cover */
+.k{font-size:40px;font-weight:700;color:#8FA3C7;margin-top:40px}
+.cover h1{font-size:118px;font-weight:900;line-height:1.12;margin-top:26px;letter-spacing:-1px}
+.zero{display:flex;align-items:center;gap:36px;margin-top:70px}
+.zero .z{font-family:'Inter';font-weight:800;font-size:250px;line-height:.8;background:linear-gradient(135deg,#1DA1F2,#12D8EA);-webkit-background-clip:text;color:transparent}
+.zero .t{font-size:52px;font-weight:800;line-height:1.3}
+.zero .t span{display:block;font-size:38px;font-weight:500;color:#8FA3C7}
+.pills{display:flex;flex-wrap:wrap;gap:16px;margin-top:70px;direction:ltr;justify-content:flex-end}
+.pills span{font-family:'Inter';font-weight:600;font-size:30px;padding:14px 28px;border-radius:999px;border:2px solid #ffffff2a;color:#DCE4F2;background:#071C36}
+/* tool slides */
+.panel{height:560px;border-radius:44px;background:linear-gradient(160deg,#0B2647,#071C36);border:2px solid #ffffff14;overflow:hidden;position:relative;box-shadow:0 40px 80px #0006}
+.meta{display:flex;align-items:center;justify-content:space-between;margin-top:56px}
+.name{font-family:'Inter';font-weight:800;font-size:56px;direction:ltr;letter-spacing:-.5px}
+.free{font-size:32px;font-weight:800;color:#000F21;background:linear-gradient(135deg,#1DA1F2,#12D8EA);border-radius:999px;padding:10px 30px}
+.tool h2{font-size:76px;font-weight:900;line-height:1.2;margin-top:24px}
+.tool p{font-size:44px;font-weight:500;line-height:1.55;color:#B7C5DD;margin-top:22px}
+.bignum{position:absolute;left:84px;top:170px;font-family:'Inter';font-weight:800;font-size:150px;line-height:1;color:transparent;-webkit-text-stroke:3px #19C3EE;opacity:.9;z-index:3;direction:ltr}
+/* --- mock: map --- */
+.map{position:absolute;inset:0;background:#0d2a4d}
+.map .rd{position:absolute;background:#16406f;border-radius:10px}
+.pin{position:absolute;left:400px;top:120px;width:84px;height:84px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:linear-gradient(135deg,#1DA1F2,#12D8EA);box-shadow:0 0 0 18px #19C3EE33}
+.pin::after{content:"";position:absolute;inset:26px;border-radius:50%;background:#000F21}
+.place{position:absolute;right:40px;left:40px;bottom:36px;background:#fff;color:#0b1a2e;border-radius:32px;padding:30px 36px}
+.place .pn{font-size:44px;font-weight:800}
+.place .ps{font-size:30px;color:#4a5d78;margin-top:6px}
+.place .ps b{color:#0a8f5a}
+.place .acts{display:flex;gap:16px;margin-top:22px}
+.place .acts span{flex:1;text-align:center;font-size:28px;font-weight:700;border-radius:999px;padding:14px 0;background:#e8f3fe;color:#1677c9}
+.place .acts span.p{background:#1DA1F2;color:#fff}
+/* --- mock: design --- */
+.canvas{position:absolute;inset:0;display:flex;gap:30px;padding:40px;align-items:center}
+.thumbs{display:flex;flex-direction:column;gap:20px}
+.thumbs i{width:120px;height:120px;border-radius:20px;display:block}
+.poster{flex:1;height:470px;border-radius:24px;background:linear-gradient(150deg,#ffb347,#ff6b6b);position:relative;padding:40px;color:#2a0b0b;outline:4px dashed #ffffffaa;outline-offset:10px}
+.poster .pt{font-size:74px;font-weight:900;line-height:1.05}
+.poster .pp{font-size:34px;font-weight:700;margin-top:16px}
+.poster .pr{position:absolute;bottom:36px;left:36px;background:#2a0b0b;color:#ffd9a0;font-size:40px;font-weight:800;border-radius:20px;padding:12px 26px}
+.hd{position:absolute;width:26px;height:26px;background:#fff;border:4px solid #1DA1F2;border-radius:6px}
+/* --- mock: form -> sheet --- */
+.formwrap{position:absolute;inset:0;display:flex;align-items:center;gap:24px;padding:40px}
+.form{width:430px;background:#fff;border-radius:28px;padding:30px;color:#0b1a2e;border-top:14px solid #1DA1F2}
+.form .ft{font-size:36px;font-weight:800;margin-bottom:18px}
+.form .fl{font-size:26px;color:#4a5d78;margin-top:14px}
+.form .fi{height:52px;border-bottom:3px solid #c9d6e8;font-size:30px;display:flex;align-items:flex-end;padding-bottom:6px}
+.form .fb{margin-top:24px;background:#1DA1F2;color:#fff;font-weight:800;font-size:30px;border-radius:16px;text-align:center;padding:14px}
+.arrow{font-size:80px;color:#19C3EE;font-weight:800}
+.sheet{flex:1;background:#fff;border-radius:22px;overflow:hidden;color:#0b1a2e;font-size:26px}
+.sheet div{display:flex;border-bottom:2px solid #e3eaf3}
+.sheet span{flex:1;padding:16px 14px;border-left:2px solid #e3eaf3}
+.sheet .h{background:#e8f3fe;font-weight:800;color:#1677c9}
+.sheet .n{background:#d8fbf4}
+/* --- mock: cloud --- */
+.cloudwrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:50px}
+.phone{width:200px;height:380px;border-radius:36px;border:8px solid #3a4f6e;background:#0b1a2e;position:relative;opacity:.55}
+.phone .x{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:110px;color:#ff4d6d;font-weight:800}
+.crack{position:absolute;inset:0;background:linear-gradient(115deg,transparent 47%,#8fa3c7 48%,transparent 50%),linear-gradient(60deg,transparent 60%,#8fa3c7 61%,transparent 63%)}
+.folders{width:470px;background:#fff;border-radius:30px;padding:26px;color:#0b1a2e}
+.folders .fh{display:flex;align-items:center;gap:16px;font-size:34px;font-weight:800;margin-bottom:14px}
+.folders .fh i{width:54px;height:36px;border-radius:20px;background:linear-gradient(135deg,#1DA1F2,#12D8EA);display:block}
+.folders .f{display:flex;align-items:center;gap:20px;font-size:32px;font-weight:600;padding:16px 6px;border-top:2px solid #e3eaf3}
+.folders .f i{width:52px;height:40px;border-radius:8px;background:#1DA1F2;display:block;position:relative}
+.folders .f i::before{content:"";position:absolute;top:-8px;right:0;width:24px;height:12px;background:#1DA1F2;border-radius:6px 6px 0 0}
+.folders .f em{margin-right:auto;font-style:normal;font-size:24px;color:#0a8f5a;font-weight:800}
+/* --- mock: chat --- */
+.chat{position:absolute;inset:0;background:#0d2a4d;padding:34px 40px;display:flex;flex-direction:column;gap:20px}
+.msg{max-width:72%;border-radius:26px;padding:18px 26px;font-size:32px;line-height:1.4}
+.msg.in{background:#173b66;align-self:flex-start;border-top-left-radius:6px}
+.msg.out{background:#19C3EE;color:#000F21;align-self:flex-end;border-top-right-radius:6px;font-weight:700}
+.cat{display:flex;gap:18px;align-self:flex-end}
+.item{width:220px;background:#fff;border-radius:22px;overflow:hidden;color:#0b1a2e}
+.item i{display:block;height:130px}
+.item div{padding:12px 16px;font-size:26px;font-weight:800}
+.item div span{display:block;font-size:22px;color:#4a5d78;font-weight:600}
+.quick{align-self:flex-end;display:flex;gap:12px;margin-top:auto}
+.quick span{font-size:26px;font-weight:700;border:2px solid #19C3EE;color:#19C3EE;border-radius:999px;padding:10px 22px;direction:ltr}
+/* end */
+.end h2{font-size:84px;font-weight:900;line-height:1.15;margin-top:10px}
+.end p{font-size:42px;color:#B7C5DD;margin-top:18px;line-height:1.5}
+.list{margin-top:40px;display:flex;flex-direction:column;gap:14px}
+.list div{display:flex;align-items:center;gap:28px;background:#071C36;border:2px solid #ffffff14;border-radius:24px;padding:14px 28px}
+.list b{font-family:'Inter';font-size:38px;font-weight:800;width:60px;height:60px;border-radius:20px;background:linear-gradient(135deg,#1DA1F2,#12D8EA);color:#000F21;display:flex;align-items:center;justify-content:center}
+.list span{font-family:'Inter';font-weight:600;font-size:36px;direction:ltr}
+.save{margin-top:30px;display:flex;align-items:center;gap:20px;font-size:40px;font-weight:700;color:#19C3EE}
 </style></head><body>
 
-<section class="s"><div class="num">1/7</div>
-<div class="big">5</div>
-<h1>أدوات <span class="gold">مجانية</span><br>محتاجها<br>أي صاحب مشروع</h1>
-<p>كلها بتشتغل من الموبايل</p>
-<div class="swipe">اسحب ←</div>
-<div class="brand"><img src="../../brand/logo-horizontal-cropped.png" alt="SarmadaX"></div></section>
+<!-- 1 COVER -->
+<section class="s cover">
+<div class="top"><div class="bars"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="cnt">01/07</div></div>
+<div class="k">لو عندك مشروع صغير</div>
+<h1>ما تدفع<br>في حاجات<br><span class="hl">مجانية</span></h1>
+<div class="zero"><div class="z">0</div><div class="t">جنيه<span>النسخ المجانية من الخمسة</span></div></div>
+<div class="pills"><span>Google Business</span><span>Canva</span><span>Forms</span><span>Drive</span><span>WhatsApp Business</span></div>
+<div class="brand"><img src="../../brand/logo-horizontal-cropped.png" alt="SarmadaX"><div class="sw">اسحب <b>←</b></div></div>
+</section>
 
-<section class="s"><div class="num">2/7</div><div class="tag">أداة 1</div>
-<div class="tool"><div class="n">1</div><div class="name">Google Business Profile</div></div>
-<h2 style="font-size:68px">محلك يظهر في <span class="gold">خرائط قوقل</span></h2>
-<p>لما زول يبحث عنك، بيلقى العنوان والمواعيد ورقم التلفون</p>
-<div class="free">مجانية</div>
-<div class="brand"><img src="../../brand/logo-horizontal-cropped.png" alt="SarmadaX"></div></section>
+<!-- 2 GBP -->
+<section class="s tool">
+<div class="top"><div class="bars"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div><div class="cnt">02/07</div></div>
+<div class="panel"><div class="map">
+ <div class="rd" style="left:0;right:0;top:230px;height:34px"></div>
+ <div class="rd" style="left:0;right:0;top:80px;height:20px"></div>
+ <div class="rd" style="top:0;bottom:0;left:250px;width:30px"></div>
+ <div class="rd" style="top:0;bottom:0;left:640px;width:22px"></div>
+ <div class="rd" style="top:0;height:300px;left:780px;width:40px;transform:rotate(25deg)"></div>
+ <div class="pin"></div>
+ <div class="place"><div class="pn">مخبز الواحة</div><div class="ps"><b>فاتح هسي</b> · بيقفل 10 بالليل · بحري</div>
+ <div class="acts"><span class="p">الاتجاهات</span><span>اتصال</span><span>الموقع</span></div></div>
+</div></div>
+<div class="meta"><div class="name">Google Business Profile</div><div class="free">مجاني</div></div>
+<h2>محلك في <span class="g">خرائط قوقل</span></h2>
+<p>الزول يبحث، يلقى عنوانك ومواعيدك ورقمك، ويجيك طوالي</p>
+<div class="brand"><img src="../../brand/logo-horizontal-cropped.png" alt="SarmadaX"><div class="sw">اسحب <b>←</b></div></div>
+</section>
 
-<section class="s"><div class="num">3/7</div><div class="tag">أداة 2</div>
-<div class="tool"><div class="n">2</div><div class="name">Canva</div></div>
-<h2 style="font-size:68px">تصاميم من غير <span class="gold">مصمم</span></h2>
-<p>بوستات ومنيوهات وفواتير، من الموبايل، بقوالب جاهزة</p>
-<div class="free">مجانية</div>
-<div class="brand"><img src="../../brand/logo-horizontal-cropped.png" alt="SarmadaX"></div></section>
+<!-- 3 CANVA -->
+<section class="s tool">
+<div class="top"><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div><div class="cnt">03/07</div></div>
+<div class="panel"><div class="canvas">
+ <div class="poster"><div class="pt">عرض<br>الجمعة</div><div class="pp">كل الحلويات<br>بنص السعر</div><div class="pr">-50%</div>
+  <i class="hd" style="top:-24px;right:-24px"></i><i class="hd" style="top:-24px;left:-24px"></i><i class="hd" style="bottom:-24px;right:-24px"></i><i class="hd" style="bottom:-24px;left:-24px"></i></div>
+ <div class="thumbs"><i style="background:linear-gradient(135deg,#ffb347,#ff6b6b)"></i><i style="background:linear-gradient(135deg,#1DA1F2,#12D8EA)"></i><i style="background:linear-gradient(135deg,#7f5af0,#2cb67d)"></i></div>
+</div></div>
+<div class="meta"><div class="name">Canva</div><div class="free">مجاني</div></div>
+<h2>تصاميم من غير <span class="g">مصمم</span></h2>
+<p>بوستات ومنيوهات وفواتير من الموبايل، بقوالب جاهزة تعدّل عليها</p>
+<div class="brand"><img src="../../brand/logo-horizontal-cropped.png" alt="SarmadaX"><div class="sw">اسحب <b>←</b></div></div>
+</section>
 
-<section class="s"><div class="num">4/7</div><div class="tag">أداة 3</div>
-<div class="tool"><div class="n">3</div><div class="name">Google Forms</div></div>
-<h2 style="font-size:68px">استمارة <span class="gold">طلبات أو حجوزات</span></h2>
-<p>أو رأي العملاء. والردود بتجيك مرتبة في جدول</p>
-<div class="free">مجانية</div>
-<div class="brand"><img src="../../brand/logo-horizontal-cropped.png" alt="SarmadaX"></div></section>
+<!-- 4 FORMS -->
+<section class="s tool">
+<div class="top"><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><div class="cnt">04/07</div></div>
+<div class="panel"><div class="formwrap">
+ <div class="form"><div class="ft">اطلب هنا</div>
+  <div class="fl">الاسم</div><div class="fi">سارة</div>
+  <div class="fl">الطلب</div><div class="fi">تورتة شوكولاتة</div>
+  <div class="fb">رسّل</div></div>
+ <div class="arrow">←</div>
+ <div class="sheet">
+  <div class="h"><span>الاسم</span><span>الطلب</span></div>
+  <div><span>أحمد</span><span>كيكة</span></div>
+  <div><span>منى</span><span>بسبوسة</span></div>
+  <div class="n"><span>سارة</span><span>تورتة</span></div>
+ </div>
+</div></div>
+<div class="meta"><div class="name">Google Forms</div><div class="free">مجاني</div></div>
+<h2>طلباتك <span class="g">مرتبة براها</span></h2>
+<p>تعمل استمارة وترسل رابطها، والردود بتجيك في جدول جاهز</p>
+<div class="brand"><img src="../../brand/logo-horizontal-cropped.png" alt="SarmadaX"><div class="sw">اسحب <b>←</b></div></div>
+</section>
 
-<section class="s"><div class="num">5/7</div><div class="tag">أداة 4</div>
-<div class="tool"><div class="n">4</div><div class="name">Google Drive</div></div>
-<h2 style="font-size:68px">ملفاتك <span class="gold">بعيدة من الموبايل</span></h2>
-<p>لو الموبايل ضاع أو اتكسر، ملفاتك ما بتضيع</p>
-<div class="free">مجانية</div>
-<div class="brand"><img src="../../brand/logo-horizontal-cropped.png" alt="SarmadaX"></div></section>
+<!-- 5 DRIVE -->
+<section class="s tool">
+<div class="top"><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div><div class="cnt">05/07</div></div>
+<div class="panel"><div class="cloudwrap">
+ <div class="folders"><div class="fh"><i></i>ملفاتي</div>
+  <div class="f"><i></i>الفواتير<em>محفوظ ✓</em></div>
+  <div class="f"><i></i>صور المنتجات<em>محفوظ ✓</em></div>
+  <div class="f"><i></i>العقود<em>محفوظ ✓</em></div></div>
+ <div class="phone"><div class="crack"></div></div>
+</div></div>
+<div class="meta"><div class="name">Google Drive</div><div class="free">مجاني</div></div>
+<h2>الموبايل ضاع؟ <span class="g">ملفاتك لا</span></h2>
+<p>فواتيرك وصورك وعقودك محفوظة برّه الموبايل، وتفتحها من أي جهاز</p>
+<div class="brand"><img src="../../brand/logo-horizontal-cropped.png" alt="SarmadaX"><div class="sw">اسحب <b>←</b></div></div>
+</section>
 
-<section class="s"><div class="num">6/7</div><div class="tag">أداة 5</div>
-<div class="tool"><div class="n">5</div><div class="name">WhatsApp Business</div></div>
-<h2 style="font-size:68px">واتساب <span class="gold">للشغل</span></h2>
-<p>كتالوج منتجات وردود جاهزة، منفصل عن واتسابك الشخصي</p>
-<div class="free">مجانية</div>
-<div class="brand"><img src="../../brand/logo-horizontal-cropped.png" alt="SarmadaX"></div></section>
+<!-- 6 WA BUSINESS -->
+<section class="s tool">
+<div class="top"><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><div class="cnt">06/07</div></div>
+<div class="panel"><div class="chat">
+ <div class="msg in">السلام عليكم، عندكم شنو؟</div>
+ <div class="cat">
+  <div class="item"><i style="background:linear-gradient(135deg,#ffb347,#ff6b6b)"></i><div>كيكة<span>الكتالوج</span></div></div>
+  <div class="item"><i style="background:linear-gradient(135deg,#7f5af0,#2cb67d)"></i><div>بسبوسة<span>الكتالوج</span></div></div>
+ </div>
+ <div class="quick"><span>/مواعيد</span><span>/توصيل</span><span>/الأسعار</span></div>
+</div></div>
+<div class="meta"><div class="name">WhatsApp Business</div><div class="free">مجاني</div></div>
+<h2>واتساب <span class="g">للشغل بس</span></h2>
+<p>كتالوج لمنتجاتك، وردود جاهزة للأسئلة المتكررة، وبعيد من واتسابك الشخصي</p>
+<div class="brand"><img src="../../brand/logo-horizontal-cropped.png" alt="SarmadaX"><div class="sw">اسحب <b>←</b></div></div>
+</section>
 
-<section class="s"><div class="num">7/7</div>
-<h2>ياتو واحدة فيهن<br><span class="gold">ما كنت بتستخدمها؟</span></h2>
-<p>اكتب الرقم في التعليقات</p>
-<div class="box"><p>احفظ البوست عشان ترجع ليهو</p></div>
-<div class="brand"><img src="../../brand/logo-horizontal-cropped.png" alt="SarmadaX"></div></section>
+<!-- 7 END -->
+<section class="s end">
+<div class="top"><div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><div class="cnt">07/07</div></div>
+<h2>ياتو واحدة<br><span class="g">ما كنت بتستخدمها؟</span></h2>
+<p>اكتب رقمها في التعليقات</p>
+<div class="list">
+ <div><b>1</b><span>Google Business Profile</span></div>
+ <div><b>2</b><span>Canva</span></div>
+ <div><b>3</b><span>Google Forms</span></div>
+ <div><b>4</b><span>Google Drive</span></div>
+ <div><b>5</b><span>WhatsApp Business</span></div>
+</div>
+<div class="save">🔖 احفظ البوست عشان ترجع ليهو</div>
+<div class="brand"><img src="../../brand/logo-horizontal-cropped.png" alt="SarmadaX"></div>
+</section>
+
 </body></html>
