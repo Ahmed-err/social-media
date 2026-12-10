@@ -1,0 +1,127 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000F21;font-family:'Tajawal',sans-serif;width:1080px;height:1920px;overflow:hidden;color:#fff}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000F21}
+#stage::before{content:"";position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,#0a4a8a66,transparent 70%);top:-300px;left:-300px}
+.gold{color:#19C3EE}
+.cap{position:absolute;left:80px;right:80px;top:170px;text-align:center;font-size:76px;font-weight:800;line-height:1.35;opacity:0}
+.sub{position:absolute;left:40px;right:40px;top:1530px;text-align:center;font-size:48px;font-weight:700;line-height:1.5;color:#DCE4F2;opacity:0}
+.brand{position:absolute;bottom:70px;left:0;right:0;display:flex;justify-content:center}
+.brand img{height:70px}
+/* phone */
+#phone{position:absolute;left:50%;top:470px;width:560px;height:1000px;margin-left:-280px;border-radius:70px;background:#0b1a2e;border:10px solid #22324a;box-shadow:0 30px 80px #0008;overflow:hidden}
+#phone .notch{position:absolute;top:18px;left:50%;width:150px;height:34px;margin-left:-75px;background:#22324a;border-radius:20px;z-index:5}
+.scr{position:absolute;inset:0;padding:90px 0 0;opacity:0}
+.bar{height:110px;display:flex;align-items:center;padding:0 36px;font-size:40px;font-weight:800;border-bottom:2px solid #1c2d45}
+.row{height:104px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font-size:34px;font-weight:500;border-bottom:2px solid #13243a;color:#DCE4F2;position:relative}
+.row .ar{color:#5d7394;font-size:34px}
+.row.hl{background:#19C3EE33}
+.tap{position:absolute;width:90px;height:90px;border-radius:50%;background:#19C3EE88;border:4px solid #19C3EE;left:50%;top:50%;margin:-45px 0 0 -45px;transform:scale(0);opacity:0}
+.lock{width:150px;height:150px;border-radius:50%;margin:70px auto 30px;background:linear-gradient(135deg,#1DA1F2,#12D8EA);display:flex;align-items:center;justify-content:center;font-size:80px}
+.ptxt{text-align:center;font-size:32px;line-height:1.5;color:#B7C5DD;padding:0 40px}
+.btn{margin:60px auto 0;width:300px;height:90px;border-radius:50px;background:linear-gradient(135deg,#1DA1F2,#12D8EA);color:#000F21;font-size:38px;font-weight:800;display:flex;align-items:center;justify-content:center;position:relative}
+.pin{display:flex;gap:18px;justify-content:center;direction:ltr;margin-top:60px}
+.pin span{width:56px;height:76px;border-bottom:5px solid #5d7394;font-size:52px;font-weight:800;text-align:center;color:#fff}
+.mail{margin:60px 40px 0;height:90px;border-bottom:4px solid #19C3EE;direction:ltr;font-size:36px;display:flex;align-items:center;color:#DCE4F2;padding:0 10px}
+.done{width:170px;height:170px;border-radius:50%;margin:180px auto 40px;background:#19C3EE;color:#000F21;font-size:110px;font-weight:800;display:flex;align-items:center;justify-content:center}
+/* lock screen */
+#lock{background:linear-gradient(180deg,#0e2747,#0b1a2e)}
+.clock{text-align:center;font-size:130px;font-weight:700;margin-top:60px;direction:ltr}
+.date{text-align:center;font-size:34px;color:#B7C5DD}
+.notif{margin:80px 28px 0;background:#ffffff1f;border-radius:34px;padding:28px 30px;backdrop-filter:blur(4px)}
+.notif .h{font-size:28px;color:#B7C5DD;margin-bottom:10px}
+.notif .b{font-size:34px;line-height:1.5}
+.notif .code{direction:ltr;display:inline-block;font-weight:800;color:#19C3EE;font-size:40px}
+.steps{position:absolute;top:1490px;left:0;right:0;display:flex;justify-content:center;gap:22px;opacity:0}
+.steps i{width:26px;height:26px;border-radius:50%;background:#22324a}
+.steps i.on{background:#19C3EE}
+/* closing */
+#end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:60px;padding:0 50px;opacity:0;text-align:center}
+#end .big{font-size:74px;font-weight:800;line-height:1.35}
+#end .codebox{direction:ltr;background:#071C36;border:4px solid #19C3EE55;border-radius:40px;padding:36px 70px;font-size:110px;font-weight:800;letter-spacing:8px;position:relative}
+#end .codebox::after{content:"";position:absolute;left:-20px;right:-20px;top:50%;height:12px;background:#ff4d6d;transform:rotate(-8deg);border-radius:6px}
+</style></head><body><div id="stage">
+
+<div class="cap" id="c1">فعّل دي قبل ما<br><span class="gold">واتسابك يتسرق</span></div>
+<div class="cap" id="c2">لو زول أخد الكود دا منك<br><span class="gold">بياخد واتسابك كلو</span></div>
+<div class="cap" id="c3">الحل: <span class="gold">التحقق بخطوتين</span><br>بياخد دقيقة</div>
+<div class="cap" id="c4">هسي لو زول أخد الكود<br><span class="gold">حيحتاج رقمك السري كمان</span></div>
+
+<div id="phone"><div class="notch"></div>
+ <div class="scr" id="lock">
+  <div class="clock">8:30</div><div class="date">الخميس</div>
+  <div class="notif"><div class="h">رسالة · هسي</div><div class="b">رمز التحقق بتاع واتساب:<br><span class="code">482-915</span><br>ما تشاركو مع أي زول</div></div>
+ </div>
+ <div class="scr" id="s1"><div class="bar">واتساب</div>
+  <div class="row">المحادثات<span class="ar">‹</span></div><div class="row">التحديثات<span class="ar">‹</span></div><div class="row">المكالمات<span class="ar">‹</span></div>
+  <div class="row" id="r1">الإعدادات<span class="ar">‹</span><div class="tap" id="t1"></div></div></div>
+ <div class="scr" id="s2"><div class="bar">الإعدادات</div>
+  <div class="row" id="r2">الحساب<span class="ar">‹</span><div class="tap" id="t2"></div></div>
+  <div class="row">الخصوصية<span class="ar">‹</span></div><div class="row">المحادثات<span class="ar">‹</span></div><div class="row">الإشعارات<span class="ar">‹</span></div></div>
+ <div class="scr" id="s3"><div class="bar">الحساب</div>
+  <div class="row">إشعارات الأمان<span class="ar">‹</span></div>
+  <div class="row" id="r3">التحقق بخطوتين<span class="ar">‹</span><div class="tap" id="t3"></div></div>
+  <div class="row">تغيير الرقم<span class="ar">‹</span></div><div class="row">طلب معلومات الحساب<span class="ar">‹</span></div></div>
+ <div class="scr" id="s4"><div class="bar">التحقق بخطوتين</div>
+  <div class="lock">🔒</div><div class="ptxt">لحماية زيادة، اعمل رقم سري بيطلبو واتساب لما رقمك يتسجّل في موبايل تاني</div>
+  <div class="btn">تفعيل<div class="tap" id="t4"></div></div></div>
+ <div class="scr" id="s5"><div class="bar">الرقم السري</div>
+  <div class="ptxt" style="margin-top:60px">اكتب رقم سري من 6 أرقام<br>ما تنساهو</div>
+  <div class="pin"><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+ <div class="scr" id="s6"><div class="bar">الإيميل</div>
+  <div class="ptxt" style="margin-top:60px">ضيف إيميل عشان لو نسيت الرقم السري تقدر ترجّعو</div>
+  <div class="mail" id="mail"></div></div>
+ <div class="scr" id="s7"><div class="done">✓</div><div class="ptxt" style="font-size:38px;color:#fff;font-weight:700">التحقق بخطوتين اتفعّل</div></div>
+</div>
+
+<div class="steps" id="steps"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="sub" id="sb1">الإعدادات ← الحساب ← التحقق بخطوتين</div>
+<div class="sub" id="sb2">اختار رقم سري من 6 أرقام</div>
+<div class="sub" id="sb3">وضيف إيميل عشان لو نسيتو</div>
+
+<div id="end">
+ <div class="codebox">482-915</div>
+ <div class="big">والكود دا ما تديهو<br>لأي زول<br><span class="gold">حتى لو قال إنو<br>من واتساب</span></div>
+</div>
+
+<div class="brand"><img src="../../brand/logo-horizontal-cropped.png" alt="SarmadaX"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x)=>Math.max(0,Math.min(1,x));
+// visible window with fades
+function win(t,a,b,f=0.3){return cl((t-a)/f)*cl((b-t)/f)}
+function tap(el,t,at){const p=(t-at)/0.45; if(p<0||p>1){el.style.opacity=0;el.style.transform='scale(0)';return}
+ el.style.opacity=1-p; el.style.transform=`scale(${0.4+p*1.2})`}
+const TOTAL=22;
+window.TOTAL=TOTAL;
+window.render=function(t){
+ // captions
+ $('c1').style.opacity=win(t,0,3.2); $('c2').style.opacity=win(t,3.2,6.2);
+ $('c3').style.opacity=win(t,6.2,16.8); $('c4').style.opacity=win(t,16.8,19.4);
+ // phone visible until 19.4
+ const pv=win(t,-1,19.4,0.4); $('phone').style.opacity=pv;
+ $('phone').style.transform=`translateY(${(1-cl(t/0.5))*80}px)`;
+ // screens
+ const sc=[['lock',-1,6.4],['s1',6.4,8.0],['s2',8.0,9.6],['s3',9.6,11.2],['s4',11.2,12.6],['s5',12.6,14.6],['s6',14.6,16.4],['s7',16.4,30]];
+ sc.forEach(([id,a,b])=>$(id).style.opacity=win(t,a,b,0.15));
+ // highlights + taps
+ [['r1','t1',7.4],['r2','t2',9.0],['r3','t3',10.6]].forEach(([r,k,at])=>{$(r).classList.toggle('hl',t>at&&t<at+0.6);tap($(k),t,at)});
+ tap($('t4'),t,12.0);
+ // pin typing
+ const n=Math.floor(cl((t-13.0)/1.3)*6+ (t>=14.3?0:0));
+ [...document.querySelectorAll('.pin span')].forEach((s,i)=>{s.textContent=i<n?'•':'';s.style.borderColor=i<n?'#19C3EE':'#5d7394'});
+ // email typing
+ const em='name@email.com'; $('mail').textContent=em.slice(0,Math.floor(cl((t-15.0)/1.1)*em.length));
+ // steps dots
+ const stepIdx=t<8?0:t<9.6?1:t<11.2?2:t<12.6?3:t<14.6?4:5;
+ $('steps').style.opacity=win(t,6.4,16.8);
+ [...$('steps').children].forEach((d,i)=>d.classList.toggle('on',i<=stepIdx));
+ $('sb1').style.opacity=win(t,6.6,11.2); $('sb2').style.opacity=win(t,12.6,14.6); $('sb3').style.opacity=win(t,14.6,16.6);
+ // end
+ $('end').style.opacity=win(t,19.5,40,0.4);
+};
+render(0);
+</script></body></html>
