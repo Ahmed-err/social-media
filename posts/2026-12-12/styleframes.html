@@ -1,0 +1,149 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&family=Inter:wght@600;700;800;900&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#222;font-family:'Tajawal',sans-serif}
+.s{width:1080px;height:1920px;position:relative;overflow:hidden}
+.en{font-family:'Inter';direction:ltr;display:inline-block}
+.mono{font-family:'JetBrains Mono';direction:ltr}
+.logo{position:absolute;bottom:90px;left:0;right:0;display:flex;justify-content:center}
+.logo img{height:56px}
+/* ===================== A: CLEAN LIGHT ===================== */
+.A{background:radial-gradient(120% 70% at 50% 0%,#ffffff 0%,#EEF3F9 55%,#E3EAF3 100%);color:#000F21}
+.A .kick{position:absolute;top:150px;left:90px;right:90px;font-size:40px;font-weight:800;color:#1DA1F2;letter-spacing:.5px}
+.A h1{position:absolute;top:210px;left:90px;right:90px;font-size:112px;font-weight:900;line-height:1.08;letter-spacing:-1px}
+.A h1 em{font-style:normal;background:linear-gradient(180deg,transparent 60%,#12D8EA88 60%);padding:0 8px}
+.A .ph{position:absolute;width:520px;height:1040px;border-radius:84px;background:#fff;box-shadow:0 2px 0 #fff inset,0 60px 120px #0b2a5226,0 20px 40px #0b2a521a;border:14px solid #0B1A2E}
+.A .ph .isl{position:absolute;top:22px;left:50%;width:150px;height:40px;margin-left:-75px;border-radius:22px;background:#0B1A2E}
+.A .url{position:absolute;top:96px;left:28px;right:28px;height:84px;border-radius:42px;background:#EEF3F9;display:flex;align-items:center;gap:16px;padding:0 30px;direction:ltr;font-family:'Inter';font-weight:700;font-size:36px;color:#0B1A2E}
+.A .url .c{width:4px;height:42px;background:#1DA1F2}
+.A .key{position:absolute;width:420px;height:200px}
+.A .key .top{position:absolute;inset:0 0 26px 0;border-radius:44px;background:linear-gradient(180deg,#fff,#E9EEF5);box-shadow:0 1px 0 #fff inset;display:flex;align-items:center;justify-content:center;gap:20px;font-family:'Inter';font-weight:800;font-size:72px;color:#0B1A2E;z-index:2}
+.A .key .base{position:absolute;inset:26px 0 0 0;border-radius:44px;background:#C7D2E1;box-shadow:0 40px 70px #0b2a5233}
+.A .press{position:absolute;border-radius:50%;border:6px solid #1DA1F2;opacity:.5}
+.A .sub{position:absolute;left:90px;right:90px;font-size:48px;font-weight:700;color:#4A5D78;line-height:1.45}
+.A .step{position:absolute;top:150px;left:90px;right:90px;display:flex;align-items:center;gap:24px}
+.A .step .n{font-family:'Inter';font-weight:900;font-size:40px;color:#fff;background:#000F21;border-radius:999px;padding:10px 30px}
+.A .step .bar{flex:1;display:flex;gap:10px;direction:rtl}
+.A .step .bar i{flex:1;height:10px;border-radius:10px;background:#000F2118}
+.A .step .bar i.on{background:#1DA1F2}
+.A .title{position:absolute;top:250px;left:90px;right:90px;font-size:104px;font-weight:900;line-height:1.1}
+.A .title span{color:#1DA1F2}
+.A .card{position:absolute;background:#fff;border-radius:48px;box-shadow:0 50px 100px #0b2a5222,0 10px 30px #0b2a5212}
+.A .bubble{position:absolute;background:#000F21;color:#fff;border-radius:44px;padding:34px 46px;font-size:54px;font-weight:800;box-shadow:0 30px 60px #000f2133}
+.A .bubble:after{content:"";position:absolute;bottom:-26px;right:80px;border:26px solid transparent;border-top-color:#000F21;border-bottom:0}
+.A .row{display:flex;justify-content:space-between;align-items:center;padding:30px 44px;border-top:3px solid #EEF3F9;font-size:38px;direction:ltr}
+.A .row b{font-family:'Inter';font-weight:800;color:#0B1A2E}
+.A .row span{font-family:'JetBrains Mono';color:#8494AD}
+.A .row.hit{background:#E6F7FD}
+.A .row.hit span{color:#1DA1F2}
+/* ===================== B: BOLD COLOR ===================== */
+.B{color:#fff}
+.B.c1{background:#1DA1F2}
+.B.c2{background:#000F21}
+.B.c3{background:#FFF4EA;color:#14110F}
+.B .mega{position:absolute;left:70px;right:70px;font-weight:900;line-height:.98;letter-spacing:-2px}
+.B .tag{position:absolute;top:150px;left:70px;right:70px;display:flex;justify-content:space-between;align-items:center;font-size:38px;font-weight:800}
+.B .pill{border-radius:999px;padding:12px 30px;font-family:'Inter';font-weight:900}
+.B .bignum{position:absolute;font-family:'Inter';font-weight:900;line-height:.8;letter-spacing:-12px}
+.B .grain{position:absolute;inset:0;opacity:.07;background-image:radial-gradient(#000 1px,transparent 1px);background-size:6px 6px;mix-blend-mode:multiply}
+.B .sticker{position:absolute;border-radius:40px;font-weight:900;box-shadow:12px 12px 0 #000F21}
+.B .stroke{-webkit-text-stroke:4px #000F21;color:transparent}
+</style></head><body>
+
+<!-- ============ A1 HOOK ============ -->
+<section class="s A">
+ <div class="kick">لما تضغط Enter…</div>
+ <h1>دا البيحصل<br>في <em>ثانية</em><br>واحدة</h1>
+ <div class="ph" style="left:280px;top:690px;transform:rotate(-4deg)"><div class="isl"></div>
+  <div class="url"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0B1A2E" stroke-width="2.6" stroke-linecap="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>mystore.com<i class="c"></i></div>
+  <div style="position:absolute;top:220px;left:28px;right:28px;bottom:28px;border-radius:44px;background:#F4F7FB;display:flex;align-items:center;justify-content:center"><div style="width:90px;height:90px;border-radius:50%;border:10px solid #DCE4EE;border-top-color:#1DA1F2"></div></div>
+ </div>
+ <div class="press" style="left:40px;top:1300px;width:520px;height:520px"></div>
+ <div class="press" style="left:120px;top:1380px;width:360px;height:360px;opacity:.8"></div>
+ <div class="key" style="left:90px;top:1460px;transform:rotate(6deg)"><div class="top">Enter <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#0B1A2E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v7a3 3 0 0 1-3 3H5M9 11l-4 4 4 4"/></svg></div><div class="base"></div></div>
+ <div class="logo" style="justify-content:flex-end;right:90px;left:auto"><img src="../../brand/logo-horizontal-light.png"></div>
+</section>
+
+<!-- ============ A2 STEP 1 ============ -->
+<section class="s A">
+ <div class="step"><div class="n">1 / 5</div><div class="bar"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
+ <div class="title">بيسأل<br><span>دفتر العناوين</span></div>
+ <div class="sub" style="top:500px">الاسم ده بيسموهو <b class="en" style="color:#000F21">DNS</b></div>
+ <div class="bubble" style="right:90px;top:720px"><span class="en">mystore.com</span> وين؟</div>
+ <div class="card" style="left:90px;right:90px;top:930px;overflow:hidden">
+  <div style="display:flex;align-items:center;gap:26px;padding:40px 44px">
+   <div style="width:110px;height:110px;border-radius:32px;background:linear-gradient(135deg,#1DA1F2,#12D8EA);display:flex;align-items:center;justify-content:center"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></div>
+   <div><div style="font-size:54px;font-weight:900">DNS</div><div style="font-size:34px;color:#8494AD;font-weight:700">دفتر عناوين الإنترنت</div></div>
+  </div>
+  <div class="row"><b>google.com</b><span>142.250.x.x</span></div>
+  <div class="row hit"><b>mystore.com</b><span>203.0.113.7</span></div>
+  <div class="row"><b>wikipedia.org</b><span>208.80.x.x</span></div>
+ </div>
+ <div class="sub" style="top:1560px;text-align:center">زي ما بتفتش رقم زول في الأسماء</div>
+ <div class="logo"><img src="../../brand/logo-horizontal-light.png"></div>
+</section>
+
+<!-- ============ A3 STEP 5 ============ -->
+<section class="s A">
+ <div class="step"><div class="n">5 / 5</div><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+ <div class="title">المتصفح<br><span>بيرسمها قدامك</span></div>
+ <div class="ph" style="left:280px;top:620px"><div class="isl"></div>
+  <div class="url"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#12a46a" stroke-width="2.6" stroke-linecap="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>mystore.com</div>
+  <div style="position:absolute;top:210px;left:28px;right:28px;bottom:28px;border-radius:44px;overflow:hidden;background:#fff">
+   <div style="height:90px;background:#000F21;display:flex;align-items:center;justify-content:space-between;padding:0 30px;color:#fff;font-weight:900;font-size:34px"><span>متجري</span><span style="width:44px;height:6px;background:#fff;border-radius:3px;box-shadow:0 14px 0 #fff,0 -14px 0 #fff"></span></div>
+   <div style="height:300px;background:linear-gradient(135deg,#FFB86B,#FF6B5B);display:flex;align-items:flex-end;padding:30px;color:#fff;font-size:52px;font-weight:900;line-height:1.1">عرض<br>الأسبوع</div>
+   <div style="padding:30px"><div style="height:30px;width:70%;background:#0B1A2E;border-radius:8px"></div><div style="height:20px;width:90%;background:#C9D3E0;border-radius:8px;margin-top:20px"></div><div style="height:20px;width:60%;background:#C9D3E0;border-radius:8px;margin-top:14px"></div>
+   <div style="margin-top:34px;height:80px;border-radius:40px;background:#1DA1F2;color:#fff;font-weight:900;font-size:34px;display:flex;align-items:center;justify-content:center">اطلب هسي</div></div>
+  </div>
+ </div>
+ <div style="position:absolute;left:90px;top:900px;display:flex;flex-direction:column;gap:20px">
+  <div class="card en" style="position:relative;padding:20px 30px;font-weight:800;font-size:34px;border-radius:24px"><i style="display:inline-block;width:18px;height:18px;border-radius:5px;background:#FF7A45;margin-right:12px"></i>HTML</div>
+  <div class="card en" style="position:relative;padding:20px 30px;font-weight:800;font-size:34px;border-radius:24px"><i style="display:inline-block;width:18px;height:18px;border-radius:5px;background:#1DA1F2;margin-right:12px"></i>CSS</div>
+  <div class="card en" style="position:relative;padding:20px 30px;font-weight:800;font-size:34px;border-radius:24px"><i style="display:inline-block;width:18px;height:18px;border-radius:5px;background:#F7C948;margin-right:12px"></i>JS</div>
+ </div>
+ <div class="logo"><img src="../../brand/logo-horizontal-light.png"></div>
+</section>
+
+<!-- ============ B1 HOOK ============ -->
+<section class="s B c1">
+ <div class="grain"></div>
+ <div class="tag"><span class="pill" style="background:#000F21">⏱ 1s</span><span style="color:#000F21">تقنية ببساطة</span></div>
+ <div class="mega" style="top:300px;font-size:200px;color:#000F21">ثانية<br>واحدة.</div>
+ <div class="mega" style="top:760px;font-size:120px;color:#fff">5 حاجات<br>بتحصل فيها</div>
+ <div class="sticker" style="left:150px;top:1230px;width:780px;height:300px;background:#fff;color:#000F21;transform:rotate(-5deg);display:flex;align-items:center;justify-content:center;gap:30px;font-family:'Inter';font-size:110px">Enter <svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#000F21" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v7a3 3 0 0 1-3 3H5M9 11l-4 4 4 4"/></svg></div>
+ <div style="position:absolute;left:150px;top:1580px;font-size:46px;font-weight:800;color:#000F21">لما تفتح أي موقع ↓</div>
+ <div class="logo" style="justify-content:flex-end;right:70px;left:auto"><img src="../../brand/logo-horizontal-light.png"></div>
+</section>
+
+<!-- ============ B2 STEP 1 ============ -->
+<section class="s B c2">
+ <div class="tag"><span class="pill" style="background:#12D8EA;color:#000F21">خطوة 1</span><span style="color:#8FA3C7" class="en">1 / 5</span></div>
+ <div class="bignum stroke" style="left:-40px;top:200px;font-size:720px;-webkit-text-stroke:5px #12D8EA55">1</div>
+ <div class="mega" style="top:320px;font-size:130px">الموبايل<br>بيسأل:</div>
+ <div class="sticker" style="right:70px;left:70px;top:720px;background:#12D8EA;color:#000F21;padding:50px 56px;font-size:80px;transform:rotate(-2deg);box-shadow:14px 14px 0 #FF6B5B"><span class="en">mystore.com</span><br>في ياتو سيرفر؟</div>
+ <div style="position:absolute;left:70px;right:70px;top:1180px;background:#0E2440;border-radius:44px;padding:44px 50px">
+  <div style="font-family:'Inter';font-weight:900;font-size:64px;color:#12D8EA">DNS</div>
+  <div style="font-size:46px;font-weight:800;margin-top:6px">دفتر عناوين الإنترنت</div>
+  <div class="mono" style="margin-top:30px;background:#000F21;border-radius:22px;padding:24px 30px;font-size:40px;color:#fff">mystore.com → <span style="color:#FF6B5B">203.0.113.7</span></div>
+ </div>
+ <div class="logo"><img src="../../brand/logo-horizontal-cropped.png"></div>
+</section>
+
+<!-- ============ B3 STEP 5 ============ -->
+<section class="s B c3">
+ <div class="grain"></div>
+ <div class="tag"><span class="pill" style="background:#14110F;color:#FFF4EA">خطوة 5</span><span style="color:#8a7a6c" class="en">5 / 5</span></div>
+ <div class="mega" style="top:300px;font-size:150px;color:#14110F">والصفحة<br><span style="color:#FF6B5B">بتترسم.</span></div>
+ <div class="sticker" style="left:220px;top:780px;width:640px;height:880px;background:#fff;border:10px solid #14110F;box-shadow:16px 16px 0 #1DA1F2;transform:rotate(3deg);overflow:hidden">
+  <div style="height:100px;background:#14110F;color:#FFF4EA;display:flex;align-items:center;padding:0 34px;font-size:40px;font-weight:900">متجري</div>
+  <div style="height:320px;background:#1DA1F2;display:flex;align-items:flex-end;padding:34px;color:#fff;font-size:64px;font-weight:900;line-height:1.05">عرض<br>الأسبوع</div>
+  <div style="padding:34px"><div style="height:34px;width:75%;background:#14110F;border-radius:8px"></div><div style="height:22px;width:90%;background:#E3D9CF;border-radius:8px;margin-top:22px"></div><div style="height:22px;width:55%;background:#E3D9CF;border-radius:8px;margin-top:16px"></div>
+  <div style="margin-top:40px;height:96px;border-radius:48px;background:#FF6B5B;color:#fff;font-weight:900;font-size:40px;display:flex;align-items:center;justify-content:center">اطلب هسي</div></div>
+ </div>
+ <div class="sticker en" style="left:70px;top:820px;padding:18px 30px;background:#F7C948;color:#14110F;font-size:44px;transform:rotate(-8deg);box-shadow:8px 8px 0 #14110F">HTML</div>
+ <div class="sticker en" style="right:60px;top:1300px;padding:18px 30px;background:#12D8EA;color:#14110F;font-size:44px;transform:rotate(7deg);box-shadow:8px 8px 0 #14110F">CSS</div>
+ <div class="logo"><img src="../../brand/logo-horizontal-light.png"></div>
+</section>
+
+</body></html>
