@@ -1,0 +1,294 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&family=Inter:wght@500;600;700;800;900&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000F21;font-family:'Tajawal',sans-serif;width:1080px;height:1920px;overflow:hidden;color:#fff}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000F21}
+.blob{position:absolute;border-radius:50%;filter:blur(100px)}
+#b1{width:1000px;height:1000px;background:#1DA1F244}
+#b2{width:900px;height:900px;background:#12D8EA2a}
+#grid{position:absolute;inset:-200px;background-image:linear-gradient(#ffffff08 2px,transparent 2px),linear-gradient(90deg,#ffffff08 2px,transparent 2px);background-size:80px 80px}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 50%,#000c 100%);z-index:60;pointer-events:none}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:58;pointer-events:none}
+#cam{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+.g{color:#19C3EE}
+/* nodes */
+.node{position:absolute;width:300px;padding:30px 26px;border-radius:40px;background:linear-gradient(160deg,#0D2A4D,#071C36);border:3px solid #ffffff18;text-align:center;box-shadow:0 30px 80px #0008}
+.node .ic{width:110px;height:110px;margin:0 auto 18px;border-radius:30px;display:flex;align-items:center;justify-content:center;background:#19C3EE1f;border:3px solid #19C3EE66}
+.node .t{font-size:46px;font-weight:900}
+.node .s{font-size:28px;color:#8FA3C7;font-weight:700;margin-top:4px}
+.ring{position:absolute;inset:-14px;border-radius:52px;border:4px solid #19C3EE;opacity:0}
+.dnsrow{margin-top:18px;background:#000F21;border-radius:16px;padding:12px 10px;font-family:'JetBrains Mono';font-size:22px;direction:ltr;color:#8FA3C7;position:relative;overflow:hidden}
+.dnsrow b{color:#19C3EE;font-weight:700}
+.dnsrow i{position:absolute;inset:0;background:#19C3EE33;transform-origin:left;transform:scaleX(0)}
+/* phone */
+#phone{position:absolute;left:640px;top:640px;width:340px;height:680px;border-radius:52px;background:#0b1a2e;border:9px solid #22324a;box-shadow:0 40px 120px #000b;overflow:hidden}
+#phone .isl{position:absolute;top:14px;left:50%;width:96px;height:26px;margin-left:-48px;background:#000;border-radius:16px;z-index:5}
+.sb{height:54px}
+.urlbar{margin:6px 16px 0;height:56px;border-radius:28px;background:#16273f;display:flex;align-items:center;padding:0 18px;gap:10px;direction:ltr}
+.urlbar .lk{width:22px;height:22px;flex:0 0 22px}
+.urltxt{font-family:'Inter';font-weight:600;font-size:24px;color:#fff;white-space:nowrap}
+.caret{display:inline-block;width:3px;height:26px;background:#19C3EE;vertical-align:middle;margin-left:2px}
+.prog{height:5px;margin:10px 16px 0;border-radius:4px;background:#ffffff12;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1DA1F2,#12D8EA);border-radius:4px}
+.page{position:absolute;left:16px;right:16px;top:150px;bottom:16px;border-radius:24px;background:#0f2138;overflow:hidden}
+.spin{position:absolute;left:50%;top:40%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;border:6px solid #ffffff18;border-top-color:#19C3EE}
+.blk{position:absolute;border-radius:14px;opacity:0}
+/* packets */
+.pk{position:absolute;padding:14px 26px;border-radius:999px;background:#19C3EE;color:#000F21;font-family:'JetBrains Mono';font-weight:700;font-size:28px;direction:ltr;white-space:nowrap;box-shadow:0 0 50px #19C3EEaa;z-index:20;opacity:0}
+.tr{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#19C3EE;z-index:19;opacity:0}
+.file{position:absolute;padding:14px 22px;border-radius:18px;background:#fff;color:#0b1a2e;font-family:'Inter';font-weight:800;font-size:28px;z-index:20;opacity:0;box-shadow:0 10px 40px #0007;display:flex;align-items:center;gap:10px}
+.file i{width:16px;height:16px;border-radius:5px;display:block}
+#keyA,#keyB{position:absolute;z-index:21;opacity:0}
+#lockBig{position:absolute;z-index:22;opacity:0}
+#https{position:absolute;padding:10px 24px;border-radius:999px;background:#3ddc97;color:#04210f;font-family:'Inter';font-weight:900;font-size:30px;z-index:22;opacity:0;direction:ltr}
+/* hud */
+.cap{position:absolute;left:50px;right:50px;top:200px;display:flex;justify-content:center;opacity:0;z-index:40}
+.capIn{display:flex;align-items:flex-start;gap:26px;max-width:980px}
+.num{flex:0 0 96px;height:96px;border-radius:28px;background:linear-gradient(135deg,#1DA1F2,#12D8EA);color:#000F21;font-family:'Inter';font-weight:900;font-size:58px;display:flex;align-items:center;justify-content:center}
+.capT{font-size:66px;font-weight:900;line-height:1.22}
+.capT small{display:block;font-size:42px;font-weight:700;color:#8FA3C7;margin-top:8px}
+.big{position:absolute;left:60px;right:60px;text-align:center;font-weight:900;z-index:40}
+.big span{display:inline-block}
+#rail{position:absolute;left:150px;right:150px;top:1470px;height:120px;z-index:30;opacity:0}
+#railLine{position:absolute;left:30px;right:30px;top:28px;height:6px;border-radius:6px;background:#ffffff18}
+#railFill{position:absolute;right:30px;top:28px;height:6px;border-radius:6px;background:linear-gradient(270deg,#1DA1F2,#12D8EA);width:0}
+.rn{position:absolute;top:0;width:62px;height:62px;margin-right:-31px;border-radius:50%;background:#0b1a2e;border:5px solid #2a3d5c;display:flex;align-items:center;justify-content:center;font-family:'Inter';font-weight:900;font-size:28px;color:#8FA3C7}
+.rn.on{background:#19C3EE;border-color:#19C3EE;color:#000F21}
+.rl{position:absolute;top:76px;width:160px;margin-right:-80px;text-align:center;font-size:26px;font-weight:800;color:#8FA3C7}
+#key{position:absolute;left:50%;top:1450px;width:330px;height:150px;margin-left:-165px;z-index:41;opacity:0}
+#keyTop{position:absolute;inset:0 0 18px 0;border-radius:30px;background:linear-gradient(180deg,#f4f7fb,#cfd8e6);color:#0b1a2e;font-family:'Inter';font-weight:800;font-size:54px;display:flex;align-items:center;justify-content:center;gap:16px;z-index:2}
+#keyBase{position:absolute;left:0;right:0;bottom:0;height:60px;border-radius:30px;background:#8a99b3}
+#bar1{position:absolute;left:180px;right:180px;top:1700px;height:14px;border-radius:10px;background:#ffffff14;z-index:40;opacity:0;overflow:hidden}
+#bar1 i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1DA1F2,#12D8EA)}
+#bar1lbl{position:absolute;left:0;right:0;top:1640px;text-align:center;font-size:34px;font-weight:800;color:#8FA3C7;z-index:40;opacity:0}
+#end{position:absolute;inset:0;z-index:45;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 70px;opacity:0;background:#000F21}
+.ln{overflow:hidden;font-size:86px;font-weight:900;line-height:1.25}
+.ln span{display:inline-block}
+#cta{margin-top:90px;display:flex;align-items:center;gap:20px;font-size:48px;font-weight:800;color:#000F21;background:linear-gradient(135deg,#1DA1F2,#12D8EA);border-radius:999px;padding:24px 54px}
+#logo{position:absolute;bottom:250px;left:0;right:0;display:flex;justify-content:center;z-index:46;opacity:0}
+#logo img{height:80px}
+#wm{position:absolute;top:100px;left:0;right:0;display:flex;justify-content:center;z-index:46}
+#wm img{height:46px;opacity:.85}
+svg.paths{position:absolute;left:0;top:0;z-index:2;overflow:visible}
+</style></head><body><div id="stage">
+<div id="grid"></div>
+<div class="blob" id="b1"></div><div class="blob" id="b2"></div>
+
+<div id="cam">
+ <svg class="paths" width="1080" height="1920">
+  <defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#12D8EA"/><stop offset="1" stop-color="#1DA1F2"/></linearGradient></defs>
+  <path id="pDNS" d="M640 860 C 540 760, 500 760, 400 790" fill="none" stroke="#ffffff1c" stroke-width="5" stroke-dasharray="10 14"/>
+  <path id="pDNSb" d="M400 790 C 500 860, 560 900, 640 900" fill="none" stroke="none"/>
+  <path id="pSRV" d="M640 1110 C 540 1110, 500 1180, 400 1200" fill="none" stroke="#ffffff1c" stroke-width="5" stroke-dasharray="10 14"/>
+  <path id="pSRVlive" d="M640 1110 C 540 1110, 500 1180, 400 1200" fill="none" stroke="url(#lg)" stroke-width="8" stroke-linecap="round"/>
+  <path id="pSRVb" d="M400 1200 C 500 1220, 560 1150, 640 1150" fill="none" stroke="none"/>
+ </svg>
+
+ <div class="node" id="nDNS" style="left:100px;top:600px"><div class="ring" id="rDNS"></div>
+  <div class="ic"><svg width="62" height="62" viewBox="0 0 24 24" fill="none" stroke="#19C3EE" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></div>
+  <div class="t">DNS</div><div class="s">دفتر عناوين النت</div>
+  <div class="dnsrow" id="drow"><i id="drowHl"></i>mystore.com → <b>203.0.113.7</b></div>
+ </div>
+ <div class="node" id="nSRV" style="left:100px;top:1040px"><div class="ring" id="rSRV"></div>
+  <div class="ic"><svg width="62" height="62" viewBox="0 0 24 24" fill="none" stroke="#19C3EE" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="7" rx="2"/><rect x="4" y="14" width="16" height="7" rx="2"/><path d="M8 6.5h.01M8 17.5h.01"/></svg></div>
+  <div class="t">السيرفر</div><div class="s">ملفات الموقع هنا</div>
+ </div>
+
+ <div id="phone"><div class="isl"></div><div class="sb"></div>
+  <div class="urlbar"><svg class="lk" id="ulk" viewBox="0 0 24 24" fill="none" stroke="#8FA3C7" stroke-width="2.6" stroke-linecap="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path id="ulkArc" d="M8 10V7a4 4 0 0 1 8 0"/></svg><span class="urltxt" id="utxt"></span><span class="caret" id="ucar"></span></div>
+  <div class="prog"><i id="uprog"></i></div>
+  <div class="page" id="page"><div class="spin" id="spin"></div>
+   <div class="blk" id="k1" style="left:18px;right:18px;top:18px;height:46px;background:#1DA1F2"></div>
+   <div class="blk" id="k2" style="left:18px;right:18px;top:80px;height:170px;background:linear-gradient(135deg,#ffb347,#ff6b6b)"></div>
+   <div class="blk" id="k3" style="right:18px;width:200px;top:270px;height:26px;background:#DCE4F2"></div>
+   <div class="blk" id="k4" style="right:18px;width:250px;top:310px;height:18px;background:#5d7394"></div>
+   <div class="blk" id="k5" style="right:18px;width:180px;top:340px;height:18px;background:#5d7394"></div>
+   <div class="blk" id="k6" style="left:18px;right:18px;top:384px;height:54px;border-radius:27px;background:linear-gradient(135deg,#1DA1F2,#12D8EA)"></div>
+  </div>
+ </div>
+
+ <div class="pk" id="pk1">mystore.com ؟</div>
+ <div class="pk" id="pk2">IP: 203.0.113.7</div>
+ <div id="trails"></div>
+ <svg id="keyA" width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#19C3EE" stroke-width="2.4" stroke-linecap="round"><circle cx="8" cy="8" r="4"/><path d="M11 11l9 9M17 17l2-2M15 15l2-2"/></svg>
+ <svg id="keyB" width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#3ddc97" stroke-width="2.4" stroke-linecap="round"><circle cx="8" cy="8" r="4"/><path d="M11 11l9 9M17 17l2-2M15 15l2-2"/></svg>
+ <svg id="lockBig" width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#3ddc97" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2.5" fill="#04210f"/><path id="lbArc" d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+ <div id="https">https 🔒</div>
+ <div class="file" id="f1"><i style="background:#ff7a45"></i>HTML</div>
+ <div class="file" id="f2"><i style="background:#1DA1F2"></i>CSS</div>
+ <div class="file" id="f3"><i style="background:#f7c948"></i>JS</div>
+ <div class="file" id="f4"><i style="background:#2cb67d"></i>صور</div>
+</div>
+
+<!-- HUD -->
+<div class="big" id="h1" style="top:1600px;font-size:74px"><span>دا</span> <span>البيحصل</span> <span>في</span> <span class="g">ثانية</span> <span class="g">واحدة</span></div>
+<div class="big" id="h2" style="top:210px;font-size:76px;line-height:1.25"><span>قبل</span> <span>ما</span> <span>الصفحة</span> <span>تفتح…</span><br><span>موبايلك</span> <span>بيعمل</span> <span class="g">5</span> <span class="g">حاجات</span></div>
+<div class="cap" id="c1"><div class="capIn"><div class="num">1</div><div class="capT">بيسأل الـ <span class="g">DNS</span><small>«الموقع دا في ياتو سيرفر؟»</small></div></div></div>
+<div class="cap" id="c2"><div class="capIn"><div class="num">2</div><div class="capT">بيجيهو <span class="g">رقم السيرفر</span><small>الرقم دا اسمو IP</small></div></div></div>
+<div class="cap" id="c3"><div class="capIn"><div class="num">3</div><div class="capT">بيتصل بالسيرفر<small>ولو الرابط https، بيتفقوا على <span class="g">تشفير</span></small></div></div></div>
+<div class="cap" id="c4"><div class="capIn"><div class="num">4</div><div class="capT">السيرفر بيرسل<br><span class="g">ملفات الصفحة</span></div></div></div>
+<div class="cap" id="c5"><div class="capIn"><div class="num">5</div><div class="capT">المتصفح بيرسمها<br><span class="g">قدامك</span></div></div></div>
+<div class="big" id="h3" style="top:210px;font-size:80px;line-height:1.25"><span>وكل</span> <span>دا</span> <span>غالباً</span><br><span class="g">في</span> <span class="g">أقل</span> <span class="g">من</span> <span class="g">ثانية</span></div>
+
+<div id="rail"><div id="railLine"></div><div id="railFill"></div></div>
+<div id="key"><div id="keyTop">Enter <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#0b1a2e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v7a3 3 0 0 1-3 3H5M9 11l-4 4 4 4"/></svg></div><div id="keyBase"></div></div>
+<div id="bar1lbl">ثانية واحدة</div><div id="bar1"><i id="bar1f"></i></div>
+
+<div id="end">
+ <div class="ln"><span id="e1">لو خطوة واحدة</span></div>
+ <div class="ln"><span id="e2">فيهن اتأخرت…</span></div>
+ <div class="ln g"><span id="e3">الموقع بيبقى بطيء</span></div>
+ <div id="cta">شنو الدايرنا نشرحو المرة الجاية؟ 👇</div>
+</div>
+<div id="logo"><img src="../../brand/logo-horizontal-cropped.png" alt="SarmadaX"></div>
+<div id="wm"><img src="../../brand/logo-horizontal-cropped.png" alt="SarmadaX"></div>
+<div id="flash"></div>
+<div id="vig"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=x=>Math.max(0,Math.min(1,x));
+const seg=(t,a,b)=>cl((t-a)/(b-a));
+const lerp=(a,b,k)=>a+(b-a)*k;
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eob=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const ei=x=>x*x*x;
+function T(el,o){el.style.transform=`translate(${o.x||0}px,${o.y||0}px) scale(${o.s??1}) rotate(${o.r||0}deg)`; if(o.o!==undefined) el.style.opacity=o.o; el.style.filter=o.b?`blur(${o.b}px)`:'none';}
+function words(el,t,tin,tout,step=0.07){[...el.querySelectorAll('span')].forEach((w,i)=>{const k=eob(seg(t,tin+i*step,tin+i*step+0.35)),ko=ei(seg(t,tout,tout+0.25));T(w,{y:lerp(70,0,k)-ko*50,s:lerp(.7,1,k),o:cl(seg(t,tin+i*step,tin+i*step+0.2))*(1-ko),b:(1-cl(k))*10+ko*8});});}
+function cap(el,t,a,b){const k=eob(seg(t,a,a+0.4)),ko=ei(seg(t,b-0.25,b));T(el,{y:lerp(50,0,k)-ko*40,o:cl(seg(t,a,a+0.25))*(1-ko),b:(1-cl(k))*8+ko*8});}
+const P={}; ['pDNS','pDNSb','pSRV','pSRVb'].forEach(id=>{P[id]=$(id)});
+function at(id,k){const p=P[id],L=p.getTotalLength(),q=p.getPointAtLength(L*cl(k));return [q.x,q.y]}
+// trails
+const TR=[]; for(let i=0;i<7;i++){const d=document.createElement('div');d.className='tr';$('trails').appendChild(d);TR.push(d)}
+function packet(el,t,a,b,path){
+ const k=seg(t,a,b);
+ if(t<a||t>b+0.15){el.style.opacity=0;return false}
+ const e=eio(k),[x,y]=at(path,e);
+ el.style.left=(x-el.offsetWidth/2)+'px'; el.style.top=(y-el.offsetHeight/2)+'px';
+ T(el,{s:1+Math.sin(Math.PI*k)*.12,o:cl(seg(t,a,a+0.1))*(1-seg(t,b,b+0.15))});
+ TR.forEach((d,i)=>{const kk=eio(cl(k-(i+1)*0.035)),[tx,ty]=at(path,kk);d.style.left=tx+'px';d.style.top=ty+'px';T(d,{s:1-i*.12,o:(k>0.02&&k<1?.55-i*.07:0)})});
+ return true;
+}
+// rail
+const steps=['DNS','IP','تشفير','ملفات','عرض'];
+const rail=$('rail'); const RN=[];
+steps.forEach((s,i)=>{const pct=100-(i*25); const n=document.createElement('div');n.className='rn';n.textContent=i+1;n.style.right=(100-pct)+'%';rail.appendChild(n);RN.push(n);
+ const l=document.createElement('div');l.className='rl';l.textContent=s;l.style.right=(100-pct)+'%';rail.appendChild(l);});
+const stepAt=[5.0,7.4,9.6,12.4,15.0];
+const TOTAL=23.5; window.TOTAL=TOTAL;
+const url='mystore.com';
+window.render=function(t){
+ T($('b1'),{x:-300+Math.sin(t*.35)*130,y:-250+Math.cos(t*.3)*110});
+ T($('b2'),{x:450+Math.cos(t*.3)*150,y:1250+Math.sin(t*.4)*120});
+ T($('grid'),{x:-(t*10)%80,y:-(t*16)%80});
+ // ---------- camera
+ const close={s:2.2,x:-1242,y:-784}, wide={s:1.12,x:540-540*1.12,y:960-980*1.12}, zoom={s:1.55,x:540-810*1.55,y:960-1000*1.55};
+ let c;
+ const k1=eio(seg(t,3.0,3.9)), k2=eio(seg(t,15.0,15.7)), k3=eio(seg(t,18.0,18.8));
+ if(t<15) c={s:lerp(close.s,wide.s,k1),x:lerp(close.x,wide.x,k1),y:lerp(close.y,wide.y,k1)};
+ else if(t<18) c={s:lerp(wide.s,zoom.s,k2),x:lerp(wide.x,zoom.x,k2),y:lerp(wide.y,zoom.y,k2)};
+ else c={s:lerp(zoom.s,wide.s,k3),x:lerp(zoom.x,wide.x,k3),y:lerp(zoom.y,wide.y,k3)};
+ // slow push in hook + micro drift
+ const push=1+0.05*eio(seg(t,0,1.4))*(1-k1);
+ const dx=Math.sin(t*.7)*4, dy=Math.cos(t*.6)*4;
+ const pressShake=(t>1.45&&t<1.75)?Math.sin(t*110)*10*(1-seg(t,1.45,1.75)):0;
+ $('cam').style.transform=`translate(${c.x*push+dx+pressShake+(push-1)*-540}px,${c.y*push+dy+(push-1)*-760}px) scale(${c.s*push})`;
+ // freeze look after Enter
+ const fz=seg(t,1.5,1.6)*(1-seg(t,3.4,4.0));
+ $('cam').style.filter=`grayscale(${fz*.85}) brightness(${1-fz*.15})`;
+ $('flash').style.opacity=.85*Math.max(0,1-Math.abs(t-1.5)/0.12)*(t>1.42?1:0);
+ // ---------- phone url typing
+ const n=Math.floor(seg(t,0.35,1.15)*url.length+0.0001);
+ $('utxt').textContent=url.slice(0,n);
+ $('ucar').style.opacity=t<1.5?((Math.floor(t*3)%2===0||(t>0.35&&t<1.15))?1:0):0;
+ const prog=[0,0.08,0.22,0.45,0.75,1][Math.max(0,stepAt.filter(s=>t>=s).length)];
+ const prevProg=[0,0,0.08,0.22,0.45,0.75][Math.max(0,stepAt.filter(s=>t>=s).length)];
+ const si=stepAt.filter(s=>t>=s).length-1;
+ const pk=si>=0?eo(seg(t,stepAt[si],stepAt[si]+1.2)):0;
+ $('uprog').style.width=(t<1.5?0:lerp(prevProg,prog,pk)*100)+'%';
+ $('spin').style.transform=`rotate(${t*360}deg)`;
+ $('spin').style.opacity=(t>1.5&&t<15.7)?1:0;
+ // https lock in url
+ const lockOn=t>11.3;
+ $('ulk').style.stroke=lockOn?'#3ddc97':'#8FA3C7';
+ // ---------- key press
+ const kin=eob(seg(t,0.9,1.25)), kout=ei(seg(t,2.0,2.3));
+ T($('key'),{y:lerp(120,0,kin)+kout*200,o:cl(seg(t,0.9,1.05))*(1-kout)});
+ const press=(t>1.38&&t<1.62)?Math.sin(Math.PI*seg(t,1.38,1.62)):0;
+ $('keyTop').style.transform=`translateY(${press*16}px)`;
+ // ---------- hook texts
+ words($('h1'),t,1.6,3.05,0.08);
+ words($('h2'),t,3.6,4.85,0.06);
+ // nodes appear
+ const nd=eob(seg(t,3.5,4.1)), ns=eob(seg(t,3.7,4.3));
+ T($('nDNS'),{x:lerp(-120,0,nd),s:lerp(.8,1,nd),o:cl(seg(t,3.5,3.8))});
+ T($('nSRV'),{x:lerp(-120,0,ns),s:lerp(.8,1,ns),o:cl(seg(t,3.7,4.0))});
+ // paths: dashed flow animation
+ [$('pDNS'),$('pSRV')].forEach(p=>{p.style.strokeDashoffset=-t*60; p.style.opacity=seg(t,3.6,4.2)});
+ // rail
+ const rv=seg(t,3.9,4.3)*(1-seg(t,20.2,20.5));
+ T($('rail'),{y:lerp(40,0,eo(seg(t,3.9,4.3))),o:rv});
+ RN.forEach((d,i)=>{const on=t>=stepAt[i]; d.classList.toggle('on',on); const pop=eob(seg(t,stepAt[i],stepAt[i]+0.3)); d.style.transform=`scale(${on?lerp(1.4,1,pop):1})`;});
+ const rf=si>=0?lerp(Math.max(0,si-1)*25,si*25,eo(seg(t,stepAt[si],stepAt[si]+0.5))):0;
+ $('railFill').style.width=`calc(${rf}% - ${rf/100*60}px)`;
+ // captions
+ cap($('c1'),t,5.0,7.35); cap($('c2'),t,7.4,9.55); cap($('c3'),t,9.6,12.35); cap($('c4'),t,12.4,14.95); cap($('c5'),t,15.0,18.0);
+ // ---------- STEP 1: packet to DNS
+ packet($('pk1'),t,5.4,6.5,'pDNS');
+ const a1=Math.sin(Math.PI*seg(t,6.45,7.0));
+ T($('rDNS'),{s:1+seg(t,6.45,7.0)*.12,o:a1});
+ // ---------- STEP 2: lookup + IP back
+ $('drowHl').style.transform=`scaleX(${eio(seg(t,7.5,8.0))})`;
+ const used2=packet($('pk2'),t,8.0,9.1,'pDNSb');
+ if(!used2 && !(t>=5.4&&t<=6.65) && !(t>=12.7&&t<15)) TR.forEach(d=>d.style.opacity=0);
+ // ---------- STEP 3: connect + handshake
+ const live=$('pSRVlive'),LL=live.getTotalLength();
+ live.style.strokeDasharray=LL; live.style.strokeDashoffset=LL*(1-eio(seg(t,9.8,10.5)));
+ live.style.opacity=(t<18.6?1:0)*(1-seg(t,18.3,18.6));
+ T($('rSRV'),{s:1+seg(t,10.4,10.95)*.12,o:Math.sin(Math.PI*seg(t,10.4,10.95))});
+ const mid=at('pSRV',0.5);
+ const ka=eio(seg(t,10.5,11.2));
+ const pa=at('pSRV',lerp(0,0.5,ka)), pb=at('pSRV',lerp(1,0.5,ka));
+ $('keyA').style.left=(pa[0]-35)+'px'; $('keyA').style.top=(pa[1]-35-60)+'px';
+ $('keyB').style.left=(pb[0]-35)+'px'; $('keyB').style.top=(pb[1]-35-60)+'px';
+ const kv=seg(t,10.5,10.65)*(1-seg(t,11.2,11.3));
+ T($('keyA'),{o:kv,r:ka*-30}); T($('keyB'),{o:kv,r:ka*30,s:-1});
+ $('keyB').style.transform=`scaleX(-1) rotate(${ka*30}deg)`;
+ const lb=eob(seg(t,11.2,11.55));
+ $('lockBig').style.left=(mid[0]-60)+'px'; $('lockBig').style.top=(mid[1]-60-70)+'px';
+ T($('lockBig'),{s:lerp(.3,1,lb)*(1-0.0*seg(t,12.2,12.4)),o:cl(seg(t,11.2,11.3))*(1-seg(t,12.2,12.4))});
+ $('lbArc').setAttribute('d', t<11.45?'M8 10V5a4 4 0 0 1 8 0':'M8 10V7a4 4 0 0 1 8 0v3');
+ const hs=eob(seg(t,11.4,11.75));
+ $('https').style.left=(mid[0]-90)+'px'; $('https').style.top=(mid[1]+10)+'px';
+ T($('https'),{s:lerp(.5,1,hs),o:cl(seg(t,11.4,11.5))*(1-seg(t,12.2,12.4))});
+ // ---------- STEP 4: files stream
+ ['f1','f2','f3','f4'].forEach((id,i)=>{const a=12.7+i*0.38,b=a+1.0;const el=$(id);
+  if(t<a||t>b+0.2){el.style.opacity=0;return}
+  const k=eio(seg(t,a,b)),[x,y]=at('pSRVb',k);
+  el.style.left=(x-el.offsetWidth/2)+'px'; el.style.top=(y-el.offsetHeight/2-20)+'px';
+  T(el,{s:lerp(.6,1,eob(seg(t,a,a+0.3)))*(1-0.4*seg(t,b-0.15,b)),r:Math.sin(Math.PI*k)*-8,o:cl(seg(t,a,a+0.1))*(1-seg(t,b-0.1,b+0.1))});
+ });
+ // phone pulse on file arrival
+ const arr=[13.7,14.08,14.46,14.84].reduce((m,a)=>Math.max(m,Math.sin(Math.PI*seg(t,a,a+0.25))),0);
+ $('phone').style.boxShadow=`0 40px 120px #000b, 0 0 ${arr*80}px #19C3EE${Math.round(arr*160).toString(16).padStart(2,'0')}`;
+ // ---------- STEP 5: render page
+ ['k1','k2','k3','k4','k5','k6'].forEach((id,i)=>{const a=15.7+i*0.3;const k=eob(seg(t,a,a+0.4));
+  T($(id),{y:lerp(40,0,k),s:lerp(.92,1,k),o:cl(seg(t,a,a+0.2))});});
+ // ---------- less than a second
+ words($('h3'),t,18.3,20.1,0.07);
+ const bl=seg(t,18.4,18.7)*(1-seg(t,20.0,20.3));
+ $('bar1').style.opacity=bl; $('bar1lbl').style.opacity=bl;
+ $('bar1f').style.width=(eio(seg(t,18.5,19.6))*82)+'%';
+ // nodes fade at end
+ // ---------- END
+ const ev=seg(t,20.3,20.6);
+ $('end').style.opacity=ev;
+ ['e1','e2','e3'].forEach((id,i)=>{const k=eo(seg(t,20.5+i*0.22,20.95+i*0.22));T($(id),{y:lerp(120,0,k),o:k})});
+ const ck=eob(seg(t,21.4,21.8)); T($('cta'),{s:lerp(.6,1,ck)*(1+Math.sin(Math.max(0,t-21.8)*5)*.02*(t>21.8?1:0)),o:cl(seg(t,21.4,21.55))});
+ T($('logo'),{o:seg(t,21.8,22.2),y:lerp(30,0,eo(seg(t,21.8,22.3)))});
+ $('wm').style.opacity=(1-seg(t,20.2,20.5))*seg(t,3.6,4.0);
+};
+render(0);
+</script></body></html>
