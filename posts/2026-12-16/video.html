@@ -1,0 +1,153 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;font-family:'Tajawal',sans-serif;color:#000F21;background:#EEF3F9}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(120% 70% at 50% 0%,#ffffff 0%,#EEF3F9 55%,#E3EAF3 100%)}
+.orb{position:absolute;border-radius:50%}
+#o1{width:900px;height:900px;background:radial-gradient(circle,#12D8EA26 0%,transparent 65%)}
+#o2{width:1000px;height:1000px;background:radial-gradient(circle,#F0475E14 0%,transparent 65%)}
+#grain{position:absolute;inset:0;opacity:.035;background-image:radial-gradient(#000 1px,transparent 1px);background-size:5px 5px;z-index:90;pointer-events:none}
+#cam{position:absolute;inset:0;transform-origin:540px 1000px}
+.en{font-family:'Inter';direction:ltr;display:inline-block;unicode-bidi:isolate}
+.b{color:#1DA1F2}.r{color:#F0475E}
+.ttl{position:absolute;left:80px;right:80px;font-weight:900;line-height:1.1;letter-spacing:-1px}
+.ln{display:block;overflow:hidden;padding:.28em 6px .14em;margin:-.28em 0 -.14em}
+.ln>span{display:inline-block}
+.sub{position:absolute;left:80px;right:80px;font-size:48px;font-weight:700;color:#4A5D78;line-height:1.45}
+/* chat */
+#chat{position:absolute;left:70px;right:70px;top:640px;height:930px;background:#fff;border-radius:56px;box-shadow:0 60px 120px #0b2a5224,0 14px 34px #0b2a5214;overflow:hidden}
+#chdr{height:130px;background:#F4F7FB;display:flex;align-items:center;gap:22px;padding:0 40px;border-bottom:2px solid #E3EAF3}
+.av{width:78px;height:78px;border-radius:50%;background:#C9D3E0;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:900;color:#fff}
+#cname{font-size:38px;font-weight:900;direction:ltr;font-family:'Inter';letter-spacing:1px}
+.cs{font-size:28px;color:#8494AD;font-weight:700}
+#bubble{position:absolute;right:36px;left:70px;top:180px;background:#EEF3F9;border-radius:40px;border-top-right-radius:10px;padding:36px 40px;font-size:46px;font-weight:700;line-height:1.6;transform-origin:90% 0}
+.mk{position:relative;display:inline;padding:2px 4px;border-radius:10px;background-image:linear-gradient(#FFD4DB,#FFD4DB);background-repeat:no-repeat;background-position:right center;background-size:0% 100%}
+.badge{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:#F0475E;color:#fff;font-family:'Inter';font-weight:900;font-size:30px;vertical-align:middle;margin-left:10px;transform:scale(0);box-shadow:0 8px 20px #F0475E55}
+.lnk{color:#1677c9;text-decoration:underline;font-family:'Inter';direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+#time{position:absolute;left:30px;bottom:18px;font-size:24px;color:#8494AD;font-family:'Inter';direction:ltr}
+#menu{position:absolute;right:120px;top:560px;width:380px;background:#fff;border-radius:34px;box-shadow:0 40px 80px #0b2a5233;overflow:hidden;opacity:0;transform-origin:80% 0}
+#menu div{display:flex;align-items:center;gap:20px;padding:28px 36px;font-size:40px;font-weight:800;border-top:2px solid #EEF3F9}
+#menu div:first-child{border-top:0}
+#del{color:#F0475E}
+#deleted{position:absolute;right:40px;top:180px;background:#F4F7FB;border-radius:30px;padding:22px 30px;font-size:34px;font-weight:700;color:#8494AD;font-style:italic;opacity:0}
+.finger{position:absolute;width:110px;height:110px;border-radius:50%;background:#ffffff66;border:5px solid #0B1A2E;z-index:25;margin:-55px 0 0 -55px;box-shadow:0 10px 30px #0006;opacity:0}
+/* HUD */
+#hud{position:absolute;top:170px;left:80px;right:80px;opacity:0}
+#hudTop{display:flex;align-items:center;gap:22px}
+#hudN{direction:ltr;font-family:'Inter';font-weight:900;font-size:38px;color:#fff;background:#F0475E;border-radius:999px;padding:10px 30px}
+#hudBar{flex:1;display:flex;gap:10px}
+#hudBar i{flex:1;height:10px;border-radius:10px;background:#000F2118;overflow:hidden;position:relative}
+#hudBar i b{position:absolute;inset:0;background:#F0475E;transform-origin:right;transform:scaleX(0);border-radius:10px}
+.sign{position:absolute;top:110px;left:0;right:0;font-size:80px;font-weight:900;line-height:1.15;opacity:0}
+.sign small{display:block;font-size:44px;font-weight:700;color:#4A5D78;margin-top:10px}
+#end{position:absolute;inset:0;opacity:0}
+#logo{position:absolute;bottom:90px;left:0;right:0;display:flex;justify-content:center;z-index:60}
+#logo img{height:58px}
+</style></head><body><div id="stage">
+<div class="orb" id="o1"></div><div class="orb" id="o2"></div>
+<div id="cam">
+ <!-- hook titles -->
+ <div class="ttl" id="t1" style="top:200px;font-size:104px"><span class="ln"><span>ما تضغط <span class="r">✋</span></span></span><span class="ln"><span class="b">قبل ما تشوف</span></span><span class="ln"><span class="b">الخمسة ديل</span></span></div>
+ <!-- signs HUD -->
+ <div id="hud"><div id="hudTop"><div id="hudN">علامة 1 / 5</div><div id="hudBar"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div></div>
+  <div class="sign" id="g1">اسم الموقع فيهو<br><span class="r">غلطة أو كلمة زيادة</span></div>
+  <div class="sign" id="g2">رابط مختصر<br><span class="r">من رقم ما بتعرفو</span></div>
+  <div class="sign" id="g3">استعجال:<br><span class="r">«بعد ساعة بس!»</span></div>
+  <div class="sign" id="g4">جائزة في مسابقة<br><span class="r">ما دخلتها أصلاً</span></div>
+  <div class="sign" id="g5">بيطلب منك<br><span class="r">كود أو كلمة سر</span></div>
+  <div class="sign" id="g6" style="font-size:96px">5 من 5 <span class="r">🚩</span><br><small>الرسالة دي احتيال</small></div>
+ </div>
+
+ <div id="chat">
+  <div id="chdr"><div class="av">؟</div><div><div id="cname"><span class="mk" id="m2a">+249 9•• ••• •••</span></div><div class="cs">رقم ما محفوظ عندك</div></div></div>
+  <div id="bubble">
+   <span class="badge" id="b4">4</span><span class="mk" id="m4">🎉 مبروك! رقمك كسب جائزة في سحب نهاية السنة</span><br>
+   <span class="badge" id="b1">1</span>استلم جائزتك: <span class="mk" id="m1"><span class="lnk">rnystore-prize.com</span></span><br>
+   <span class="badge" id="b2">2</span>أو من هنا: <span class="mk" id="m2"><span class="lnk">bit.ly/x7Kq2</span></span><br>
+   <span class="badge" id="b3">3</span><span class="mk" id="m3">⏰ الجائزة بتتلغى بعد ساعة!</span><br>
+   <span class="badge" id="b5">5</span><span class="mk" id="m5">ورسّل لينا الكود الحيجيك عشان نأكد</span>
+   <div id="time">9:41 PM</div>
+  </div>
+  <div id="deleted">🚫 الرسالة دي اتمسحت</div>
+  <div id="menu"><div>↩︎ رد</div><div>📋 نسخ</div><div id="del">🗑️ حذف</div></div>
+  <div class="finger" id="fg"></div>
+ </div>
+</div>
+
+<div id="end">
+ <div class="ttl" id="e1" style="top:470px;font-size:100px;text-align:center"><span class="ln"><span>لو لقيت</span></span><span class="ln"><span>علامة <span class="r">واحدة</span> بس…</span></span></div>
+ <div id="trash" style="position:absolute;left:50%;top:830px;width:280px;height:280px;margin-left:-140px;border-radius:80px;background:linear-gradient(135deg,#FF7A8A,#F0475E);display:flex;align-items:center;justify-content:center;font-size:150px;box-shadow:0 60px 120px #F0475E44">🗑️</div>
+ <div class="ttl" id="e2" style="top:1180px;font-size:130px;text-align:center"><span class="ln"><span>امسحها</span></span></div>
+ <div id="cta" style="position:absolute;left:50%;top:1440px;transform:translateX(-50%);white-space:nowrap;background:#000F21;color:#fff;border-radius:999px;padding:26px 50px;font-size:42px;font-weight:800;box-shadow:0 30px 60px #000f2133">رسّل الفيديو لأهلك، خصوصاً الكبار 🤍</div>
+</div>
+<div id="logo"><img src="../../brand/logo-horizontal-light.png" alt="SarmadaX"></div>
+<div id="grain"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=x=>Math.max(0,Math.min(1,x));
+const seg=(t,a,b)=>cl((t-a)/(b-a));
+const lerp=(a,b,k)=>a+(b-a)*k;
+const eo=x=>1-Math.pow(1-x,4);
+const eio=x=>x<.5?8*x*x*x*x:1-Math.pow(-2*x+2,4)/2;
+const spr=x=>x<=0?0:x>=1?1:1-Math.exp(-6.5*x)*Math.cos(8.5*x)*(1-x);
+function T(el,o){el.style.transform=`translate(${o.x||0}px,${o.y||0}px) scale(${o.s??1}) rotate(${o.r||0}deg)`;if(o.o!==undefined)el.style.opacity=o.o;el.style.filter=o.b>0.05?`blur(${o.b}px)`:'none';}
+function lines(el,t,tin,tout,step=0.09){[...el.querySelectorAll(':scope > .ln > span')].forEach((s,i)=>{const k=eo(seg(t,tin+i*step,tin+i*step+0.6)),ko=eio(seg(t,tout+i*0.04,tout+i*0.04+0.4));s.style.transform=`translateY(${(1-k)*115-ko*115}%)`;});el.style.opacity=t>=tin-0.01&&t<tout+0.6?1:0;}
+const SIG=[3.4,6.0,8.6,11.2,13.8];   // sign starts; order: 1 domain, 2 short link, 3 urgency, 4 prize, 5 code
+const ALL=16.4, DEL=17.2, END=19.6;
+const TOTAL=23.4; window.TOTAL=TOTAL;
+// bubble line y-centres (inside chat) for camera focus
+const focusY={1:1000,2:1070,3:1140,4:930,5:1215};
+window.render=function(t){
+ T($('o1'),{x:600+Math.sin(t*.3)*80,y:-200+Math.cos(t*.25)*60});
+ T($('o2'),{x:-300+Math.cos(t*.27)*90,y:1300+Math.sin(t*.33)*80});
+ // camera: gentle push towards the active sign
+ let si=-1; SIG.forEach((s,i)=>{if(t>=s) si=i});
+ const active=si>=0&&t<ALL?si+1:0;
+ let zs=1, zy=0;
+ if(active){const k=eio(seg(t,SIG[si],SIG[si]+0.6)); zs=lerp(1.0,1.06,k); zy=lerp(0,(1000-focusY[active])*0.5,k);}
+ const back=eio(seg(t,ALL,ALL+0.6)); if(t>=ALL){zs=lerp(1.06,1,back);zy=lerp(zy,0,back);}
+ const shake=(t>DEL+0.6&&t<DEL+0.9)?Math.sin(t*110)*6*(1-seg(t,DEL+0.6,DEL+0.9)):0;
+ const endK=eio(seg(t,END,END+0.5));
+ $('cam').style.transform=`translate(${Math.sin(t*.5)*3+shake}px,${zy+Math.cos(t*.4)*3-endK*140}px) scale(${zs*lerp(1,.94,endK)})`;
+ $('cam').style.opacity=1-endK; $('cam').style.filter=endK>0.02?`blur(${endK*12}px)`:'none';
+ // ---- hook
+ lines($('t1'),t,0.1,SIG[0]-0.45,0.1);
+ const ck=spr(seg(t,0.2,1.0)); T($('chat'),{y:lerp(420,0,ck),o:cl(seg(t,0.2,0.4))});
+ const bk=spr(seg(t,0.8,1.4)); T($('bubble'),{s:lerp(.6,1,bk)*(t<DEL+0.75?1:1-eio(seg(t,DEL+0.75,DEL+1.15))),o:cl(seg(t,0.8,0.95))*(t<DEL+0.75?1:1-seg(t,DEL+0.9,DEL+1.15))});
+ // ---- HUD
+ const hv=seg(t,SIG[0]-0.1,SIG[0]+0.3)*(1-seg(t,END-0.2,END));
+ T($('hud'),{y:lerp(-30,0,eo(seg(t,SIG[0]-0.1,SIG[0]+0.5))),o:hv});
+ $('hudN').textContent=`علامة ${Math.max(1,Math.min(5,si+1))} / 5`;
+ $('hudN').style.visibility=t>=ALL?'hidden':'visible';
+ [...$('hudBar').querySelectorAll('b')].forEach((b,i)=>{b.style.transform=`scaleX(${eo(seg(t,SIG[i]+0.1,SIG[i]+0.6))})`;});
+ ['g1','g2','g3','g4','g5'].forEach((id,i)=>{const a=SIG[i],b=i<4?SIG[i+1]:ALL;
+  const k=eo(seg(t,a+0.05,a+0.5)),ko=eio(seg(t,b-0.2,b+0.1));
+  T($(id),{y:lerp(50,0,k)-ko*40,o:k*(1-ko),b:(1-k)*8+ko*8});});
+ const g6=eo(seg(t,ALL+0.05,ALL+0.5)); T($('g6'),{y:lerp(50,0,g6),o:g6*(1-seg(t,END-0.3,END)),b:(1-g6)*8});
+ // ---- marks + badges
+ const marks={1:['m1'],2:['m2','m2a'],3:['m3'],4:['m4'],5:['m5']};
+ for(let n=1;n<=5;n++){const a=SIG[n-1];const k=eo(seg(t,a+0.2,a+0.75));
+  marks[n].forEach(id=>{$(id).style.backgroundSize=`${k*100}% 100%`;});
+  const bb=spr(seg(t,a+0.55,a+1.0)); $('b'+n).style.transform=`scale(${bb})`;}
+ // ---- delete sequence
+ const fg=$('fg'); const fx=520,fy=420;
+ const fin=eo(seg(t,DEL-0.4,DEL)), fout=seg(t,DEL+0.9,DEL+1.1);
+ const fx2=lerp(fx,630,eio(seg(t,DEL+0.35,DEL+0.6))), fy2=lerp(fy,815,eio(seg(t,DEL+0.35,DEL+0.6)));
+ fg.style.left=fx2+'px'; fg.style.top=lerp(fy+300,fy,fin)+(fy2-fy)+'px';
+ const press=(t>DEL&&t<DEL+0.25)||(t>DEL+0.62&&t<DEL+0.75)?.82:1;
+ T(fg,{s:press,o:fin*(1-fout)});
+ const mk=spr(seg(t,DEL+0.2,DEL+0.55)); $('menu').style.opacity=cl(seg(t,DEL+0.2,DEL+0.3))*(1-seg(t,DEL+0.7,DEL+0.85)); $('menu').style.transform=`scale(${lerp(.6,1,mk)})`;
+ $('del').style.background=(t>DEL+0.6&&t<DEL+0.8)?'#FFE3E8':'transparent';
+ const dk=eo(seg(t,DEL+1.05,DEL+1.4)); T($('deleted'),{y:lerp(20,0,dk),o:dk});
+ // ---- END
+ $('end').style.opacity=t>END?1:0;
+ lines($('e1'),t,END+0.15,99,0.12);
+ const tk=spr(seg(t,END+0.6,END+1.3)); T($('trash'),{s:lerp(.3,1,tk),r:lerp(-16,0,tk)+(t>END+1.3?Math.sin((t-END-1.3)*9)*3*Math.exp(-(t-END-1.3)*2):0),o:cl(seg(t,END+0.6,END+0.75))});
+ lines($('e2'),t,END+1.0,99);
+ const ct=spr(seg(t,END+1.6,END+2.2)); $('cta').style.transform=`translateX(-50%) translateY(${lerp(60,0,ct)}px) scale(${lerp(.85,1,ct)})`; $('cta').style.opacity=cl(seg(t,END+1.6,END+1.75));
+ $('logo').style.opacity=seg(t,0.4,0.8);
+};
+render(0);
+</script></body></html>
