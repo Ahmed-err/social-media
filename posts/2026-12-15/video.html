@@ -1,0 +1,223 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&family=Inter:wght@600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;font-family:'Tajawal',sans-serif;color:#000F21;background:#EEF3F9}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(120% 70% at 50% 0%,#ffffff 0%,#EEF3F9 55%,#E3EAF3 100%)}
+.orb{position:absolute;border-radius:50%}
+#o1{width:900px;height:900px;background:radial-gradient(circle,#12D8EA26 0%,transparent 65%)}
+#o2{width:1000px;height:1000px;background:radial-gradient(circle,#1DA1F21c 0%,transparent 65%)}
+#grain{position:absolute;inset:0;opacity:.035;background-image:radial-gradient(#000 1px,transparent 1px);background-size:5px 5px;z-index:90;pointer-events:none}
+#cam{position:absolute;inset:0;transform-origin:540px 960px}
+.scene{position:absolute;inset:0;opacity:0}
+.en{font-family:'Inter';direction:ltr;display:inline-block}
+.b{color:#1DA1F2}
+.ttl{position:absolute;left:80px;right:80px;font-weight:900;line-height:1.1;letter-spacing:-1px}
+.ln{display:block;overflow:hidden;padding:.28em 6px .14em;margin:-.28em 0 -.14em}
+.ln>span{display:inline-block}
+.sub{position:absolute;left:80px;right:80px;font-size:52px;font-weight:700;color:#4A5D78;line-height:1.45}
+.hl{position:relative;display:inline-block}
+.hl i{position:absolute;left:-6px;right:-6px;bottom:4px;height:40%;background:#12D8EA88;z-index:-1;transform-origin:right;transform:scaleX(0);border-radius:6px}
+/* code card */
+.code{position:absolute;left:80px;right:80px;background:#0B1A2E;border-radius:44px;box-shadow:0 60px 120px #0b2a5240;overflow:hidden;direction:ltr;text-align:left}
+.code .bar{height:70px;background:#13243a;display:flex;align-items:center;gap:14px;padding:0 30px}
+.code .bar i{width:18px;height:18px;border-radius:50%;display:block}
+.code pre{font-family:'JetBrains Mono';font-weight:500;font-size:40px;line-height:1.7;color:#C9D6E8;padding:36px 44px 44px;white-space:pre}
+.kw{color:#7FB4FF}.st{color:#3ddc97}.cm{color:#5d7394}
+.api{position:relative;color:#000F21;font-weight:700;padding:0 6px;border-radius:8px}
+.api::before{content:"";position:absolute;inset:0;background:#12D8EA;border-radius:8px;z-index:-1;transform-origin:left;transform:scaleX(var(--k,0))}
+.api.off{color:#7FB4FF}
+/* diagram */
+.node{position:absolute;width:290px;height:340px;background:#fff;border-radius:48px;box-shadow:0 50px 100px #0b2a5222,0 10px 30px #0b2a5212;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px}
+.node .ic{width:150px;height:150px;border-radius:44px;display:flex;align-items:center;justify-content:center;font-size:86px;position:relative}
+.node .lb{position:relative;height:56px;width:100%;overflow:hidden;text-align:center}
+.node .lb span{position:absolute;left:0;right:0;font-size:44px;font-weight:900;white-space:nowrap}
+.chip{position:absolute;background:#fff;border-radius:999px;padding:14px 28px;font-size:36px;font-weight:800;box-shadow:0 20px 50px #0b2a522e;white-space:nowrap;z-index:5}
+.apibadge{font-family:'Inter';font-weight:900;font-size:64px;color:#000F21}
+/* phone */
+.ph{position:absolute;width:440px;height:880px;border-radius:72px;background:#fff;box-shadow:0 60px 120px #0b2a5226,0 20px 40px #0b2a521a;border:12px solid #0B1A2E;overflow:hidden}
+.ph .isl{position:absolute;top:20px;left:50%;width:130px;height:36px;margin-left:-65px;border-radius:20px;background:#0B1A2E;z-index:3}
+#logo{position:absolute;bottom:90px;left:0;right:0;display:flex;justify-content:center;z-index:60}
+#logo img{height:58px}
+</style></head><body><div id="stage">
+<div class="orb" id="o1"></div><div class="orb" id="o2"></div>
+<div id="cam">
+
+<!-- A: HOOK -->
+<div class="scene" id="A">
+ <div class="ttl" id="a1" style="top:230px;font-size:96px"><span class="ln"><span>المبرمجين</span></span><span class="ln"><span>بيقولوها كتير…</span></span></div>
+ <div class="code" id="acode" style="top:620px">
+  <div class="bar"><i style="background:#FF6B5B"></i><i style="background:#F7C948"></i><i style="background:#3ddc97"></i></div>
+<pre><span class="cm">// send the order</span>
+<span class="kw">const</span> order = <span class="kw">await</span>
+  <span class="api" id="apiTok">api</span>.send({
+    item: <span class="st">"burger"</span>,
+    qty: <span class="st">1</span>
+  });</pre>
+ </div>
+ <div class="ttl" id="a2" style="top:1240px;font-size:120px;text-align:center"><span class="ln"><span>يعني شنو <span class="en b">API</span>؟</span></span></div>
+</div>
+
+<!-- B: RESTAURANT -->
+<div class="scene" id="B">
+ <div class="ttl" id="b1" style="top:250px;font-size:100px"><span class="ln"><span>تخيّل إنك</span></span><span class="ln"><span class="b">في مطعم 🍽️</span></span></div>
+ <div class="ttl" id="b2" style="top:250px;font-size:100px"><span class="ln"><span>بتقول للجرسون</span></span><span class="ln"><span class="b">داير شنو</span></span></div>
+ <div class="ttl" id="b3" style="top:250px;font-size:100px"><span class="ln"><span>وهو بيجيب ليك</span></span><span class="ln"><span class="b">الطلب</span></span></div>
+ <div class="ttl" id="b4" style="top:250px;font-size:100px"><span class="ln"><span>الـ <span class="en">API</span> هو</span></span><span class="ln"><span class="b">الجرسون ده</span></span></div>
+ <div class="sub" id="bs1" style="top:520px"><span class="ln"><span>إنت ما بتدخل المطبخ…</span></span></div>
+ <div class="sub" id="bs4" style="top:520px"><span class="ln"><span>بيوصّل الطلبات <b style="color:#000F21">بين برنامجين</b></span></span></div>
+
+ <svg width="1080" height="1920" style="position:absolute;left:0;top:0">
+  <path id="noPath" d="M850 940 C 700 720, 380 720, 230 940" fill="none" stroke="#FF6B5B" stroke-width="7" stroke-linecap="round" stroke-dasharray="8 18"/>
+ </svg>
+ <div id="noX" style="position:absolute;left:500px;top:740px;width:80px;height:80px;border-radius:50%;background:#FF6B5B;color:#fff;font-size:50px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 16px 30px #ff6b5b55">✕</div>
+
+ <div class="node" id="nYou" style="left:710px;top:980px"><div class="ic" style="background:#E6F7FD"><span id="icYou1">🙋</span><span id="icYou2" style="position:absolute">📱</span></div>
+  <div class="lb"><span id="lbYou1">إنت</span><span id="lbYou2">تطبيقك</span></div></div>
+ <div class="node" id="nWai" style="left:395px;top:980px;box-shadow:0 50px 100px #1DA1F233,0 0 0 6px #1DA1F2"><div class="ic" style="background:linear-gradient(135deg,#1DA1F2,#12D8EA)"><span id="icWai1">🤵</span><span id="icWai2" class="apibadge" style="position:absolute">API</span></div>
+  <div class="lb"><span id="lbWai1">الجرسون</span><span id="lbWai2" class="b">الوسيط</span></div></div>
+ <div class="node" id="nKit" style="left:80px;top:980px"><div class="ic" style="background:#FFF1EA"><span id="icKit1">👨‍🍳</span><span id="icKit2" style="position:absolute">🖥️</span></div>
+  <div class="lb"><span id="lbKit1">المطبخ</span><span id="lbKit2">برنامج تاني</span></div></div>
+
+ <div class="chip" id="ticket">🧾 برقر واحد</div>
+ <div class="chip" id="plate" style="font-size:60px;padding:10px 20px">🍔</div>
+ <div class="chip en" id="req" style="background:#000F21;color:#fff">← request</div>
+ <div class="chip en" id="res" style="background:#3ddc97;color:#04210f">response →</div>
+</div>
+
+<!-- C: DELIVERY EXAMPLE -->
+<div class="scene" id="C">
+ <div class="ttl" id="c1" style="top:250px;font-size:96px"><span class="ln"><span>مثال:</span></span><span class="ln"><span class="b">تطبيق التوصيل 🛵</span></span></div>
+ <div class="sub" id="cs" style="top:510px"><span class="ln"><span>الخريطة الجواهو ما عملها براهو…</span></span></div>
+ <div class="ph" id="cph" style="left:560px;top:700px"><div class="isl"></div>
+  <div style="position:absolute;top:70px;left:24px;right:24px;font-size:38px;font-weight:900">طلبك في الطريق</div>
+  <div id="cmap" style="position:absolute;top:140px;left:24px;right:24px;height:520px;border-radius:36px;background:#F4F7FB;overflow:hidden">
+   <div id="cmapIn" style="position:absolute;inset:0;background:#E8F0E4;opacity:0">
+    <i style="position:absolute;left:0;right:0;top:120px;height:30px;background:#fff"></i>
+    <i style="position:absolute;left:0;right:0;top:330px;height:24px;background:#fff"></i>
+    <i style="position:absolute;top:0;bottom:0;left:120px;width:30px;background:#fff"></i>
+    <i style="position:absolute;top:0;bottom:0;left:270px;width:22px;background:#fff"></i>
+    <i style="position:absolute;left:150px;top:150px;width:120px;height:180px;background:#CFE8F7;border-radius:14px"></i>
+    <svg width="400" height="520" style="position:absolute;left:0;top:0"><path id="route" d="M60 470 L135 470 L135 135 L280 135 L280 60" fill="none" stroke="#1DA1F2" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div id="pin" style="position:absolute;left:252px;top:20px;font-size:56px">📍</div>
+    <div id="bike" style="position:absolute;font-size:52px">🛵</div>
+   </div>
+   <div id="cload" style="position:absolute;left:50%;top:50%;width:80px;height:80px;margin:-40px 0 0 -40px;border-radius:50%;border:9px solid #DCE4EE;border-top-color:#1DA1F2"></div>
+  </div>
+  <div style="position:absolute;left:24px;right:24px;top:690px;height:90px;border-radius:45px;background:#000F21;color:#fff;font-weight:800;font-size:34px;display:flex;align-items:center;justify-content:center">تتبّع الطلب</div>
+ </div>
+ <div class="node" id="cmapsvc" style="left:80px;top:800px;width:300px;height:330px"><div class="ic" style="background:#E8F0E4">🗺️</div><div class="lb"><span style="font-size:38px">خدمة خرائط</span></div></div>
+ <div class="chip" id="creq">🗺️ داير خريطة</div>
+ <div class="chip en" id="capi" style="background:linear-gradient(135deg,#1DA1F2,#12D8EA);color:#000F21;font-weight:900;font-size:44px">API</div>
+ <div class="sub" id="cs2" style="top:1640px;text-align:center"><span class="ln"><span>بيطلبها من خدمة خرائط <b style="color:#000F21">عن طريق <span class="en">API</span></b></span></span></div>
+</div>
+
+<!-- D: END -->
+<div class="scene" id="D">
+ <div class="ttl" id="d1" style="top:330px;font-size:96px;text-align:center;line-height:1.15"><span class="ln"><span>المرة الجاية</span></span><span class="ln"><span>لمن تسمع <span class="en b">API</span>…</span></span></div>
+ <div id="dwai" style="position:absolute;left:50%;top:760px;width:300px;height:300px;margin-left:-150px;border-radius:80px;background:linear-gradient(135deg,#1DA1F2,#12D8EA);display:flex;align-items:center;justify-content:center;font-size:170px;box-shadow:0 60px 120px #1DA1F244">🤵</div>
+ <div class="ttl" id="d2" style="top:1150px;font-size:110px;text-align:center"><span class="ln"><span>اتذكر <span class="hl" id="hl3"><i></i>الجرسون</span></span></span></div>
+ <div id="dq" style="position:absolute;left:50%;top:1400px;transform:translateX(-50%);white-space:nowrap;background:#000F21;color:#fff;border-radius:999px;padding:26px 50px;font-size:44px;font-weight:800;box-shadow:0 30px 60px #000f2133">شنو المصطلح الداير نشرحو؟ 👇</div>
+</div>
+
+</div>
+<div id="logo"><img src="../../brand/logo-horizontal-light.png" alt="SarmadaX"></div>
+<div id="grain"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=x=>Math.max(0,Math.min(1,x));
+const seg=(t,a,b)=>cl((t-a)/(b-a));
+const lerp=(a,b,k)=>a+(b-a)*k;
+const eo=x=>1-Math.pow(1-x,4);
+const eio=x=>x<.5?8*x*x*x*x:1-Math.pow(-2*x+2,4)/2;
+const spr=x=>x<=0?0:x>=1?1:1-Math.exp(-6.5*x)*Math.cos(8.5*x)*(1-x);
+function T(el,o){el.style.transform=`translate(${o.x||0}px,${o.y||0}px) scale(${o.s??1}) rotate(${o.r||0}deg)`;if(o.o!==undefined)el.style.opacity=o.o;el.style.filter=o.b>0.05?`blur(${o.b}px)`:'none';}
+function lines(el,t,tin,tout,step=0.09){
+ [...el.querySelectorAll(':scope > .ln > span')].forEach((s,i)=>{
+  const k=eo(seg(t,tin+i*step,tin+i*step+0.6)), ko=eio(seg(t,tout+i*0.04,tout+i*0.04+0.4));
+  s.style.transform=`translateY(${(1-k)*115-ko*115}%)`;});
+ el.style.opacity=t>=tin-0.01&&t<tout+0.6?1:0;
+}
+const SC={A:[0,3.4],B:[3.4,16.0],C:[16.0,20.6],D:[20.6,24.5]};
+const TOTAL=24.5; window.TOTAL=TOTAL;
+function scene(id,t,first){const [a,b]=SC[id],el=$(id);
+ const kin=first?1:eo(seg(t,a,a+0.7)),kout=id==='D'?0:eio(seg(t,b-0.12,b+0.38));
+ const vis=t>=a-0.01&&t<b+0.4; el.style.opacity=vis?cl(kin*1.6)*(1-kout):0;
+ el.style.transform=`translateY(${(1-kin)*160-kout*140}px) scale(${lerp(1.04,1,kin)*lerp(1,.94,kout)})`;
+ el.style.filter=(!first&&kin<0.98)||kout>0.02?`blur(${(first?0:(1-kin)*10)+kout*12}px)`:'none';}
+// travel helper along a quadratic arc between two points
+function fly(el,t,a,b,x0,y0,x1,y1,lift=160){
+ if(t<a||t>b+0.05){el.style.opacity=0;return}
+ const k=eio(seg(t,a,b)),x=lerp(x0,x1,k),y=lerp(y0,y1,k)-Math.sin(Math.PI*k)*lift;
+ const w=el.offsetWidth,h=el.offsetHeight; el.style.left=(x-w/2)+'px'; el.style.top=(y-h/2)+'px';
+ T(el,{s:lerp(.6,1,eo(seg(t,a,a+0.25)))*(1-0.3*seg(t,b-0.1,b)),o:cl(seg(t,a,a+0.08))*(1-seg(t,b-0.06,b+0.05)),b:Math.sin(Math.PI*k)*2});
+}
+function pulse(el,t,at){const p=Math.sin(Math.PI*seg(t,at,at+0.35));el.style.transform=`scale(${1+p*.06})`;}
+function swap(a,b,t,at,dy=60){const k=eo(seg(t,at,at+0.5));T(a,{y:-k*dy,o:1-k});T(b,{y:(1-k)*dy,o:k});}
+window.render=function(t){
+ T($('o1'),{x:600+Math.sin(t*.3)*80,y:-200+Math.cos(t*.25)*60});
+ T($('o2'),{x:-300+Math.cos(t*.27)*90,y:1300+Math.sin(t*.33)*80});
+ const punch=0.03*Math.sin(Math.PI*seg(t,1.1,1.7));
+ $('cam').style.transform=`translate(${Math.sin(t*.5)*3}px,${Math.cos(t*.4)*3}px) scale(${1+punch+0.012*Math.sin(t*.2)})`;
+ scene('A',t,true); scene('B',t); scene('C',t); scene('D',t);
+ // ---- A
+ lines($('a1'),t,0.1,99);
+ const ck=spr(seg(t,0.25,1.0)); T($('acode'),{y:lerp(260,0,ck),r:lerp(4,0,ck),o:cl(seg(t,0.25,0.45))});
+ $('apiTok').style.setProperty('--k',eo(seg(t,1.15,1.55)));
+ $('apiTok').style.color=t>1.3?'#000F21':'#7FB4FF';
+ lines($('a2'),t,1.55,99);
+ // ---- B
+ const B0=SC.B[0];
+ lines($('b1'),t,B0+0.15,B0+2.7); lines($('bs1'),t,B0+0.55,B0+2.7);
+ lines($('b2'),t,B0+3.15,B0+6.1);
+ lines($('b3'),t,B0+6.45,B0+8.9);
+ lines($('b4'),t,B0+9.2,99); lines($('bs4'),t,B0+9.6,99);
+ [['nYou',0.2],['nWai',0.45],['nKit',0.3]].forEach(([id,d])=>{const k=spr(seg(t,B0+d,B0+d+0.7));T($(id),{y:lerp(200,0,k),o:cl(k*1.5)});});
+ // waiter hidden at first? keep it, but dim until step 2
+ $('nWai').style.opacity=cl(spr(seg(t,B0+0.45,B0+1.15))*1.5)*(t<B0+2.9?0.25:1)+(t>=B0+2.9?0:0);
+ if(t>=B0+2.9){const k=eo(seg(t,B0+2.9,B0+3.3)); $('nWai').style.opacity=lerp(.25,1,k);}
+ // forbidden direct path
+ const np=$('noPath'),NL=np.getTotalLength();
+ np.style.strokeDasharray=NL; np.style.strokeDashoffset=NL*(1-eio(seg(t,B0+1.0,B0+1.7)));
+ np.style.opacity=1-seg(t,B0+2.7,B0+3.0);
+ const nx=spr(seg(t,B0+1.7,B0+2.1)); T($('noX'),{s:nx,o:cl(nx*2)*(1-seg(t,B0+2.7,B0+3.0))});
+ // ticket: you -> waiter -> kitchen
+ const Y=1080, xYou=855, xWai=540, xKit=225;
+ if(t<B0+4.75) fly($('ticket'),t,B0+3.6,B0+4.4,xYou,Y-60,xWai,Y-60,150);
+ else fly($('ticket'),t,B0+4.75,B0+5.55,xWai,Y-60,xKit,Y-60,150);
+ // plate: kitchen -> waiter -> you
+ if(t<B0+7.55) fly($('plate'),t,B0+6.8,B0+7.5,xKit,Y-60,xWai,Y-60,150);
+ else fly($('plate'),t,B0+7.55,B0+8.3,xWai,Y-60,xYou,Y-60,150);
+ pulse($('nWai'),t,B0+4.4); pulse($('nKit'),t,B0+5.55); pulse($('nWai'),t,B0+7.5); pulse($('nYou'),t,B0+8.3);
+ // the reveal: relabel everything
+ const R=B0+9.3;
+ swap($('lbYou1'),$('lbYou2'),t,R); swap($('lbWai1'),$('lbWai2'),t,R+0.12); swap($('lbKit1'),$('lbKit2'),t,R+0.24);
+ swap($('icYou1'),$('icYou2'),t,R,40); swap($('icWai1'),$('icWai2'),t,R+0.12,40); swap($('icKit1'),$('icKit2'),t,R+0.24,40);
+ // request / response loop in the reveal
+ fly($('req'),t,R+1.0,R+1.9,xYou,Y-70,xKit,Y-70,230);
+ fly($('res'),t,R+2.1,R+3.0,xKit,Y+300,xYou,Y+300,-120);
+ // ---- C
+ const C0=SC.C[0];
+ lines($('c1'),t,C0+0.15,99); lines($('cs'),t,C0+0.5,99);
+ const p=spr(seg(t,C0+0.3,1+C0+0.0)); T($('cph'),{y:lerp(300,0,p),o:cl(p*1.4)});
+ const s=spr(seg(t,C0+0.5,C0+1.2)); T($('cmapsvc'),{x:lerp(-200,0,s),o:cl(s*1.4)});
+ $('cload').style.transform=`rotate(${t*400}deg)`; $('cload').style.opacity=t<C0+2.9?1:0;
+ fly($('creq'),t,C0+1.3,C0+2.1,780,780,230,880,180);
+ const ca=spr(seg(t,C0+1.9,C0+2.3)); $('capi').style.left='430px'; $('capi').style.top='1180px';
+ T($('capi'),{s:lerp(.3,1,ca),o:cl(seg(t,C0+1.9,C0+2.0))});
+ const mk=eo(seg(t,C0+2.6,C0+3.1)); $('cmapIn').style.opacity=mk; $('cmapIn').style.transform=`scale(${lerp(1.15,1,mk)})`;
+ const route=$('route'),RL=route.getTotalLength(); route.style.strokeDasharray=RL; route.style.strokeDashoffset=RL*(1-eio(seg(t,C0+2.9,C0+4.2)));
+ const bp=route.getPointAtLength(RL*eio(seg(t,C0+2.9,C0+4.2))); $('bike').style.left=(bp.x-26)+'px'; $('bike').style.top=(bp.y-34)+'px';
+ lines($('cs2'),t,C0+2.6,99);
+ // ---- D
+ const D0=SC.D[0];
+ lines($('d1'),t,D0+0.15,99);
+ const dw=spr(seg(t,D0+0.6,D0+1.3)); T($('dwai'),{s:lerp(.3,1,dw),r:lerp(-14,0,dw),o:cl(seg(t,D0+0.6,D0+0.75))});
+ lines($('d2'),t,D0+1.1,99);
+ $('hl3').querySelector('i').style.transform=`scaleX(${eo(seg(t,D0+1.6,D0+2.0))})`;
+ const dq=spr(seg(t,D0+2.1,D0+2.7)); $('dq').style.transform=`translateX(-50%) translateY(${lerp(60,0,dq)}px) scale(${lerp(.85,1,dq)})`; $('dq').style.opacity=cl(seg(t,D0+2.1,D0+2.25));
+ $('logo').style.opacity=seg(t,0.4,0.8);
+};
+render(0);
+</script></body></html>
