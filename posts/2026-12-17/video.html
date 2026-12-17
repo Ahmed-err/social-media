@@ -1,0 +1,203 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&family=Inter:wght@600;700;800;900&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;font-family:'Tajawal',sans-serif;color:#000F21;background:#EEF3F9}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(120% 70% at 50% 0%,#ffffff 0%,#EEF3F9 55%,#E3EAF3 100%)}
+.orb{position:absolute;border-radius:50%}
+#o1{width:900px;height:900px;background:radial-gradient(circle,#12D8EA26 0%,transparent 65%)}
+#o2{width:1000px;height:1000px;background:radial-gradient(circle,#F0475E14 0%,transparent 65%)}
+#grain{position:absolute;inset:0;opacity:.035;background-image:radial-gradient(#000 1px,transparent 1px);background-size:5px 5px;z-index:90;pointer-events:none}
+#cam{position:absolute;inset:0;transform-origin:540px 1000px}
+.en{font-family:'Inter';direction:ltr;display:inline-block;unicode-bidi:isolate}
+.mono{font-family:'JetBrains Mono';direction:ltr;display:inline-block;unicode-bidi:isolate}
+.b{color:#1DA1F2}.r{color:#F0475E}.g{color:#14A36A}
+.ttl{position:absolute;left:80px;right:80px;font-weight:900;line-height:1.1;letter-spacing:-1px}
+.ln{display:block;overflow:hidden;padding:.28em 6px .14em;margin:-.28em 0 -.14em}
+.ln>span{display:inline-block}
+/* chat */
+#chat{position:absolute;left:70px;right:70px;top:720px;height:800px;background:#fff;border-radius:56px;box-shadow:0 60px 120px #0b2a5224,0 14px 34px #0b2a5214;overflow:hidden}
+#chdr{height:140px;background:#F4F7FB;display:flex;align-items:center;gap:24px;padding:0 44px;border-bottom:2px solid #E3EAF3}
+.av{width:86px;height:86px;border-radius:50%;background:linear-gradient(135deg,#7FD3FF,#1DA1F2);display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;color:#fff;flex:0 0 86px}
+#cname{font-size:42px;font-weight:900}
+.cs{font-size:28px;color:#14A36A;font-weight:700}
+#bubble{position:absolute;right:40px;left:110px;top:200px;background:#EEF3F9;border-radius:44px;border-top-right-radius:10px;padding:40px 44px;font-size:52px;font-weight:800;line-height:1.55;transform-origin:90% 0}
+#time{display:block;text-align:left;font-size:26px;color:#8494AD;font-family:'Inter';direction:ltr;font-weight:600;margin-top:6px}
+#typing{position:absolute;left:40px;bottom:40px;right:40px;height:110px;border-radius:55px;background:#F4F7FB;display:flex;align-items:center;padding:0 40px;font-size:38px;font-weight:700;color:#8494AD}
+#warn{position:absolute;right:40px;top:520px;display:flex;align-items:center;gap:14px;background:#FFF0F2;color:#F0475E;border-radius:30px;padding:18px 30px;font-size:36px;font-weight:900;opacity:0}
+/* diagram */
+#dia{position:absolute;inset:0;opacity:0}
+.phone{position:absolute;top:720px;width:370px;height:640px;border-radius:64px;border:12px solid #0B1A2E;overflow:hidden;box-shadow:0 50px 100px #0b2a5230}
+#you{left:630px;background:#F7FAFD}
+#hk{left:80px;background:#0E1D33}
+.notch{position:absolute;top:14px;left:50%;width:110px;height:30px;margin-left:-55px;border-radius:20px;background:#0B1A2E}
+.plabel{position:absolute;top:1390px;width:370px;text-align:center;font-size:40px;font-weight:900}
+#server{position:absolute;left:50%;top:560px;width:250px;margin-left:-125px;height:96px;border-radius:48px;background:#fff;box-shadow:0 24px 50px #0b2a5226;display:flex;align-items:center;justify-content:center;gap:14px;font-size:36px;font-weight:900}
+#arrows{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
+.fld{margin:0 26px;height:84px;border-radius:22px;background:#1A2D48;display:flex;align-items:center;justify-content:center;color:#fff;font-size:30px}
+.btn{margin:18px 26px 0;height:80px;border-radius:40px;background:#1DA1F2;color:#000F21;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900}
+#notif{position:absolute;top:70px;left:18px;right:18px;background:#fff;border-radius:30px;padding:22px 24px;box-shadow:0 20px 40px #0b2a5230;opacity:0}
+#lockout{position:absolute;inset:0;background:#F0475E;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;color:#fff;opacity:0;text-align:center}
+#codepill{position:absolute;top:1010px;left:0;background:#F0475E;color:#fff;border-radius:40px;padding:16px 30px;font-size:38px;box-shadow:0 20px 40px #F0475E55;opacity:0;z-index:30}
+#friend{position:absolute;left:110px;right:110px;top:760px;background:#fff;border-radius:56px;box-shadow:0 60px 120px #0b2a5224;padding:60px 50px;text-align:center;opacity:0}
+/* HUD */
+#hud{position:absolute;top:170px;left:80px;right:80px;opacity:0}
+#hudTop{display:flex;align-items:center;gap:22px}
+#hudN{font-weight:900;font-size:38px;color:#fff;background:#1DA1F2;border-radius:999px;padding:10px 30px;white-space:nowrap}
+#hudBar{flex:1;display:flex;gap:10px}
+#hudBar i{flex:1;height:10px;border-radius:10px;background:#000F2118;overflow:hidden;position:relative}
+#hudBar i b{position:absolute;inset:0;background:#1DA1F2;transform-origin:right;transform:scaleX(0);border-radius:10px}
+.sign{position:absolute;top:110px;left:0;right:0;font-size:76px;font-weight:900;line-height:1.15;opacity:0}
+.sign small{display:block;font-size:44px;font-weight:700;color:#4A5D78;margin-top:8px}
+/* never */
+#nv{position:absolute;inset:0;opacity:0}
+.nrow{position:absolute;left:110px;right:110px;height:150px;border-radius:44px;background:#fff;box-shadow:0 30px 70px #0b2a5222;display:flex;align-items:center;gap:30px;padding:0 44px;font-size:52px;font-weight:900;opacity:0}
+.nx{flex:0 0 84px;height:84px;border-radius:50%;background:#FFF0F2;display:flex;align-items:center;justify-content:center}
+#end{position:absolute;inset:0;opacity:0}
+#logo{position:absolute;bottom:90px;left:0;right:0;display:flex;justify-content:center;z-index:60}
+#logo img{height:58px}
+</style></head><body><div id="stage">
+<div class="orb" id="o1"></div><div class="orb" id="o2"></div>
+<div id="cam">
+ <!-- HOOK -->
+ <div class="ttl" id="t1" style="top:230px;font-size:100px"><span class="ln"><span>صاحبك <span class="r">ما رسّل</span></span></span><span class="ln"><span>ليك حاجة…</span></span></div>
+ <div class="ttl" id="t2" style="top:500px;font-size:84px"><span class="ln"><span class="r">دا محتال 🚩</span></span></div>
+ <div id="chat">
+  <div id="chdr"><div class="av">م</div><div><div id="cname">محمد صاحبي</div><div class="cs">متصل الآن</div></div></div>
+  <div id="bubble">معليش رسّلت ليك كود بالغلط 🙏<br>ممكن ترسّلو لي؟<span id="time">9:41 PM</span></div>
+  <div id="warn">⚠️ ما ترسّل أي كود</div>
+  <div id="typing">اكتب رسالة…</div>
+ </div>
+
+ <!-- DIAGRAM -->
+ <div id="dia">
+  <div id="server"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#1DA1F2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 9.5z"/></svg>التطبيق</div>
+  <svg id="arrows" viewBox="0 0 1080 1920" fill="none" stroke-linecap="round">
+   <path id="a1" d="M265 712 C265 640 330 608 405 608" stroke="#1DA1F2" stroke-width="8" stroke-dasharray="1000" stroke-dashoffset="1000"/>
+   <path id="a2" d="M675 608 C750 608 815 640 815 712" stroke="#1DA1F2" stroke-width="8" stroke-dasharray="1000" stroke-dashoffset="1000"/>
+  </svg>
+  <div class="phone" id="hk"><div class="notch"></div>
+   <div style="margin-top:90px;text-align:center;color:#8FA3BF;font-size:28px;font-weight:800">تسجيل دخول</div>
+   <div style="margin:18px 26px 10px;color:#8FA3BF;font-size:24px;font-weight:700">رقم الموبايل</div>
+   <div class="fld"><span class="mono" id="hnum" style="font-size:28px"></span></div>
+   <div class="btn" id="hbtn">اطلب كود</div>
+   <div style="margin:30px 26px 10px;color:#8FA3BF;font-size:24px;font-weight:700">الكود</div>
+   <div class="fld" id="hcodeF"><span class="mono" id="hcode" style="font-size:34px;letter-spacing:6px;color:#5E7391">______</span></div>
+   <div id="hok" style="margin:26px 26px 0;height:76px;border-radius:38px;background:#14A36A;color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;opacity:0">✓ دخل حسابك</div>
+  </div>
+  <div class="phone" id="you"><div class="notch"></div>
+   <div style="position:absolute;top:240px;left:0;right:0;text-align:center"><div style="width:130px;height:130px;margin:0 auto;border-radius:50%;background:#E6F5FE;display:flex;align-items:center;justify-content:center;font-size:70px">🙂</div><div style="margin-top:20px;font-size:34px;font-weight:900">حسابك</div><div class="mono" style="font-size:24px;color:#8494AD;margin-top:6px">+249 9•• ••• •••</div></div>
+   <div id="notif"><div style="display:flex;align-items:center;gap:12px;font-size:22px;font-weight:800;color:#8494AD">💬 رسالة SMS · الآن</div><div style="font-size:28px;font-weight:900;margin-top:10px">كود التحقق بتاعك:</div><div class="mono" style="font-size:52px;font-weight:800;color:#000F21;letter-spacing:4px;margin-top:4px">482-913</div><div style="font-size:24px;font-weight:800;color:#F0475E;margin-top:6px">ما تديهو لأي زول</div></div>
+   <div id="lockout"><div style="font-size:110px">🔒</div><div style="font-size:42px;font-weight:900;line-height:1.3">اتقفلت برّا<br>حسابك</div></div>
+  </div>
+  <div class="plabel" style="left:630px">موبايلك</div>
+  <div class="plabel r" style="left:80px">موبايل المحتال 🕵️</div>
+  <div id="codepill"><span class="mono">482-913</span></div>
+  <div id="friend">
+   <div class="av" style="width:150px;height:150px;font-size:76px;margin:0 auto;flex:none">م</div>
+   <div style="font-size:56px;font-weight:900;margin-top:24px">محمد صاحبي</div>
+   <div style="display:inline-flex;margin-top:26px;background:#FFF0F2;color:#F0475E;border-radius:40px;padding:16px 34px;font-size:38px;font-weight:900">🚩 حسابو اتسرق قبلك</div>
+   <div style="font-size:40px;font-weight:700;color:#4A5D78;margin-top:34px;line-height:1.5">المحتال بيكتب ليك من حسابو<br>وإنت بتصدّق عشان بتعرفو</div>
+  </div>
+ </div>
+
+ <!-- HUD -->
+ <div id="hud"><div id="hudTop"><div id="hudN">بيحصل كدا <span class="en">1 / 4</span></div><div id="hudBar"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div></div>
+  <div class="sign" id="g1">المحتال بيحاول يدخل<br><span class="r">واتساب برقمك إنت</span></div>
+  <div class="sign" id="g2">فالكود بيجي<br><span class="b">في موبايلك إنت</span></div>
+  <div class="sign" id="g3">لو رسّلتو ليهو…<br><span class="r">دخل حسابك وقفلك برّا</span></div>
+  <div class="sign" id="g4">وأحياناً بيكتب ليك<br><span class="r">من حساب صاحبك</span></div>
+ </div>
+
+ <!-- NEVER -->
+ <div id="nv">
+  <div class="ttl" id="n1" style="top:300px;font-size:88px;text-align:center"><span class="ln"><span>ما في تطبيق محترم</span></span><span class="ln"><span>بيطلب منك <span class="r">الكود</span></span></span></div>
+  <div class="nrow" id="r1" style="top:720px"><div class="nx"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#F0475E" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></div>واتساب</div>
+  <div class="nrow" id="r2" style="top:900px"><div class="nx"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#F0475E" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></div>البنك</div>
+  <div class="nrow" id="r3" style="top:1080px"><div class="nx"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#F0475E" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></div>أي تطبيق تاني</div>
+  <div class="ttl" id="n2" style="top:1300px;font-size:60px;text-align:center;color:#4A5D78"><span class="ln"><span>ما بيطلبوا الكود <span style="color:#000F21">أبداً</span></span></span></div>
+ </div>
+</div>
+
+<div id="end">
+ <div id="key" style="position:absolute;left:50%;top:380px;width:260px;height:260px;margin-left:-130px;border-radius:80px;background:linear-gradient(135deg,#3CC2FF,#0B6FB8);display:flex;align-items:center;justify-content:center;box-shadow:0 60px 120px #1DA1F255"><svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="8" cy="12" r="4.5"/><path d="M12.5 12H21M18 12v3.5M21 12v2.5"/></svg></div>
+ <div class="ttl" id="e1" style="top:740px;font-size:104px;text-align:center"><span class="ln"><span>الكود ده</span></span><span class="ln"><span class="b">مفتاح حسابك</span></span></div>
+ <div class="ttl" id="e2" style="top:1060px;font-size:64px;text-align:center;color:#4A5D78"><span class="ln"><span>ما تديهو لأي زول…</span></span><span class="ln"><span style="color:#000F21">حتى لو صاحبك</span></span></div>
+ <div id="cta" style="position:absolute;left:50%;top:1440px;transform:translateX(-50%);white-space:nowrap;background:#000F21;color:#fff;border-radius:999px;padding:26px 50px;font-size:42px;font-weight:800;box-shadow:0 30px 60px #000f2133">رسّل الفيديو لصاحبك قبل ما يحصل ليهو 🤍</div>
+</div>
+<div id="logo"><img src="../../brand/logo-horizontal-light.png" alt="SarmadaX"></div>
+<div id="grain"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=x=>Math.max(0,Math.min(1,x));
+const seg=(t,a,b)=>cl((t-a)/(b-a));
+const lerp=(a,b,k)=>a+(b-a)*k;
+const eo=x=>1-Math.pow(1-x,4);
+const eio=x=>x<.5?8*x*x*x*x:1-Math.pow(-2*x+2,4)/2;
+const spr=x=>x<=0?0:x>=1?1:1-Math.exp(-6.5*x)*Math.cos(8.5*x)*(1-x);
+function T(el,o){el.style.transform=`translate(${o.x||0}px,${o.y||0}px) scale(${o.s??1}) rotate(${o.r||0}deg)`;if(o.o!==undefined)el.style.opacity=o.o;el.style.filter=o.b>0.05?`blur(${o.b}px)`:'none';}
+function lines(el,t,tin,tout,step=0.09){[...el.querySelectorAll(':scope > .ln > span')].forEach((s,i)=>{const k=eo(seg(t,tin+i*step,tin+i*step+0.6)),ko=eio(seg(t,tout+i*0.04,tout+i*0.04+0.4));s.style.transform=`translateY(${(1-k)*115-ko*115}%)`;});el.style.opacity=t>=tin-0.01&&t<tout+0.6?1:0;}
+const STEP=[3.6,6.6,9.6,12.8], NV=16.0, END=19.6;
+const MSG=0.7, BTN=5.2, A1=5.3, A2=7.0, NOTIF=7.6, FLY=10.2, HOK=11.0, LOCK=11.4;
+const TOTAL=23.4; window.TOTAL=TOTAL;
+const NUM='+249 9•• ••• •••';
+window.render=function(t){
+ T($('o1'),{x:600+Math.sin(t*.3)*80,y:-200+Math.cos(t*.25)*60});
+ T($('o2'),{x:-300+Math.cos(t*.27)*90,y:1300+Math.sin(t*.33)*80});
+ const shake=(t>1.75&&t<2.05)?Math.sin(t*120)*7*(1-seg(t,1.75,2.05)):(t>LOCK&&t<LOCK+0.3)?Math.sin(t*110)*8*(1-seg(t,LOCK,LOCK+0.3)):0;
+ const endK=eio(seg(t,END,END+0.5));
+ const push=1+0.03*eio(seg(t,0.8,3.2));
+ $('cam').style.transform=`translate(${Math.sin(t*.5)*3+shake}px,${Math.cos(t*.4)*3-endK*140}px) scale(${push*lerp(1,.94,endK)})`;
+ $('cam').style.opacity=1-endK; $('cam').style.filter=endK>0.02?`blur(${endK*12}px)`:'none';
+ // ---- HOOK
+ lines($('t1'),t,0.35,STEP[0]-0.5,0.12);
+ lines($('t2'),t,1.55,STEP[0]-0.45);
+ const ck=spr(seg(t,0.05,0.8)), cout=eio(seg(t,STEP[0]-0.45,STEP[0]+0.1));
+ T($('chat'),{y:lerp(420,0,ck)-cout*120,s:1-cout*.08,o:cl(seg(t,0.05,0.25))*(1-cout),b:cout*10});
+ const bk=spr(seg(t,MSG,MSG+0.6)); T($('bubble'),{s:lerp(.6,1,bk),o:cl(seg(t,MSG,MSG+0.15))});
+ const wk=spr(seg(t,2.2,2.8)); T($('warn'),{s:lerp(.6,1,wk),o:cl(seg(t,2.2,2.35))});
+ // ---- DIAGRAM
+ const dk=eo(seg(t,STEP[0]-0.1,STEP[0]+0.5)), dout=eio(seg(t,NV-0.4,NV));
+ T($('dia'),{y:lerp(80,0,dk)-dout*80,o:dk*(1-dout),b:dout*10});
+ const n=Math.floor(NUM.length*seg(t,STEP[0]+0.5,BTN-0.15)); $('hnum').textContent=NUM.slice(0,n)+(t<BTN&&t>STEP[0]+0.4&&Math.floor(t*3)%2?'|':'');
+ const bp=(t>BTN&&t<BTN+0.18)?.92:1; $('hbtn').style.transform=`scale(${bp})`; $('hbtn').style.background=t>BTN?'#12D8EA':'#1DA1F2';
+ $('a1').style.strokeDashoffset=1000-1000*eio(seg(t,A1,A1+0.7))*0.2-0; $('a1').setAttribute('stroke-dasharray',`${200*eio(seg(t,A1,A1+0.7))} 1000`);$('a1').style.strokeDashoffset=0;
+ $('a2').setAttribute('stroke-dasharray',`${200*eio(seg(t,A2,A2+0.6))} 1000`);$('a2').style.strokeDashoffset=0;
+ const sp=(t>A1+0.6&&t<A1+1.0)?1+0.08*Math.sin(seg(t,A1+0.6,A1+1.0)*Math.PI):1; $('server').style.transform=`scale(${sp})`;
+ const nk=spr(seg(t,NOTIF,NOTIF+0.6)); T($('notif'),{y:lerp(-160,0,nk),o:cl(seg(t,NOTIF,NOTIF+0.15))*(1-seg(t,FLY-0.1,FLY+0.1))});
+ // code flies you -> hacker
+ const fk=eio(seg(t,FLY,FLY+0.8)); const px=lerp(700,170,fk), py=1010-Math.sin(fk*Math.PI)*120;
+ T($('codepill'),{x:px,y:py-1010,s:lerp(.8,1,spr(seg(t,FLY,FLY+0.3))),o:(t>FLY&&t<FLY+0.85)?1:0});
+ $('hcode').textContent=t>FLY+0.8?'482913':'______'; $('hcode').style.color=t>FLY+0.8?'#fff':'#5E7391';
+ const hk2=spr(seg(t,HOK,HOK+0.5)); T($('hok'),{s:lerp(.6,1,hk2),o:cl(seg(t,HOK,HOK+0.12))});
+ $('lockout').style.opacity=eo(seg(t,LOCK,LOCK+0.3));
+ // step 4: phones step back, friend card in
+ const s4=eio(seg(t,STEP[3]-0.1,STEP[3]+0.5));
+ ['hk','you','server','arrows'].forEach(id=>{$(id).style.opacity=1-s4*.88;$(id).style.filter=s4>0.02?`blur(${s4*8}px)`:'none';});
+ document.querySelectorAll('.plabel').forEach(e=>e.style.opacity=1-s4);
+ const fr=spr(seg(t,STEP[3]+0.1,STEP[3]+0.8)); T($('friend'),{y:lerp(160,0,fr),s:lerp(.9,1,fr),o:cl(seg(t,STEP[3]+0.1,STEP[3]+0.3))});
+ // ---- HUD
+ let si=-1; STEP.forEach((s,i)=>{if(t>=s) si=i});
+ const hv=seg(t,STEP[0]-0.1,STEP[0]+0.3)*(1-seg(t,NV-0.4,NV));
+ T($('hud'),{y:lerp(-30,0,eo(seg(t,STEP[0]-0.1,STEP[0]+0.5))),o:hv});
+ $('hudN').innerHTML=`بيحصل كدا <span class="en">${Math.max(1,si+1)} / 4</span>`;
+ [...$('hudBar').querySelectorAll('b')].forEach((b,i)=>{b.style.transform=`scaleX(${eo(seg(t,STEP[i]+0.1,STEP[i]+0.6))})`;});
+ ['g1','g2','g3','g4'].forEach((id,i)=>{const a=STEP[i],b=i<3?STEP[i+1]:NV;
+  const k=eo(seg(t,a+0.05,a+0.5)),ko=eio(seg(t,b-0.25,b+0.05));
+  T($(id),{y:lerp(50,0,k)-ko*40,o:k*(1-ko),b:(1-k)*8+ko*8});});
+ // ---- NEVER
+ const nvo=1-eio(seg(t,END-0.3,END)); $('nv').style.opacity=t>=NV-0.05?nvo:0;
+ lines($('n1'),t,NV+0.05,99,0.12);
+ ['r1','r2','r3'].forEach((id,i)=>{const k=spr(seg(t,NV+0.8+i*0.45,NV+1.4+i*0.45));T($(id),{x:lerp(-200,0,k),o:cl(seg(t,NV+0.8+i*0.45,NV+0.95+i*0.45))});});
+ lines($('n2'),t,NV+2.3,99);
+ // ---- END
+ $('end').style.opacity=t>END?1:0;
+ const kk=spr(seg(t,END+0.1,END+0.8)); T($('key'),{s:lerp(.3,1,kk),r:lerp(-25,0,kk)+(t>END+0.8?Math.sin((t-END-0.8)*2.4)*4:0),o:cl(seg(t,END+0.1,END+0.25))});
+ lines($('e1'),t,END+0.4,99,0.12);
+ lines($('e2'),t,END+1.1,99,0.14);
+ const ct=spr(seg(t,END+1.8,END+2.4)); $('cta').style.transform=`translateX(-50%) translateY(${lerp(60,0,ct)}px) scale(${lerp(.85,1,ct)})`; $('cta').style.opacity=cl(seg(t,END+1.8,END+1.95));
+ $('logo').style.opacity=seg(t,0.4,0.8);
+};
+render(0);
+</script></body></html>
