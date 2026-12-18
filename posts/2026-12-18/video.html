@@ -1,0 +1,225 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&family=Inter:wght@600;700;800;900&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;font-family:'Tajawal',sans-serif;color:#000F21;background:#E9F0F8}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(110% 60% at 50% 55%,#FFFFFF 0%,#EAF2FA 55%,#D9E5F2 100%)}
+#view{position:absolute;inset:0;perspective:1400px;perspective-origin:540px 1120px}
+#world{position:absolute;left:540px;top:1120px;width:0;height:0;transform-style:preserve-3d}
+.o{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.mono{font-family:'JetBrains Mono';direction:ltr;unicode-bidi:isolate}
+.en{font-family:'Inter';direction:ltr;display:inline-block;unicode-bidi:isolate}
+.b{color:#1DA1F2}.r{color:#F0475E}.g{color:#14A36A}
+/* floor */
+#floor{width:3600px;height:8000px;margin:-4000px 0 0 -1800px;background-image:linear-gradient(#1DA1F233 2px,transparent 2px),linear-gradient(90deg,#1DA1F233 2px,transparent 2px);background-size:200px 200px;-webkit-mask-image:radial-gradient(closest-side,#000 40%,transparent 100%)}
+.ring{width:1000px;height:1000px;margin:-500px 0 0 -500px;border-radius:50%;border:6px solid #1DA1F2;box-shadow:0 0 40px #12D8EA88,inset 0 0 40px #12D8EA55}
+/* phones */
+.phone{width:460px;height:940px;margin:-470px 0 0 -230px;border-radius:72px;background:#0B1A2E;padding:14px;box-shadow:0 60px 120px #0b2a5240}
+.scr{position:relative;width:100%;height:100%;border-radius:60px;background:#F6F9FC;overflow:hidden}
+.isl{position:absolute;top:16px;left:50%;width:120px;height:34px;margin-left:-60px;border-radius:20px;background:#0B1A2E;z-index:5}
+.hdr{position:absolute;top:0;left:0;right:0;height:150px;padding:62px 28px 0;background:#fff;display:flex;align-items:center;gap:16px;border-bottom:2px solid #E6EDF5}
+.av{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:32px;flex:0 0 62px}
+.nm{font-size:34px;font-weight:900}.st{font-size:20px;font-weight:700;color:#14A36A}
+.e2e{position:absolute;top:175px;left:40px;right:40px;background:#FFF6D6;color:#7A5B00;border-radius:18px;padding:12px 16px;font-size:22px;font-weight:700;text-align:center;line-height:1.35}
+.bub{position:absolute;top:330px;max-width:400px;padding:20px 26px;border-radius:30px;font-size:38px;font-weight:800;line-height:1.4}
+.me{right:22px;background:#D6F1FF;border-top-right-radius:8px}
+.them{left:22px;background:#fff;border-top-left-radius:8px;box-shadow:0 6px 16px #0b2a5214}
+.tm{display:block;font-size:17px;color:#6C7F99;font-family:'Inter';direction:ltr;text-align:left;margin-top:4px;font-weight:600}
+.inp{position:absolute;left:18px;right:96px;bottom:34px;height:76px;border-radius:38px;background:#fff;box-shadow:0 4px 12px #0b2a5214;display:flex;align-items:center;padding:0 24px;font-size:30px;font-weight:700;white-space:nowrap;overflow:hidden}
+.send{position:absolute;right:18px;bottom:34px;width:68px;height:68px;border-radius:50%;background:#1DA1F2;display:flex;align-items:center;justify-content:center}
+/* packet */
+#card{width:380px;margin-left:-190px;margin-top:-60px;background:#D6F1FF;border-radius:30px;padding:20px 26px;font-size:32px;font-weight:800;line-height:1.4;box-shadow:0 30px 60px #0b2a5230;white-space:nowrap}
+#cube{width:0;height:0}
+.f{position:absolute;width:220px;height:220px;left:-110px;top:-110px;border-radius:34px;background:linear-gradient(135deg,#5CD0FFee,#1DA1F2ee 50%,#0B6FB8ee);border:3px solid #ffffff88;box-shadow:inset 0 0 40px #ffffff55,0 0 50px #12D8EA66;display:flex;align-items:center;justify-content:center;color:#E8F8FF;font-family:'JetBrains Mono';font-size:22px;font-weight:800;text-align:center;line-height:1.3;overflow:hidden;backface-visibility:visible}
+#glow{width:700px;height:700px;margin:-350px 0 0 -350px;border-radius:50%;background:radial-gradient(circle,#12D8EA66 0%,transparent 60%)}
+/* server */
+#srv{width:0;height:0}
+.slab{position:absolute;width:300px;height:110px;left:-150px;border-radius:22px;background:linear-gradient(180deg,#14263F,#0B1A2E);box-shadow:0 30px 60px #0b2a5240;display:flex;align-items:center;gap:14px;padding:0 28px}
+.led{width:16px;height:16px;border-radius:50%;background:#14D88A;box-shadow:0 0 12px #14D88A}
+.vent{flex:1;height:44px;background:repeating-linear-gradient(90deg,#2A3E5C 0 6px,transparent 6px 14px);border-radius:8px}
+#srvL{width:640px;margin-left:-320px;margin-top:-440px;text-align:center;font-size:56px;font-weight:900;color:#000F21}
+#scan{width:600px;margin-left:-300px;margin-top:-80px;background:#0B1A2E;color:#fff;border-radius:34px;padding:26px 30px;box-shadow:0 40px 80px #0b2a5244}
+#beam{width:900px;height:16px;margin:-8px 0 0 -900px;background:linear-gradient(90deg,transparent,#12D8EA 60%,#fff);border-radius:8px;box-shadow:0 0 30px #12D8EA;transform-origin:100% 50%}
+#key{width:180px;height:180px;margin:-90px 0 0 -90px;border-radius:52px;background:linear-gradient(135deg,#FFE27A,#F5B71E);display:flex;align-items:center;justify-content:center;box-shadow:0 30px 60px #F5B71E66,0 0 60px #FFD34D88}
+#eye{width:220px;height:220px;margin:-110px 0 0 -110px;font-size:120px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:96px;box-shadow:0 30px 60px #F0475E44,0 0 0 8px #F0475E}
+/* 2D overlay */
+#hud{position:absolute;inset:0;pointer-events:none;z-index:20}
+.ttl{position:absolute;left:80px;right:80px;font-weight:900;line-height:1.1;letter-spacing:-1px;text-shadow:0 2px 30px #ffffffcc}
+.ln{display:block;overflow:hidden;padding:.28em 6px .14em;margin:-.28em 0 -.14em}
+.ln>span{display:inline-block}
+#speed{position:absolute;inset:0;opacity:0;background:repeating-conic-gradient(from 0deg at 540px 1120px,transparent 0deg 5deg,#1DA1F214 5deg 5.6deg);-webkit-mask-image:radial-gradient(circle at 540px 1120px,transparent 18%,#000 60%)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:30}
+#vig{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 55%,transparent 55%,#9FB6D044 100%);z-index:19;pointer-events:none}
+#end{position:absolute;inset:0;opacity:0;z-index:25}
+#veil{position:absolute;inset:0;background:linear-gradient(180deg,#F6F9FCee,#EAF2FAf2)}
+.tip{position:absolute;left:90px;right:90px;height:190px;border-radius:52px;background:#fff;box-shadow:0 40px 90px #0b2a5226,0 10px 26px #0b2a5214;display:flex;align-items:center;gap:34px;padding:0 46px;opacity:0}
+.ti{flex:0 0 120px;height:120px;border-radius:38px;display:flex;align-items:center;justify-content:center}
+.tt{font-size:48px;font-weight:900;line-height:1.25}
+.tt small{display:block;font-size:32px;font-weight:700;color:#4A5D78}
+#grain{position:absolute;inset:0;opacity:.03;background-image:radial-gradient(#000 1px,transparent 1px);background-size:5px 5px;z-index:40;pointer-events:none}
+#logo{position:absolute;bottom:90px;left:0;right:0;display:flex;justify-content:center;z-index:35}
+#logo img{height:58px}
+</style></head><body><div id="stage">
+<div id="view"><div id="world">
+ <div class="o" id="floorW"><div id="floor"></div></div>
+ <div id="rings"></div>
+ <!-- phone A (sender) -->
+ <div class="o" id="pA"><div class="phone"><div class="scr"><div class="isl"></div>
+  <div class="hdr"><div class="av" style="background:linear-gradient(135deg,#FF9DB0,#F0475E)">س</div><div><div class="nm">سارة</div><div class="st">متصلة الآن</div></div></div>
+  <div class="e2e">🔒 الرسايل مشفّرة من الطرفين</div>
+  <div class="bub me" id="bA">بكرة الساعة 8 في البيت 👌<span class="tm">9:41 PM ✓</span></div>
+  <div class="inp" id="inA"></div>
+  <div class="send" id="sendA"><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M3 20.5V14l9-2-9-2V3.5L22 12z"/></svg></div>
+ </div></div></div>
+ <!-- server -->
+ <div class="o" id="srvW">
+  <div id="srv"><div class="slab" style="top:-330px"><div class="led"></div><div class="vent"></div><div class="led" style="background:#1DA1F2;box-shadow:0 0 12px #1DA1F2"></div></div>
+   <div class="slab" style="top:-200px"><div class="led"></div><div class="vent"></div><div class="led"></div></div>
+   <div class="slab" style="top:-70px"><div class="led" style="background:#1DA1F2;box-shadow:0 0 12px #1DA1F2"></div><div class="vent"></div><div class="led"></div></div>
+   <div class="slab" style="top:60px"><div class="led"></div><div class="vent"></div><div class="led"></div></div></div>
+  <div class="o" id="srvLW"><div id="srvL">☁️ سيرفرات واتساب</div></div>
+ </div>
+ <div class="o" id="beamW"><div id="beam"></div></div>
+ <div class="o" id="scanW"><div id="scan"><div style="font-size:40px;font-weight:800;color:#8FA3BF">السيرفر شايف:</div><div class="mono" id="scanTx" style="font-size:58px;font-weight:800;color:#12D8EA;margin-top:8px;letter-spacing:1px">x8#kQ!2@vZp</div></div></div>
+ <!-- phone B (receiver) -->
+ <div class="o" id="pB"><div class="phone"><div class="scr" id="scrB"><div class="isl"></div>
+  <div class="hdr"><div class="av" style="background:linear-gradient(135deg,#7FD3FF,#1DA1F2)">أ</div><div><div class="nm">أحمد</div><div class="st">متصل الآن</div></div></div>
+  <div class="e2e">🔒 الرسايل مشفّرة من الطرفين</div>
+  <div class="bub them" id="bB"><span id="bBt">بكرة الساعة 8 في البيت 👌</span><span class="tm">9:41 PM</span></div>
+  <div class="inp" style="right:96px;color:#8494AD">اكتب رسالة…</div>
+  <div class="send" style="background:#C9D6E4"><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M3 20.5V14l9-2-9-2V3.5L22 12z"/></svg></div>
+  <div id="danger" style="position:absolute;inset:0;border-radius:60px;box-shadow:inset 0 0 0 10px #F0475E,inset 0 0 120px #F0475E55;opacity:0"></div>
+ </div></div></div>
+ <!-- packet -->
+ <div class="o" id="pkt">
+  <div class="o" id="glowW"><div id="glow"></div></div>
+  <div class="o" id="cardW"><div id="card"><span id="cardTx">بكرة الساعة 8 في البيت 👌</span></div></div>
+  <div class="o" id="cube">
+   <div class="f" style="transform:translateZ(110px)"><svg width="110" height="110" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5" fill="#fff"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+   <div class="f" style="transform:rotateY(180deg) translateZ(110px)">Q!2@<br>vZ#x<br>8kP$</div>
+   <div class="f" style="transform:rotateY(90deg) translateZ(110px)">7#Lm<br>&amp;Xq2<br>!pR9</div>
+   <div class="f" style="transform:rotateY(-90deg) translateZ(110px)">zK@4<br>w%9T<br>#bN1</div>
+   <div class="f" style="transform:rotateX(90deg) translateZ(110px)">••••</div>
+   <div class="f" style="transform:rotateX(-90deg) translateZ(110px)">••••</div>
+  </div>
+ </div>
+ <div class="o" id="keyW"><div id="key"><svg width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="#5A3E00" stroke-width="2.4" stroke-linecap="round"><circle cx="8" cy="12" r="4.5"/><path d="M12.5 12H21M18 12v3.5M21 12v2.5"/></svg></div></div>
+ <div class="o" id="eyeW"><div id="eye">👀</div></div>
+</div></div>
+<div id="speed"></div>
+<div id="vig"></div>
+<div id="hud">
+ <div class="ttl" id="c1" style="top:190px;font-size:108px"><span class="ln"><span>حتى <span class="b">واتساب</span></span></span><span class="ln"><span>ما بيقدر يقرا</span></span><span class="ln"><span>رسالتك 👀</span></span></div>
+ <div class="ttl" id="c2" style="top:180px;font-size:80px"><span class="ln"><span>رسالتك بتتقفل</span></span><span class="ln"><span class="b">جوه موبايلك 🔒</span></span></div>
+ <div class="ttl" id="c3" style="top:180px;font-size:80px"><span class="ln"><span>وبتعدّي على السيرفر</span></span><span class="ln"><span class="b">كلام ملخبط</span></span></div>
+ <div class="ttl" id="c4" style="top:180px;font-size:80px"><span class="ln"><span>وبتتفتح بس</span></span><span class="ln"><span>في <span class="g">موبايل صاحبك</span> 🔑</span></span></div>
+ <div class="ttl" id="c5" style="top:180px;font-size:96px"><span class="ln"><span>طيب الخطر</span></span><span class="ln"><span class="r">وين؟ 🤔</span></span></div>
+ <div class="ttl" id="c6" style="top:180px;font-size:78px"><span class="ln"><span>في موبايلك <span class="r">نفسو</span></span></span><span class="ln"><span style="font-size:.72em;color:#4A5D78">لو اتفتح في إيد زول، بيقرا كلو</span></span></div>
+</div>
+<div id="end"><div id="veil"></div>
+ <div class="ttl" id="e1" style="top:330px;font-size:100px;text-align:center"><span class="ln"><span>اقفل الباب</span></span><span class="ln"><span class="b">من عندك</span></span></div>
+ <div class="tip" id="tp1" style="top:720px"><div class="ti" style="background:linear-gradient(135deg,#3CC2FF,#0B6FB8)"><svg width="62" height="62" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5" fill="#fff"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="tt">قفل للشاشة<small>برمز أو بصمة</small></div></div>
+ <div class="tip" id="tp2" style="top:950px"><div class="ti" style="background:#000F21"><svg width="62" height="62" viewBox="0 0 24 24" fill="none" stroke="#12D8EA" stroke-width="2.4" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5" stroke-linecap="round"/></svg></div><div class="tt">التحقق بخطوتين<small>في واتساب</small></div></div>
+ <div id="cta" style="position:absolute;left:50%;top:1290px;transform:translateX(-50%);white-space:nowrap;background:#000F21;color:#fff;border-radius:999px;padding:28px 54px;font-size:44px;font-weight:800;box-shadow:0 30px 60px #000f2133;opacity:0">احفظ الفيديو ورسّلو لصاحبك 🔖</div>
+</div>
+<div id="flash"></div>
+<div id="logo"><img src="../../brand/logo-horizontal-light.png" alt="SarmadaX"></div>
+<div id="grain"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=x=>Math.max(0,Math.min(1,x));
+const seg=(t,a,b)=>cl((t-a)/(b-a));
+const lerp=(a,b,k)=>a+(b-a)*k;
+const eo=x=>1-Math.pow(1-x,4);
+const eio=x=>x<.5?8*x*x*x*x:1-Math.pow(-2*x+2,4)/2;
+const ess=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const spr=x=>x<=0?0:x>=1?1:1-Math.exp(-6.5*x)*Math.cos(8.5*x)*(1-x);
+function lines(el,t,tin,tout,step=0.09){[...el.querySelectorAll(':scope > .ln > span')].forEach((s,i)=>{const k=eo(seg(t,tin+i*step,tin+i*step+0.6)),ko=eio(seg(t,tout+i*0.04,tout+i*0.04+0.4));s.style.transform=`translateY(${(1-k)*115-ko*115}%)`;});el.style.opacity=t>=tin-0.01&&t<tout+0.6?1:0;}
+function P(el,x,y,z,extra=''){el.style.transform=`translate3d(${x}px,${y}px,${z}px) ${extra}`;}
+const ZB=-4400, ZS=-2200, MSG='بكرة الساعة 8 في البيت 👌';
+const GL='x8#kQ!2@vZp7&Lm$wR9%bN';
+function scramble(s,k,seed){let o='';for(let i=0;i<s.length;i++){const c=s[i];if(c===' '){o+=' ';continue;}o+=(i/s.length<k)?GL[(i*7+seed)%GL.length]:c;}return o;}
+// camera keys: t, cx,cy,cz, dist, rx, ry
+const K=[[0,0,-60,0,2900,30,-40],[2.8,0,-40,0,700,6,-16],[3.6,0,-20,0,150,0,0],[5.5,0,-20,0,150,0,0],[6.9,0,-120,120,700,6,14],[7.8,0,-110,160,760,6,10],
+[9.7,120,-160,-2050,760,8,32],[11.0,120,-160,-2240,800,8,36],[12.9,0,-60,ZB,170,0,0],[16.5,0,-60,ZB,130,0,0],[20.5,0,-60,ZB,880,10,-28],[25.2,0,-60,ZB,1100,14,-34]];
+function cam(t){let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const a=K[i],b=K[i+1];const k=ess(seg(t,a[0],b[0]));return a.slice(1).map((v,j)=>lerp(v,b[j+1],k));}
+// packet path
+function pkt(t){
+ if(t<7.8){const k=eo(seg(t,5.8,6.6));return [lerp(40,0,k),lerp(-260,-140,k),lerp(20,160,k)];}
+ if(t<9.7){const k=eio(seg(t,7.8,9.7));return [0,-140,lerp(160,-2050,k)];}
+ if(t<11.0){const k=seg(t,9.7,11.0);return [0,-140,lerp(-2050,-2200,k)];}
+ const k=eio(seg(t,11.0,12.9));return [lerp(0,-40,k),lerp(-140,-260,k),lerp(-2200,ZB+40,k)];
+}
+// rings
+const RZ=[-450,-850,-1250,-1650,-2750,-3150,-3550,-3950];
+RZ.forEach((z,i)=>{const d=document.createElement('div');d.className='o';d.id='r'+i;d.innerHTML='<div class="ring"></div>';$('rings').appendChild(d);});
+const TOTAL=25.2; window.TOTAL=TOTAL;
+let prev=null;
+window.render=function(t){
+ const [cx,cy,cz,dist,rx,ry]=cam(t);
+ const sx=Math.sin(t*1.3)*4, sy=Math.cos(t*1.1)*4;
+ $('world').style.transform=`translateZ(${-dist}px) rotateX(${-rx}deg) rotateY(${ry}deg) translate3d(${-cx+sx}px,${-cy+sy}px,${-cz}px)`;
+ // speed -> motion blur + streaks
+ const c2=cam(Math.max(0,t-1/30)); const sp=Math.abs(c2[2]-cz)+Math.abs(c2[3]-dist)*0.6+Math.abs(c2[5]-ry)*8;
+ const mb=cl((sp-45)/120);
+ $('view').style.filter=mb>0.03?`blur(${mb*4}px)`:'none';
+ $('speed').style.opacity=cl((Math.abs(c2[2]-cz)-20)/60)*.9;
+ // floor & rings
+ P($('floorW'),0,520,-2200,'rotateX(90deg)');
+ RZ.forEach((z,i)=>{const r=$('r'+i);P(r,0,-140,z);const d=Math.abs(z-cz);r.style.opacity=(0.25+0.6*cl(1-d/2600))*cl(seg(t,0,1.2));});
+ // phone A
+ P($('pA'),0,0,0);
+ const typed=Math.floor(MSG.length*seg(t,3.75,5.25)); $('inA').textContent=t<5.5?MSG.slice(0,typed)+(Math.floor(t*3)%2?'|':''):'';
+ if(t>=5.5)$('inA').innerHTML='<span style="color:#8494AD">اكتب رسالة…</span>';
+ $('sendA').style.transform=`scale(${(t>5.4&&t<5.55)?.86:1})`;
+ const ba=spr(seg(t,5.5,6.0)); $('bA').style.transform=`scale(${lerp(.5,1,ba)})`; $('bA').style.opacity=cl(seg(t,5.5,5.6)); $('bA').style.transformOrigin='100% 0';
+ // server
+ P($('srvW'),440,-60,ZS,'rotateY(-25deg)'); P($('srvLW'),0,0,0);
+ const scanK=seg(t,9.5,9.9)*(1-seg(t,11.1,11.4));
+ P($('beamW'),330,-140,ZS+40,`rotateY(-8deg) scaleX(${eo(seg(t,9.6,10.0))*(1-seg(t,11.0,11.3))})`); $('beamW').style.opacity=scanK;
+ P($('scanW'),-380,-640,ZS,`rotateY(18deg) scale(${lerp(.7,1,spr(seg(t,9.8,10.4)))})`); $('scanW').style.opacity=cl(seg(t,9.8,10.0))*(1-seg(t,11.2,11.5));
+ $('scanTx').textContent=[...Array(11)].map((_,i)=>GL[(i*5+Math.floor(t*14))%GL.length]).join('');
+ // phone B
+ P($('pB'),0,0,ZB,`rotateY(${lerp(0,14,eio(seg(t,16.6,20)))}deg) rotateX(${lerp(0,6,eio(seg(t,16.6,20)))}deg)`);
+ const dec=seg(t,14.0,15.2);
+ const bk=spr(seg(t,13.85,14.35)); $('bB').style.opacity=cl(seg(t,13.85,13.95)); $('bB').style.transform=`scale(${lerp(.5,1,bk)})`; $('bB').style.transformOrigin='0 0';
+ $('bBt').textContent=dec>=1?MSG:scramble(MSG,1-dec,Math.floor(t*12));
+ $('bBt').className=dec<1?'mono':''; $('bBt').style.fontSize=dec<1?'26px':'';
+ $('danger').style.opacity=eo(seg(t,18.2,18.7))*(0.75+0.25*Math.sin(t*6));
+ // packet
+ const [px,py,pz]=pkt(t);
+ const vis=t>=5.8&&t<13.95;
+ P($('pkt'),px,py,pz); $('pkt').style.opacity=vis?1:0;
+ const cardK=seg(t,5.8,5.95), toCube=eio(seg(t,6.75,7.1));
+ $('cardTx').textContent=scramble(MSG,seg(t,6.0,6.7),Math.floor(t*12));
+ $('cardTx').className=t>6.05?'mono':''; $('cardTx').style.fontSize=t>6.05?'28px':'';
+ P($('cardW'),0,0,0,`scale(${lerp(1,.2,toCube)})`); $('cardW').style.opacity=cardK*(1-toCube);
+ const ck=spr(seg(t,6.85,7.5)), cOut=eio(seg(t,13.4,13.9));
+ const spin=t*70, wob=Math.sin(t*2)*14;
+ P($('cube'),0,0,0,`scale(${ck*(1-cOut)}) rotateY(${spin}deg) rotateX(${-12+wob}deg)`);
+ P($('glowW'),0,0,-40); $('glowW').style.opacity=cl(ck)*(1-cOut)*(0.8+0.2*Math.sin(t*5));
+ // key
+ const kin=eo(seg(t,12.9,13.5)), kout=eio(seg(t,14.2,14.6));
+ P($('keyW'),lerp(420,60,kin)-0,lerp(-520,-300,kin),ZB+260,`rotateZ(${lerp(-90,0,kin)+(t>13.5&&t<13.9?lerp(0,-90,eio(seg(t,13.5,13.85))):t>=13.9?-90:0)}deg) rotateY(${lerp(180,0,kin)}deg) scale(${1-kout})`); $('keyW').style.opacity=cl(seg(t,12.9,13.05))*(1-kout);
+ // eye
+ const ek=spr(seg(t,18.4,19.1)); P($('eyeW'),250,-420,ZB+160,`scale(${ek}) rotateY(-20deg)`); $('eyeW').style.opacity=cl(seg(t,18.4,18.55));
+ // flashes
+ let fl=0; [[6.95,.7],[13.85,.65],[7.75,.25],[12.85,.25]].forEach(([a,v])=>{fl=Math.max(fl,v*Math.exp(-Math.max(0,t-a)*9)*(t>=a?1:0));});
+ $('flash').style.opacity=fl;
+ // captions
+ lines($('c1'),t,0.15,3.25,0.12);
+ lines($('c2'),t,3.6,7.5);
+ lines($('c3'),t,8.0,12.4);
+ lines($('c4'),t,12.9,16.3);
+ lines($('c5'),t,16.6,18.2,0.12);
+ lines($('c6'),t,18.35,20.6,0.12);
+ // end
+ const ek2=eio(seg(t,20.7,21.3)); $('end').style.opacity=ek2;
+ lines($('e1'),t,21.0,99,0.12);
+ [['tp1',21.6],['tp2',22.05]].forEach(([id,a])=>{const k=spr(seg(t,a,a+0.6));$(id).style.opacity=cl(seg(t,a,a+0.12));$(id).style.transform=`translateY(${lerp(80,0,k)}px) scale(${lerp(.9,1,k)})`;});
+ const ct=spr(seg(t,22.7,23.3)); $('cta').style.opacity=cl(seg(t,22.7,22.85)); $('cta').style.transform=`translateX(-50%) translateY(${lerp(60,0,ct)}px) scale(${lerp(.85,1,ct)})`;
+ $('logo').style.opacity=seg(t,0.4,0.9);
+};
+render(0);
+</script></body></html>
