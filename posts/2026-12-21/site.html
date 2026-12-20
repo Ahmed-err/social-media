@@ -1,0 +1,213 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=540">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#160C07;color:#F7EBDD;font-family:'Tajawal',sans-serif;overflow-x:hidden}
+::-webkit-scrollbar{display:none}
+.kufi{font-family:'Reem Kufi',sans-serif}
+.gold{color:#F2B544}
+nav{position:fixed;top:0;left:0;right:0;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;z-index:50;transition:background .2s}
+.brand{font-family:'Reem Kufi';font-size:30px;font-weight:700;color:#F2B544;letter-spacing:1px}
+.navbtn{background:#F2B544;color:#160C07;font-weight:900;font-size:17px;border-radius:30px;padding:10px 20px}
+/* hero */
+#hero{position:relative;height:960px;overflow:hidden;background:radial-gradient(90% 60% at 50% 42%,#3A1F12 0%,#160C07 70%)}
+#heroT{position:absolute;top:118px;left:30px;right:30px;text-align:center}
+#heroT .tag{display:inline-block;border:1.5px solid #F2B54466;color:#F2B544;border-radius:30px;padding:7px 18px;font-size:16px;font-weight:800;letter-spacing:.5px}
+#heroT h1{font-family:'Reem Kufi';font-size:70px;line-height:1.12;margin-top:18px;font-weight:700}
+#heroT p{font-size:21px;color:#D9C3AE;margin-top:12px;font-weight:500}
+#bowlWrap{position:absolute;left:50%;top:440px;width:440px;height:440px;margin-left:-220px}
+.steam{position:absolute;width:26px;height:120px;border-radius:20px;background:linear-gradient(#ffffff00,#ffffff38,#ffffff00);filter:blur(6px)}
+#hint{position:absolute;bottom:26px;left:0;right:0;text-align:center;color:#D9C3AE;font-size:15px;font-weight:700}
+/* menu */
+#menu{position:relative;padding:90px 30px 70px;background:#1D110A}
+.sec-k{color:#F2B544;font-size:16px;font-weight:900;letter-spacing:2px}
+.sec-h{font-family:'Reem Kufi';font-size:48px;font-weight:700;line-height:1.15;margin-top:8px}
+.card{display:flex;align-items:center;gap:20px;background:#2A170D;border:1px solid #F2B54422;border-radius:30px;padding:18px;margin-top:22px;box-shadow:0 30px 60px #00000055}
+.card .dish{flex:0 0 130px;height:130px}
+.card h3{font-size:27px;font-weight:900}
+.card p{font-size:17px;color:#CDB59D;margin-top:6px;line-height:1.45}
+.card .add{margin-top:12px;display:inline-block;background:#F2B54422;color:#F2B544;border-radius:20px;padding:7px 16px;font-size:15px;font-weight:900}
+/* kitchen (sticky) */
+#kitchen{position:relative;height:2300px;background:linear-gradient(#1D110A,#24140B 30%,#1D110A)}
+#kStick{position:absolute;top:0;left:0;right:0;height:960px;overflow:hidden}
+#kTitle{position:absolute;top:110px;left:30px;right:30px;text-align:center}
+.kLine{position:absolute;left:0;right:0;font-family:'Reem Kufi';font-size:44px;font-weight:700;line-height:1.2;opacity:0}
+#kBowl{position:absolute;left:50%;top:420px;width:380px;height:380px;margin-left:-190px}
+.ing{position:absolute;left:50%;top:610px;width:86px;height:86px;margin:-43px 0 0 -43px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#160C07;box-shadow:0 14px 30px #00000066}
+.ing span{font-size:30px;line-height:1}
+/* hours */
+#hours{position:relative;padding:100px 30px 90px;background:#F7EBDD;color:#160C07;text-align:center}
+#hours .sec-k{color:#B5651D}
+#clock{width:250px;height:250px;margin:36px auto 0;position:relative}
+#hours .big{font-family:'Reem Kufi';font-size:40px;font-weight:700;margin-top:28px;line-height:1.3}
+#hours .sm{font-size:19px;color:#6B4E3A;margin-top:8px;font-weight:700}
+/* order */
+#order{position:relative;padding:100px 30px 80px;background:radial-gradient(80% 60% at 50% 30%,#3A1F12,#160C07);text-align:center;min-height:1000px}
+#wa{display:inline-flex;align-items:center;gap:14px;margin-top:34px;background:#25D366;color:#06301A;font-size:26px;font-weight:900;border-radius:50px;padding:22px 40px;box-shadow:0 20px 50px #25D36655}
+.feat{display:flex;gap:14px;justify-content:center;margin-top:40px}
+.feat div{flex:1;background:#2A170D;border:1px solid #F2B54422;border-radius:24px;padding:20px 10px;font-size:17px;font-weight:800;color:#E9D5C1}
+.feat b{display:block;font-size:34px;margin-bottom:6px}
+#map{margin-top:34px;height:220px;border-radius:30px;position:relative;overflow:hidden;background:#2A170D;background-image:linear-gradient(#3B2416 2px,transparent 2px),linear-gradient(90deg,#3B2416 2px,transparent 2px);background-size:44px 44px}
+#road{position:absolute;left:-20px;right:-20px;top:120px;height:26px;background:#4A2E1C;transform:rotate(-8deg)}
+#pin{position:absolute;left:50%;top:40px;margin-left:-26px;width:52px;height:52px;border-radius:50% 50% 50% 0;background:#F2B544;transform:rotate(-45deg);box-shadow:0 10px 24px #00000077}
+#pin::after{content:"";position:absolute;inset:16px;border-radius:50%;background:#160C07}
+footer{padding:40px 30px 60px;text-align:center;color:#9C8571;font-size:15px;background:#160C07}
+/* video-only overlay */
+#ov{position:fixed;inset:0;z-index:100;pointer-events:none}
+#hook{position:absolute;top:770px;left:24px;right:24px;text-align:center;opacity:0}
+#hook .a{display:inline-block;background:#F7EBDD;color:#160C07;font-size:46px;font-weight:900;border-radius:22px;padding:10px 26px;box-shadow:0 20px 50px #0008}
+#hook .b{display:block;margin-top:16px;font-size:40px;font-weight:900;color:#fff;text-shadow:0 4px 30px #000}
+#tagS{position:absolute;top:84px;right:20px;background:#000000aa;color:#fff;font-size:15px;font-weight:800;border-radius:20px;padding:7px 14px;opacity:0;backdrop-filter:blur(6px)}
+#endV{position:absolute;inset:0;background:#160C07ee;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+#endV .t1{font-family:'Reem Kufi';font-size:56px;font-weight:700;color:#F2B544}
+#endV .t2{font-size:26px;font-weight:800;color:#F7EBDD;line-height:1.5}
+#endV img{height:52px;margin-top:34px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+ <radialGradient id="plate" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#FFF8EE"/><stop offset=".8" stop-color="#E9D9C4"/><stop offset="1" stop-color="#C9B49B"/></radialGradient>
+ <radialGradient id="foul" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#A5662F"/><stop offset=".6" stop-color="#7A4320"/><stop offset="1" stop-color="#4E2810"/></radialGradient>
+ <radialGradient id="mullah" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#C2541F"/><stop offset=".7" stop-color="#8E3410"/><stop offset="1" stop-color="#5A1E08"/></radialGradient>
+ <radialGradient id="aseeda" cx="45%" cy="38%" r="60%"><stop offset="0" stop-color="#FFF1CF"/><stop offset="1" stop-color="#E2C48E"/></radialGradient>
+ <radialGradient id="salad" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#5E7D2C"/><stop offset="1" stop-color="#2F4512"/></radialGradient>
+ <radialGradient id="oil" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFD36B" stop-opacity=".85"/><stop offset="1" stop-color="#E8A53A" stop-opacity="0"/></radialGradient>
+ <symbol id="bowlFoul" viewBox="0 0 400 400">
+  <circle cx="200" cy="212" r="188" fill="#000" opacity=".35" filter="url(#sh)"/>
+  <circle cx="200" cy="200" r="190" fill="url(#plate)"/><circle cx="200" cy="200" r="150" fill="#D8C4AA"/>
+  <circle cx="200" cy="200" r="140" fill="url(#foul)"/>
+  <ellipse cx="200" cy="200" rx="70" ry="60" fill="url(#oil)"/>
+  <g fill="#F6F0E2"><rect x="150" y="150" width="30" height="26" rx="6" transform="rotate(12 165 163)"/><rect x="225" y="160" width="28" height="24" rx="6" transform="rotate(-18 239 172)"/><rect x="185" y="235" width="30" height="26" rx="6" transform="rotate(30 200 248)"/><rect x="120" y="215" width="24" height="22" rx="5" transform="rotate(-10 132 226)"/><rect x="255" y="225" width="26" height="22" rx="5" transform="rotate(22 268 236)"/></g>
+  <g fill="#3E7A2E"><circle cx="175" cy="200" r="7"/><circle cx="240" cy="205" r="6"/><circle cx="210" cy="140" r="6"/><circle cx="150" cy="255" r="5"/><circle cx="270" cy="160" r="5"/><circle cx="215" cy="275" r="6"/></g>
+  <g fill="#D93A1E"><circle cx="230" cy="125" r="5"/><circle cx="135" cy="175" r="4"/><circle cx="285" cy="255" r="5"/></g>
+  <g fill="#F4E3C3" opacity=".9"><circle cx="160" cy="128" r="9"/><circle cx="270" cy="200" r="8"/><circle cx="190" cy="295" r="7"/><circle cx="120" cy="190" r="6"/></g>
+  <ellipse cx="150" cy="120" rx="40" ry="14" fill="#fff" opacity=".18" transform="rotate(-30 150 120)"/>
+ </symbol>
+ <symbol id="bowlAseeda" viewBox="0 0 400 400">
+  <circle cx="200" cy="200" r="190" fill="url(#plate)"/><circle cx="200" cy="200" r="150" fill="url(#mullah)"/>
+  <circle cx="200" cy="198" r="88" fill="url(#aseeda)"/><ellipse cx="180" cy="170" rx="34" ry="14" fill="#fff" opacity=".5" transform="rotate(-25 180 170)"/>
+  <g fill="#F2B544" opacity=".7"><circle cx="110" cy="200" r="7"/><circle cx="290" cy="210" r="6"/><circle cx="200" cy="315" r="6"/></g>
+ </symbol>
+ <symbol id="bowlGurasa" viewBox="0 0 400 400">
+  <circle cx="200" cy="200" r="190" fill="url(#plate)"/>
+  <g fill="#E8C17D" stroke="#B98A45" stroke-width="3"><path d="M200 200 L330 130 A150 150 0 0 1 345 240 Z"/><path d="M200 200 L345 240 A150 150 0 0 1 250 340 Z"/><path d="M200 200 L250 340 A150 150 0 0 1 90 300 Z"/></g>
+  <circle cx="150" cy="170" r="85" fill="url(#mullah)"/><g fill="#F6E3B8"><circle cx="130" cy="150" r="10"/><circle cx="170" cy="190" r="8"/><circle cx="145" cy="200" r="7"/></g>
+ </symbol>
+ <symbol id="bowlSalad" viewBox="0 0 400 400">
+  <circle cx="200" cy="200" r="190" fill="url(#plate)"/><circle cx="200" cy="200" r="145" fill="url(#salad)"/>
+  <g fill="#E8452A"><circle cx="160" cy="150" r="22"/><circle cx="250" cy="190" r="20"/><circle cx="190" cy="260" r="21"/></g>
+  <g fill="#A7C957"><circle cx="230" cy="130" r="16"/><circle cx="140" cy="230" r="15"/><circle cx="270" cy="260" r="14"/></g>
+  <g fill="#F7EBDD"><circle cx="205" cy="190" r="9"/><circle cx="120" cy="170" r="7"/><circle cx="290" cy="150" r="7"/></g>
+ </symbol>
+ <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter>
+</defs></svg>
+
+<nav id="nav"><div class="brand">قَعدة</div><div class="navbtn">اطلب هسه</div></nav>
+
+<section id="hero">
+ <div id="heroT"><div class="tag">مطبخ سوداني · من 2026</div><h1>طعم البيت<br><span class="gold">في قَعدة</span></h1><p>فول، عصيدة، وقُراصة… مطبوخة على مهل</p></div>
+ <div id="bowlWrap"><svg id="heroBowl" width="440" height="440"><use href="#bowlFoul"/></svg>
+  <div class="steam" id="st1" style="left:150px;top:-40px"></div><div class="steam" id="st2" style="left:205px;top:-70px"></div><div class="steam" id="st3" style="left:260px;top:-40px"></div></div>
+ <div id="hint">انزل لتحت ↓</div>
+</section>
+
+<section id="menu">
+ <div class="sec-k">القائمة</div><div class="sec-h">أطباقنا<br><span class="gold">المشهورة</span></div>
+ <div class="card"><svg class="dish" viewBox="0 0 400 400"><use href="#bowlFoul"/></svg><div><h3>فول مصلّح</h3><p>بالجبنة والزيت والشطة، زي فطور البيت</p><span class="add">+ أضف للطلب</span></div></div>
+ <div class="card"><svg class="dish" viewBox="0 0 400 400"><use href="#bowlAseeda"/></svg><div><h3>عصيدة بالتقلية</h3><p>عصيدة طرية وملاح تقلية مطبوخ ساعات</p><span class="add">+ أضف للطلب</span></div></div>
+ <div class="card"><svg class="dish" viewBox="0 0 400 400"><use href="#bowlGurasa"/></svg><div><h3>قُراصة بالدمعة</h3><p>قُراصة سخنة من الصاج طوالي</p><span class="add">+ أضف للطلب</span></div></div>
+ <div class="card"><svg class="dish" viewBox="0 0 400 400"><use href="#bowlSalad"/></svg><div><h3>سلطة أسود</h3><p>بالدكوة والليمون، طازجة كل يوم</p><span class="add">+ أضف للطلب</span></div></div>
+</section>
+
+<section id="kitchen"><div id="kStick">
+ <div id="kTitle"><div class="sec-k">من مطبخنا</div>
+  <div class="kLine" id="k1" style="top:40px">بنختار <span class="gold">البهارات</span><br>بإيدنا</div>
+  <div class="kLine" id="k2" style="top:40px">ونطبخ<br><span class="gold">على مهل</span></div>
+  <div class="kLine" id="k3" style="top:40px">عشان الطعم<br><span class="gold">زي البيت</span> 🤍</div></div>
+ <svg id="kBowl" viewBox="0 0 400 400"><circle cx="200" cy="200" r="190" fill="url(#plate)"/><circle cx="200" cy="200" r="150" fill="#D8C4AA"/><circle id="kFill" cx="200" cy="200" r="140" fill="url(#mullah)"/></svg>
+ <div class="ing" style="background:#E2B04A"><span>🧅</span>بصل</div>
+ <div class="ing" style="background:#F07A4A"><span>🌶️</span>شطة</div>
+ <div class="ing" style="background:#F3E2C0"><span>🧄</span>توم</div>
+ <div class="ing" style="background:#C9A066"><span>🟤</span>كمّون</div>
+ <div class="ing" style="background:#E8544A"><span>🍅</span>طماطم</div>
+ <div class="ing" style="background:#9CC25A"><span>🌿</span>كزبرة</div>
+</div></section>
+
+<section id="hours"><div class="sec-k">مواعيدنا</div><div class="sec-h" style="color:#160C07">فاتحين<br>كل يوم</div>
+ <svg id="clock" viewBox="0 0 200 200"><circle cx="100" cy="100" r="94" fill="#fff" stroke="#160C07" stroke-width="6"/>
+  <g stroke="#160C07" stroke-width="4" stroke-linecap="round" id="ticks"></g>
+  
+  <line id="hh" x1="100" y1="100" x2="100" y2="52" stroke="#160C07" stroke-width="8" stroke-linecap="round"/>
+  <line id="mh" x1="100" y1="100" x2="100" y2="30" stroke="#B5651D" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="100" cy="100" r="8" fill="#160C07"/></svg>
+ <div class="big">من 7 الصباح<br>لحدي 12 بالليل</div><div class="sm">الفطور، الغدا، والعشا</div>
+</section>
+
+<section id="order"><div class="sec-k">الطلب</div><div class="sec-h">جعان؟<br><span class="gold">اطلب من بيتك</span></div>
+ <div id="wa"><svg width="34" height="34" viewBox="0 0 24 24" fill="#06301A"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>اطلب بالواتساب</div>
+ <div class="feat"><div><b>🛵</b>توصيل لحدي البيت</div><div><b>🍲</b>سخن زي ما طلع</div><div><b>📍</b>شوف موقعنا</div></div>
+ <div id="map"><div id="road"></div><div id="pin"></div></div>
+</section>
+<footer>قَعدة · مطبخ سوداني<br>موقع تجريبي من تصميم SarmadaX</footer>
+
+<div id="ov"><div id="tagS">مواقع بتتحرك 🎬 الحلقة 1</div>
+ <div id="hook"><span class="a">موقع مطعم 🍲</span><span class="b">بس انزل معاي لتحت 👇</span></div>
+ <div id="endV"><div class="t1">مواقع بتتحرك 🎬</div><div class="t2">الحركة مع السكرول<br>بتخلّي الزول يكمّل للآخر</div><img src="../../brand/logo-horizontal-dark.png"></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=x=>Math.max(0,Math.min(1,x));
+const seg=(v,a,b)=>cl((v-a)/(b-a));
+const lerp=(a,b,k)=>a+(b-a)*k;
+const eo=x=>1-Math.pow(1-x,3);
+const ess=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const VH=960;
+// clock ticks
+for(let i=0;i<12;i++){const a=i*30*Math.PI/180;const l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('x1',100+80*Math.sin(a));l.setAttribute('y1',100-80*Math.cos(a));l.setAttribute('x2',100+88*Math.sin(a));l.setAttribute('y2',100-88*Math.cos(a));$('ticks').appendChild(l);}
+const ING=[...document.querySelectorAll('.ing')];
+const start=ING.map((_,i)=>{const a=(i/ING.length)*Math.PI*2-Math.PI/2;return [Math.cos(a)*230,Math.sin(a)*260];});
+function update(y,t){
+ // nav
+ $('nav').style.background=y>60?'#160C07ee':'transparent';
+ // hero
+ const h=seg(y,0,VH);
+ $('heroBowl').style.transform=`rotate(${y*0.22+(t||0)*6}deg)`;
+ $('bowlWrap').style.transform=`translateY(${-h*120}px) scale(${lerp(1,.78,eo(h))})`;
+ $('heroT').style.transform=`translateY(${-y*0.45}px)`; $('heroT').style.opacity=1-seg(y,200,760);
+ ['st1','st2','st3'].forEach((id,i)=>{const p=((t||0)*0.5+i*.33)%1;$(id).style.transform=`translateY(${-p*90}px) scaleX(${1+Math.sin(p*6+i)*.3})`;$(id).style.opacity=Math.sin(p*Math.PI)*(1-h);});
+ $('hint').style.opacity=1-seg(y,0,120);
+ // menu cards
+ document.querySelectorAll('.card').forEach((c,i)=>{const r=c.getBoundingClientRect().top+0; const k=eo(seg(VH-r-(c.style.transform?0:0),0,320));
+  c.style.transform=`translateX(${(i%2?-1:1)*(1-k)*260}px) rotate(${(i%2?-1:1)*(1-k)*6}deg)`;c.style.opacity=k;
+  c.querySelector('.dish').style.transform=`rotate(${(1-k)*-180+y*0.08}deg) scale(${lerp(.5,1,k)})`;});
+ // kitchen
+ const ks=$('kitchen'), top=ks.offsetTop, p=seg(y,top,top+ks.offsetHeight-VH);
+ $('kStick').style.transform=`translateY(${Math.min(Math.max(y-top,0),ks.offsetHeight-VH)}px)`;
+ ING.forEach((e,i)=>{const kk=ess(seg(p,0.04+i*0.06,0.34+i*0.06));const [sx,sy]=start[i];
+  e.style.transform=`translate(${lerp(sx,0,kk)}px,${lerp(sy,0,kk)}px) scale(${lerp(1,.25,kk)}) rotate(${kk*240}deg)`;e.style.opacity=1-seg(kk,.85,1);});
+ $('kBowl').style.transform=`rotate(${p*200}deg) scale(${1+0.06*Math.sin(seg(p,.7,1)*Math.PI)})`;
+ $('kFill').setAttribute('r',lerp(60,140,ess(seg(p,0.1,0.85))));
+ [['k1',0,.36],['k2',.36,.68],['k3',.68,1.01]].forEach(([id,a,b])=>{const ki=eo(seg(p,a,a+.08)),ko=seg(p,b-.06,b);$(id).style.opacity=ki*(1-ko);$(id).style.transform=`translateY(${(1-ki)*40-ko*30}px)`;});
+ // clock
+ const hr=$('hours'), hp=seg(y,hr.offsetTop-VH*0.7,hr.offsetTop+20);
+ const ang=lerp(7*30,24*30,ess(hp)); // from 7 to 12(24)
+ $('hh').setAttribute('transform',`rotate(${ang} 100 100)`); $('mh').setAttribute('transform',`rotate(${ang*12} 100 100)`);
+ // order
+ const od=$('order'), op=seg(y,od.offsetTop-VH*0.6,od.offsetTop+100);
+ $('wa').style.transform=`scale(${lerp(.6,1,eo(op))*(1+0.04*Math.sin((t||0)*5)*seg(op,.9,1))})`; $('wa').style.opacity=seg(op,0,.3);
+ document.querySelectorAll('.feat div').forEach((f,i)=>{const k=eo(seg(op,.3+i*.12,.65+i*.12));f.style.transform=`translateY(${(1-k)*60}px)`;f.style.opacity=k;});
+ const pk=seg(y,od.offsetTop,od.offsetTop+170); $('pin').style.transform=`translateY(${(1-eo(pk))*-160}px) rotate(-45deg)`; $('pin').style.opacity=seg(pk,0,.1);
+}
+// ---- video driver
+const KEYS=[[0,0],[1.6,0],[3.2,1000],[3.5,1000],[4.9,2017,'in'],[8.4,3357,'lin'],[8.6,3357],[10.0,4330],[10.3,4330],[11.8,5278],[13.6,5278]];
+function scrollAt(t){let i=0;while(i<KEYS.length-2&&t>KEYS[i+1][0])i++;const a=KEYS[i],b=KEYS[i+1];const k=seg(t,a[0],b[0]);const f=b[2]==='lin'?(k<.12?k*k/(2*.12)/0.94*1:k)/1:null;
+ let e;if(b[2]==='lin'){const ein=.12,eout=.12;e=k<ein?(k*k)/(2*ein):k>1-eout?1-((1-k)*(1-k))/(2*eout):(k-ein/2);e/= (1-ein/2-eout/2);}else if(b[2]==='in'){e=k*k*k*0+ (k<1?1-Math.pow(1-k,2)*(1-k*0):1); e=k*k*(3-2*k)*0.5+k*0.5;}else e=ess(k);
+ return lerp(a[1],b[1],e);}
+window.TOTAL=15.2;
+window.render=function(t){
+ const max=document.documentElement.scrollHeight-VH; const y=Math.min(max,scrollAt(t));
+ window.scrollTo(0,y); update(y,t);
+ const hk=eo(seg(t,0.15,0.5))*(1-seg(t,2.0,2.35)); $('hook').style.opacity=hk; $('hook').style.transform=`translateY(${(1-eo(seg(t,0.15,0.5)))*30}px) scale(${lerp(.9,1,eo(seg(t,.15,.5)))})`;
+ $('tagS').style.opacity=seg(t,2.3,2.6)*(1-seg(t,13.4,13.6));
+ const ev=seg(t,13.6,14.0); $('endV').style.opacity=ev;
+};
+window.addEventListener('scroll',()=>{if(!window.__video)update(window.scrollY,performance.now()/1000)});
+update(0,0);
+</script></body></html>
