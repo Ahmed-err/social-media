@@ -1,0 +1,138 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&family=Inter:wght@600;700;800;900&family=JetBrains+Mono:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#bbb;font-family:'Tajawal',sans-serif;color:#000F21}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;
+ background:
+  radial-gradient(60% 45% at 85% 8%,#12D8EA2a 0%,transparent 70%),
+  radial-gradient(55% 40% at 10% 95%,#1DA1F21f 0%,transparent 70%),
+  linear-gradient(180deg,#FFFFFF 0%,#F1F5FA 60%,#E7EEF6 100%)}
+.s::after{content:"";position:absolute;inset:0;opacity:.03;background-image:radial-gradient(#000 1px,transparent 1px);background-size:5px 5px;pointer-events:none}
+.en{font-family:'Inter';direction:ltr;display:inline-block}
+.mono{font-family:'JetBrains Mono';direction:ltr;display:inline-block}
+.b{color:#1DA1F2}.r{color:#F0475E}.g{color:#14A36A}
+.series{position:absolute;top:66px;right:80px;display:flex;align-items:center;gap:14px;font-size:28px;font-weight:800;color:#4A5D78}
+.series i{width:14px;height:14px;border-radius:50%;background:#1DA1F2;box-shadow:0 0 0 6px #1DA1F222}
+.pg{position:absolute;top:62px;left:80px;font-family:'Inter';font-weight:800;font-size:30px;color:#8494AD;direction:ltr}
+.pg b{color:#000F21}
+.logo{position:absolute;bottom:52px;left:0;right:0;display:flex;justify-content:center}
+.logo img{height:46px}
+.h{position:absolute;left:80px;right:80px;font-weight:900;line-height:1.08;letter-spacing:-1.5px}
+.p{position:absolute;left:80px;right:80px;font-size:44px;font-weight:700;color:#4A5D78;line-height:1.5}
+.card{position:absolute;background:#fff;border-radius:52px;box-shadow:0 1px 0 #fff inset,0 60px 120px #0b2a521f,0 14px 34px #0b2a5214}
+.url{display:flex;align-items:center;gap:18px;height:104px;border-radius:52px;background:#fff;padding:0 40px;direction:ltr;font-family:'Inter';font-weight:700;font-size:44px;box-shadow:0 30px 70px #0b2a5222,0 6px 16px #0b2a5214}
+.tick{width:70px;height:70px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 70px}
+</style></head><body>
+<style>
+.row2{display:flex;align-items:center;gap:22px;height:120px;padding:0 36px;border-radius:34px;background:#F4F7FB;font-size:40px;font-weight:900}
+.chk{flex:0 0 64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.num{position:absolute;top:150px;right:80px;width:120px;height:120px;border-radius:38px;background:linear-gradient(135deg,#1DA1F2,#12D8EA);display:flex;align-items:center;justify-content:center;font-family:'Inter';font-weight:900;font-size:66px;color:#000F21;box-shadow:0 30px 60px #1DA1F244}
+.q{position:absolute;top:150px;right:230px;left:80px;font-size:76px;font-weight:900;line-height:1.12;letter-spacing:-1px}
+</style>
+<svg width="0" height="0" style="position:absolute"><defs>
+ <symbol id="ok" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="no" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<!-- 1 COVER -->
+<section class="s">
+ <div class="series"><i></i>قبل ما تعمل موقع</div>
+ <div class="h" style="top:190px;font-size:112px">قبل ما تدفع<br>جنيه <span class="b">لمبرمج</span> ✋</div>
+ <div class="p" style="top:480px;font-size:50px;color:#000F21;font-weight:800">اسألو الخمسة أسئلة دي</div>
+ <div class="card" style="left:80px;right:80px;top:640px;padding:40px;display:flex;flex-direction:column;gap:16px">
+  <div class="row2"><div class="chk" style="background:#E6F5FE;color:#1DA1F2"><span class="en" style="font-size:34px;font-weight:900">1</span></div>الدومين باسم منو؟</div>
+  <div class="row2"><div class="chk" style="background:#E6F5FE;color:#1DA1F2"><span class="en" style="font-size:34px;font-weight:900">2</span></div>الاستضافة في حساب منو؟</div>
+  <div class="row2" style="opacity:.55"><div class="chk" style="background:#E6F5FE;color:#1DA1F2"><span class="en" style="font-size:34px;font-weight:900">3</span></div>الكود معاك؟</div>
+  <div class="row2" style="opacity:.25"><div class="chk" style="background:#E6F5FE;color:#1DA1F2"><span class="en" style="font-size:34px;font-weight:900">4</span></div>• • •</div>
+ </div>
+ <div style="position:absolute;bottom:60px;left:80px;font-size:32px;font-weight:800;color:#1DA1F2">اسحب ←</div>
+ <div class="logo" style="justify-content:flex-end;right:80px;left:auto"><img src="../../brand/logo-horizontal-light.png"></div>
+</section>
+
+<!-- 2 DOMAIN -->
+<section class="s">
+ <div class="series"><i></i>قبل ما تعمل موقع</div><div class="pg"><b>02</b> / 07</div>
+ <div class="num">1</div><div class="q">الدومين<br><span class="b">باسم منو؟</span></div>
+ <div class="p" style="top:420px">الدومين هو اسم موقعك، زي <span class="en" style="color:#000F21">mystore.com</span>. المسجّل باسمو هو صاحب الموقع.</div>
+ <div style="position:absolute;left:80px;right:80px;top:640px;display:flex;flex-direction:column;gap:30px">
+  <div class="card" style="position:relative;padding:40px 44px;display:flex;align-items:center;gap:30px;box-shadow:0 30px 70px #14A36A22,0 0 0 4px #14A36A"><div class="chk" style="flex:0 0 90px;height:90px;background:#E8FBF2;color:#14A36A"><svg width="50" height="50"><use href="#ok"/></svg></div><div><div style="font-size:34px;font-weight:800;color:#8494AD">صاحب الدومين</div><div style="font-size:58px;font-weight:900">إنت</div></div></div>
+  <div class="card" style="position:relative;padding:40px 44px;display:flex;align-items:center;gap:30px;opacity:.9"><div class="chk" style="flex:0 0 90px;height:90px;background:#FFF0F2;color:#F0475E"><svg width="50" height="50"><use href="#no"/></svg></div><div><div style="font-size:34px;font-weight:800;color:#8494AD">صاحب الدومين</div><div style="font-size:58px;font-weight:900">المبرمج <span class="r" style="font-size:38px">← الموقع حقو هو</span></div></div></div>
+ </div>
+ <div class="logo"><img src="../../brand/logo-horizontal-light.png"></div>
+</section>
+
+<!-- 3 HOSTING -->
+<section class="s">
+ <div class="series"><i></i>قبل ما تعمل موقع</div><div class="pg"><b>03</b> / 07</div>
+ <div class="num">2</div><div class="q">الاستضافة<br><span class="b">في حساب منو؟</span></div>
+ <div class="p" style="top:420px">الاستضافة هي المكان الشايل ملفات موقعك. لازم بيانات الدخول تكون عندك إنت.</div>
+ <div class="card" style="left:80px;right:80px;top:660px;height:470px;display:flex;align-items:center;justify-content:center;gap:60px">
+  <div style="display:flex;flex-direction:column;gap:14px">
+   <div style="width:300px;height:90px;border-radius:22px;background:#0B1A2E;display:flex;align-items:center;gap:14px;padding:0 26px"><i style="width:16px;height:16px;border-radius:50%;background:#14D88A;box-shadow:0 0 12px #14D88A"></i><i style="flex:1;height:36px;background:repeating-linear-gradient(90deg,#2A3E5C 0 6px,transparent 6px 14px);border-radius:8px"></i></div>
+   <div style="width:300px;height:90px;border-radius:22px;background:#0B1A2E;display:flex;align-items:center;gap:14px;padding:0 26px"><i style="width:16px;height:16px;border-radius:50%;background:#1DA1F2;box-shadow:0 0 12px #1DA1F2"></i><i style="flex:1;height:36px;background:repeating-linear-gradient(90deg,#2A3E5C 0 6px,transparent 6px 14px);border-radius:8px"></i></div>
+   <div style="width:300px;height:90px;border-radius:22px;background:#0B1A2E;display:flex;align-items:center;gap:14px;padding:0 26px"><i style="width:16px;height:16px;border-radius:50%;background:#14D88A;box-shadow:0 0 12px #14D88A"></i><i style="flex:1;height:36px;background:repeating-linear-gradient(90deg,#2A3E5C 0 6px,transparent 6px 14px);border-radius:8px"></i></div>
+  </div>
+  <div style="text-align:center"><div style="width:170px;height:170px;border-radius:52px;background:linear-gradient(135deg,#FFE27A,#F5B71E);display:flex;align-items:center;justify-content:center;margin:0 auto;box-shadow:0 30px 60px #F5B71E55"><svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="#5A3E00" stroke-width="2.4" stroke-linecap="round"><circle cx="8" cy="12" r="4.5"/><path d="M12.5 12H21M18 12v3.5M21 12v2.5"/></svg></div><div style="font-size:40px;font-weight:900;margin-top:20px">الدخول: إنت</div></div>
+ </div>
+ <div class="logo"><img src="../../brand/logo-horizontal-light.png"></div>
+</section>
+
+<!-- 4 CODE -->
+<section class="s">
+ <div class="series"><i></i>قبل ما تعمل موقع</div><div class="pg"><b>04</b> / 07</div>
+ <div class="num">3</div><div class="q">الكود والملفات<br><span class="b">معاك؟</span></div>
+ <div class="p" style="top:420px">لو حصل خلاف بكرة، بتقدر تنقل موقعك لأي زول تاني. اطلب نسخة كاملة عندك.</div>
+ <div class="card" style="left:80px;right:80px;top:660px;height:470px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px">
+  <div style="position:relative;width:300px;height:220px"><div style="position:absolute;top:0;left:0;width:130px;height:50px;border-radius:20px 20px 0 0;background:#1DA1F2"></div><div style="position:absolute;top:34px;left:0;right:0;bottom:0;border-radius:0 26px 26px 26px;background:linear-gradient(135deg,#5CD0FF,#1DA1F2 60%,#0B6FB8);box-shadow:0 30px 60px #1DA1F244;display:flex;align-items:center;justify-content:center"><svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></div></div>
+  <div class="en" style="font-size:44px;font-weight:800;color:#000F21">site-backup.zip</div>
+ </div>
+ <div class="logo"><img src="../../brand/logo-horizontal-light.png"></div>
+</section>
+
+<!-- 5 MOBILE -->
+<section class="s">
+ <div class="series"><i></i>قبل ما تعمل موقع</div><div class="pg"><b>05</b> / 07</div>
+ <div class="num">4</div><div class="q">جرّبو<br><span class="b">في موبايلك</span></div>
+ <div class="p" style="top:420px">زباينك حيفتحوه من الموبايل. قبل ما تستلم، افتح كل صفحة وجرّب كل زر.</div>
+ <div style="position:absolute;left:50%;top:640px;width:330px;height:580px;margin-left:-165px;border-radius:60px;background:#0B1A2E;padding:14px;box-shadow:0 50px 100px #0b2a5230">
+  <div style="width:100%;height:100%;border-radius:48px;background:#F6F9FC;padding:70px 24px 0;display:flex;flex-direction:column;gap:16px">
+   <div class="row2" style="height:84px;font-size:30px;background:#fff;box-shadow:0 6px 16px #0b2a5214"><div class="chk" style="flex:0 0 48px;height:48px;background:#E8FBF2;color:#14A36A"><svg width="28" height="28"><use href="#ok"/></svg></div>الصفحات</div>
+   <div class="row2" style="height:84px;font-size:30px;background:#fff;box-shadow:0 6px 16px #0b2a5214"><div class="chk" style="flex:0 0 48px;height:48px;background:#E8FBF2;color:#14A36A"><svg width="28" height="28"><use href="#ok"/></svg></div>الأزرار</div>
+   <div class="row2" style="height:84px;font-size:30px;background:#fff;box-shadow:0 6px 16px #0b2a5214"><div class="chk" style="flex:0 0 48px;height:48px;background:#E8FBF2;color:#14A36A"><svg width="28" height="28"><use href="#ok"/></svg></div>السرعة</div>
+   <div class="row2" style="height:84px;font-size:30px;background:#fff;box-shadow:0 6px 16px #0b2a5214"><div class="chk" style="flex:0 0 48px;height:48px;background:#E8FBF2;color:#14A36A"><svg width="28" height="28"><use href="#ok"/></svg></div>الفورم</div>
+  </div></div>
+ <div class="logo"><img src="../../brand/logo-horizontal-light.png"></div>
+</section>
+
+<!-- 6 MAINTENANCE -->
+<section class="s">
+ <div class="series"><i></i>قبل ما تعمل موقع</div><div class="pg"><b>06</b> / 07</div>
+ <div class="num">5</div><div class="q">الصيانة<br><span class="b">بعد التسليم؟</span></div>
+ <div class="p" style="top:420px">لو الموقع وقف، منو البيصلّحو؟ وبكم؟ اتفقو من هسه، ويكون الكلام مكتوب.</div>
+ <div class="card" style="left:120px;right:120px;top:660px;height:500px;padding:56px 54px">
+  <div style="font-size:42px;font-weight:900">الاتفاق 📝</div>
+  <div style="margin-top:30px;display:flex;flex-direction:column;gap:24px">
+   <div style="display:flex;align-items:center;gap:20px;font-size:36px;font-weight:800"><div class="chk" style="flex:0 0 56px;height:56px;background:#E8FBF2;color:#14A36A"><svg width="32" height="32"><use href="#ok"/></svg></div>منو البيصلّح</div>
+   <div style="display:flex;align-items:center;gap:20px;font-size:36px;font-weight:800"><div class="chk" style="flex:0 0 56px;height:56px;background:#E8FBF2;color:#14A36A"><svg width="32" height="32"><use href="#ok"/></svg></div>في كم يوم</div>
+   <div style="display:flex;align-items:center;gap:20px;font-size:36px;font-weight:800"><div class="chk" style="flex:0 0 56px;height:56px;background:#E8FBF2;color:#14A36A"><svg width="32" height="32"><use href="#ok"/></svg></div>بكم</div>
+  </div>
+  <div style="position:absolute;left:54px;bottom:50px;width:220px;height:4px;background:#C9D6E4;border-radius:2px"></div>
+  <div style="position:absolute;left:54px;bottom:62px;font-size:24px;color:#8494AD;font-weight:700">التوقيع</div>
+ </div>
+ <div class="logo"><img src="../../brand/logo-horizontal-light.png"></div>
+</section>
+
+<!-- 7 CTA -->
+<section class="s">
+ <div class="series"><i></i>قبل ما تعمل موقع</div><div class="pg"><b>07</b> / 07</div>
+ <div class="h" style="top:330px;font-size:100px;text-align:center">عندك موقع؟<br><span class="b">الدومين باسمك؟</span></div>
+ <div style="position:absolute;left:0;right:0;top:700px;display:flex;justify-content:center;gap:30px">
+  <div style="width:260px;height:150px;border-radius:44px;background:#fff;box-shadow:0 30px 70px #0b2a5222;display:flex;align-items:center;justify-content:center;gap:16px;font-size:52px;font-weight:900;color:#14A36A">أيوه ✅</div>
+  <div style="width:260px;height:150px;border-radius:44px;background:#fff;box-shadow:0 30px 70px #0b2a5222;display:flex;align-items:center;justify-content:center;gap:16px;font-size:52px;font-weight:900;color:#F0475E">لا 🤔</div>
+ </div>
+ <div style="position:absolute;left:0;right:0;top:930px;text-align:center;font-size:46px;font-weight:800;color:#4A5D78">اكتب في الكومنت 👇</div>
+ <div style="position:absolute;left:50%;top:1070px;transform:translateX(-50%);white-space:nowrap;background:#000F21;color:#fff;border-radius:999px;padding:26px 50px;font-size:40px;font-weight:800">احفظ البوست ورسّلو لزول ناوي يعمل موقع 🔖</div>
+ <div class="logo"><img src="../../brand/logo-horizontal-light.png"></div>
+</section>
+</body></html>
