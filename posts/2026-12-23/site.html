@@ -78,7 +78,7 @@ footer{padding:30px 26px 70px;text-align:center;color:#8CB8B6;font-size:14px;bac
  <div id="info"><div><b>🕘</b>9 الصباح – 9 بالليل</div><div><b>📍</b>شوف الخريطة</div><div><b>📞</b>اتصل بينا</div></div>
 </section>
 <footer>بَسمة لطب الأسنان · موقع تجريبي من تصميم SarmadaX</footer>
-<div id="ov"><div id="tagS">مواقع بتتحرك 🎬 الحلقة 2</div>
+<div id="ov">
  <div id="hook"><span class="a">موقع عيادة أسنان 🦷</span><span class="b">انزل معاي لجوه 👇</span></div>
  <div id="endV"><div class="t1">مواقع بتتحرك 🎬</div><div class="t2">الزائر بيدخل العيادة<br>قبل ما يجيها</div><img src="../../brand/logo-horizontal-dark.png"></div></div>
 <script>
@@ -115,7 +115,7 @@ window.TOTAL=15.4;
 window.render=function(t){const max=document.documentElement.scrollHeight-VH;const y=Math.min(max,scrollAt(t));window.scrollTo(0,y);update(y,t);
  const hk=eo(seg(t,0.15,0.5))*(1-seg(t,1.7,2.05)); $('hook').style.opacity=hk; $('hook').style.transform=`scale(${lerp(.9,1,eo(seg(t,.15,.5)))})`;
  $('h1').style.visibility=t<1.9?'hidden':'visible';
- $('tagS').style.opacity=seg(t,2.1,2.4)*(1-seg(t,13.6,13.8)); $('endV').style.opacity=seg(t,13.8,14.2);};
+ $('endV').style.opacity=seg(t,13.8,14.2);};
 window.addEventListener('scroll',()=>{if(!window.__video)update(window.scrollY,performance.now()/1000)});
 update(0,0);
 </script></body></html>
