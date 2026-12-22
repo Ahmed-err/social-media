@@ -1,0 +1,142 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=540">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:540px;height:960px;overflow:hidden;background:#000;font-family:'Tajawal',sans-serif}
+#stage{position:relative;width:540px;height:960px;overflow:hidden;background:#C9A57C}
+#sk{position:absolute;left:0;top:0;width:540px;height:960px;transform-origin:0 0}
+#ui{position:absolute;left:0;top:-53px;width:540px;height:1066px;background:#FFF6EC;clip-path:inset(0 0 100% 0);overflow:hidden}
+#scan{position:absolute;left:0;right:0;height:6px;background:linear-gradient(90deg,transparent,#FFD9A8 15%,#fff 50%,#FFD9A8 85%,transparent);box-shadow:0 0 30px 10px #FFB96B,0 0 80px 20px #FF9E5E88;opacity:0;z-index:20}
+.u{position:absolute}
+.pill{height:30px;border-radius:15px;background:#F2E1CC;color:#3B2418;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.pill.on{background:#3B2418;color:#FFF6EC}
+.ico{width:52px;height:46px;border-radius:14px;background:#3B2418;color:#FFF6EC;display:flex;align-items:center;justify-content:center;font-size:22px}
+.arw{color:#C8843F;font-size:30px;font-weight:900}
+#circ{border-radius:50%;overflow:hidden;box-shadow:0 30px 60px #3B241855,0 0 0 8px #fff}
+#circ img{width:100%;height:100%;object-fit:cover}
+.chipu{height:30px;border-radius:15px;background:#C8843F;color:#fff;font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.card{background:#fff;border-radius:22px;box-shadow:0 16px 34px #3B24181f;overflow:hidden}
+.card .hd{height:56%;overflow:hidden}
+.card .hd img{width:100%;height:100%;object-fit:cover}
+.card .bd{padding:10px 12px}
+.card h4{font-size:17px;font-weight:900;color:#3B2418}
+.card p{font-size:12px;color:#8A6B55;font-weight:700;margin-top:3px}
+.card .add{display:inline-block;margin-top:7px;background:#3B2418;color:#fff;border-radius:12px;padding:4px 10px;font-size:12px;font-weight:900}
+#botbar{background:#3B2418;display:flex;align-items:center;justify-content:center}
+#wa{width:72px;height:72px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px #25D36644}
+#hero{position:absolute;inset:0;z-index:30;clip-path:circle(0px at 265px 304px)}
+#hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#hshade{position:absolute;inset:0;background:linear-gradient(180deg,#1A0E0866 0%,transparent 30%,transparent 55%,#1A0E08dd 100%)}
+.ht{position:absolute;left:26px;right:26px;color:#fff;opacity:0}
+.ht .k{display:inline-block;background:#ffffff2a;backdrop-filter:blur(8px);border:1px solid #ffffff55;border-radius:30px;padding:6px 16px;font-size:16px;font-weight:800}
+.ht h1{font-family:'Reem Kufi';font-size:60px;line-height:1.12;font-weight:700;margin-top:10px;text-shadow:0 4px 30px #0009}
+.ht p{font-size:20px;font-weight:700;color:#FBE7D3;margin-top:8px}
+#menuL{position:absolute;left:0;right:0;top:960px;height:960px;background:#FFF6EC;z-index:40;padding:90px 24px 0}
+#menuL .k{color:#C8843F;font-size:15px;font-weight:900;letter-spacing:1px}
+#menuL h2{font-family:'Reem Kufi';font-size:44px;color:#3B2418;line-height:1.15;margin-top:6px}
+.row{display:flex;align-items:center;gap:16px;background:#fff;border-radius:26px;padding:14px;margin-top:18px;box-shadow:0 16px 34px #3B24181a}
+.row img{width:110px;height:110px;border-radius:20px;object-fit:cover}
+.row h3{font-size:22px;font-weight:900;color:#3B2418}
+.row p{font-size:15px;color:#8A6B55;font-weight:700;margin-top:4px}
+.row .add{margin-right:auto;width:46px;height:46px;border-radius:50%;background:#3B2418;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;flex:0 0 46px}
+#order{position:absolute;left:24px;right:24px;bottom:60px;height:84px;border-radius:42px;background:#25D366;color:#06301A;display:flex;align-items:center;justify-content:center;gap:12px;font-size:25px;font-weight:900;box-shadow:0 20px 40px #25D36666;opacity:0}
+#cart{position:absolute;left:24px;top:30px;background:#3B2418;color:#fff;border-radius:20px;padding:8px 14px;font-size:16px;font-weight:900;opacity:0}
+.finger{position:absolute;width:70px;height:70px;border-radius:50%;background:#ffffff77;border:4px solid #3B2418;margin:-35px 0 0 -35px;opacity:0;z-index:60}
+#hook{position:absolute;top:110px;left:20px;right:20px;text-align:center;z-index:70}
+.hk{display:inline-block;font-weight:900;color:#1A0E08;background:#FFF6EC;border-radius:22px;padding:10px 24px;font-size:40px;box-shadow:0 18px 40px #0005;opacity:0}
+#hk2{display:block;width:max-content;margin:14px auto 0;background:#1A0E08;color:#FFF6EC}
+#end{position:absolute;inset:0;z-index:80;background:#FFF6EC;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#end .ph{display:flex;align-items:center;gap:18px}
+#end .mini{width:170px;height:302px;border-radius:30px;overflow:hidden;border:7px solid #1A0E08;box-shadow:0 24px 50px #3B241844;background:#fff}
+#end .mini img{width:100%;height:100%;object-fit:cover}
+#end .ar{font-size:40px;color:#C8843F;font-weight:900}
+#end h2{font-family:'Reem Kufi';font-size:48px;color:#3B2418;margin-top:40px;line-height:1.25;text-align:center}
+#end img.lg{height:44px;margin-top:30px}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:90;pointer-events:none}
+#grain{position:absolute;inset:0;opacity:.04;background-image:radial-gradient(#000 1px,transparent 1px);background-size:4px 4px;z-index:95;pointer-events:none}
+</style></head><body><div id="stage">
+<img id="sk" src="sk/f030.jpg">
+<div id="ui">
+ <div class="u ico" style="left:22px;top:118px">☰</div>
+ <div class="u pill" style="left:135px;top:122px;width:76px">تواصل</div>
+ <div class="u pill" style="left:238px;top:122px;width:76px">القائمة</div>
+ <div class="u pill on" style="left:335px;top:122px;width:76px">الرئيسية</div>
+ <div class="u" style="left:437px;top:112px;width:80px;height:52px;display:flex;align-items:center;justify-content:center;font-family:'Reem Kufi';font-size:30px;font-weight:700;color:#3B2418">حلا</div>
+ <div class="u" style="left:22px;right:22px;top:172px;height:2px;background:#EBD8C1"></div>
+ <div class="u arw" style="left:40px;top:192px">→</div><div class="u arw" style="left:452px;top:192px">←</div>
+ <div class="u" id="circ" style="left:106px;top:198px;width:318px;height:318px"><img id="cimg" src="ck/f001.jpg"></div>
+ <div class="u arw" style="left:40px;top:478px">→</div><div class="u arw" style="left:452px;top:478px">←</div>
+ <div class="u chipu" style="left:92px;top:553px;width:82px">طازجة</div>
+ <div class="u chipu" style="left:340px;top:553px;width:82px;background:#3B2418">اليوم</div>
+ <div class="u card" style="left:22px;top:600px;width:232px;height:282px"><div class="hd"><img src="ck/f150.jpg" style="object-position:30% 50%"></div><div class="bd"><h4>كيكة الطبقات</h4><p>شوكولاتة بالصوص</p><span class="add">+ أضف</span></div></div>
+ <div class="u card" style="left:276px;top:600px;width:236px;height:282px"><div class="hd"><img src="ck/f080.jpg" style="object-position:70% 50%"></div><div class="bd"><h4>قطعة اليوم</h4><p>طازجة من الفرن</p><span class="add">+ أضف</span></div></div>
+ <div class="u" id="botbar" style="left:0;right:0;top:943px;height:123px"><div id="wa"><svg width="38" height="38" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></div></div>
+</div>
+<div id="scan"></div>
+<div id="hero"><img id="himg" src="ck/f001.jpg"><div id="hshade"></div>
+ <div class="ht" id="h1" style="bottom:120px"><span class="k">حلا · حلويات بيتية</span><h1>كيكة الشوكولاتة<br><span style="color:#FFC98A">زي ما بتحبها</span></h1><p>الصوص بيسيل… والطعم بيقول ليك تعال</p></div>
+</div>
+<div id="menuL"><div class="k">القائمة</div><h2>اختار<br><span style="color:#C8843F">حلاك</span></h2>
+ <div class="row" id="r1"><img src="ck/f170.jpg"><div><h3>كيكة الطبقات</h3><p>شوكولاتة بالصوص</p></div><div class="add">+</div></div>
+ <div class="row" id="r2"><img src="ck/f100.jpg" style="object-position:70% 50%"><div><h3>قطعة اليوم</h3><p>طازجة من الفرن</p></div><div class="add">+</div></div>
+ <div class="row" id="r3"><img src="ck/f040.jpg" style="object-position:20% 50%"><div><h3>علبة الحفلة</h3><p>للمناسبات والأعياد</p></div><div class="add">+</div></div>
+ <div id="cart">🛒 2</div>
+ <div id="order"><svg width="32" height="32" viewBox="0 0 24 24" fill="#06301A"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>اطلب بالواتساب</div>
+</div>
+<div class="finger" id="fg"></div>
+<div id="hook"><span class="hk" id="hk1">رسمت موقع على ورقة ✏️</span><span class="hk" id="hk2">شوف بقى شنو 👀</span></div>
+<div id="end"><div class="ph"><div class="mini"><img src="sk/f192.jpg" style="object-position:50% 55%;transform:scale(1.55)"></div><div class="ar">←</div><div class="mini" id="miniUI"><img src="ck/f120.jpg"></div></div>
+ <h2>من ورقة ✏️<br>لموقع حقيقي 📱</h2><img class="lg" src="../../brand/logo-horizontal-light.png"></div>
+<div id="flash"></div><div id="grain"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=x=>Math.max(0,Math.min(1,x)), seg=(t,a,b)=>cl((t-a)/(b-a)), lerp=(a,b,k)=>a+(b-a)*k;
+const eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?8*x*x*x*x:1-Math.pow(-2*x+2,4)/2, spr=x=>x<=0?0:x>=1?1:1-Math.exp(-6.5*x)*Math.cos(8.5*x)*(1-x);
+const pad=n=>String(n).padStart(3,'0');
+const SK=[...Array(192)].map((_,i)=>{const m=new Image();m.src=`sk/f${pad(i+1)}.jpg`;return m;});
+const CK=[...Array(192)].map((_,i)=>{const m=new Image();m.src=`ck/f${pad(i+1)}.jpg`;return m;});
+window.__ready=Promise.all([...SK,...CK].map(m=>m.decode().catch(()=>{})));
+// UI elements reveal order by vertical position
+const UIEL=[...document.querySelectorAll('#ui > .u')];
+const ZOOM=[4.15,5.0], SCAN=[5.1,6.5], EXP=[7.3,8.3], SLIDE=[10.9,11.8], ORDER=12.6, END=13.9;
+window.TOTAL=16.0;
+window.render=function(t){
+ // sketch timelapse 0..4.15 : frames 30..191
+ const sf=Math.round(lerp(29,191,eo(seg(t,0,4.0)))); $('sk').src=SK[sf].src;
+ const k1=seg(t,0,4.15), k2=eio(seg(t,ZOOM[0],ZOOM[1]));
+ const sa=lerp(1,1.08,k1), s=lerp(sa,1.8,k2);
+ const tx=lerp(270*(1-sa),270-1.8*311,k2), ty=lerp(480*(1-sa),480-1.8*544,k2);
+ $('sk').style.transform=`translate(${tx}px,${ty}px) scale(${s})`;
+ $('sk').style.filter=t>ZOOM[0]&&t<ZOOM[1]?`blur(${Math.sin(seg(t,ZOOM[0],ZOOM[1])*Math.PI)*2.5}px)`:'none';
+ // scan reveal
+ const sk2=seg(t,SCAN[0],SCAN[1]), Y=lerp(-10,1080,eio(sk2));
+ $('ui').style.clipPath=`inset(0 0 ${Math.max(0,1066-Y-53)}px 0)`;
+ $('scan').style.top=(Y-56)+'px'; $('scan').style.opacity=t>SCAN[0]&&t<SCAN[1]+0.1?1:0;
+ UIEL.forEach(e=>{const top=e.offsetTop+e.offsetHeight/2-53; const ts=SCAN[0]+ (SCAN[1]-SCAN[0])*cl((top+10)/1090); const k=spr(seg(t,ts,ts+0.45)); e.style.transform=`scale(${lerp(.82,1,k)})`;});
+ // cake inside circle + hero
+ const cf=Math.min(191,Math.max(0,Math.round(lerp(0,191,seg(t,5.6,13.4))))); $('cimg').src=CK[cf].src; $('himg').src=CK[cf].src;
+ const ek=eio(seg(t,EXP[0],EXP[1])); $('hero').style.clipPath=`circle(${lerp(0,1150,ek)+(t>=EXP[0]?159:0)}px at 265px 304px)`; $('hero').style.visibility=t>=EXP[0]?'visible':'hidden';
+ $('himg').style.transform=`scale(${lerp(1.25,1.0,ek)+0.04*seg(t,EXP[1],SLIDE[0])})`;
+ const h1=eo(seg(t,8.4,9.0)); $('h1').style.opacity=h1*(1-seg(t,SLIDE[0],SLIDE[0]+0.3)); $('h1').style.transform=`translateY(${(1-h1)*40}px)`;
+ // slide to menu
+ const sl=eio(seg(t,SLIDE[0],SLIDE[1])); $('menuL').style.transform=`translateY(${-960*sl}px)`; $('hero').style.transform=`translateY(${-260*sl}px)`;
+ ['r1','r2','r3'].forEach((id,i)=>{const k=spr(seg(t,SLIDE[0]+0.45+i*0.15,SLIDE[0]+1.0+i*0.15));$(id).style.transform=`translateX(${(1-k)*-300}px)`;$(id).style.opacity=cl(seg(t,SLIDE[0]+0.45+i*0.15,SLIDE[0]+0.6+i*0.15));});
+ // taps + order
+ const fg=$('fg'); const fx=58, f1y=960-960+ $('r1').offsetTop+88, f2y=$('r2').offsetTop+88;
+ const tapA=12.05, tapB=12.35; const fin=seg(t,11.75,11.95)*(1-seg(t,12.55,12.7));
+ const fy=t<tapA+0.12?f1y:lerp(f1y,f2y,eio(seg(t,tapA+0.12,tapB)));
+ fg.style.left=fx+'px'; fg.style.top=fy+'px'; fg.style.opacity=fin; fg.style.transform=`scale(${(t>tapA&&t<tapA+0.12)||(t>tapB&&t<tapB+0.12)?.8:1})`;
+ const ck=spr(seg(t,tapA,tapA+0.4)); $('cart').style.opacity=cl(seg(t,tapA,tapA+0.08)); $('cart').textContent=t>tapB?'🛒 2':'🛒 1'; $('cart').style.transform=`scale(${lerp(.5,1,ck)*(t>tapB&&t<tapB+0.25?1.15:1)})`;
+ const ok=spr(seg(t,ORDER,ORDER+0.55)); $('order').style.opacity=cl(seg(t,ORDER,ORDER+0.1)); $('order').style.transform=`translateY(${(1-ok)*80}px) scale(${1+0.035*Math.sin(t*5)*seg(t,ORDER+.6,ORDER+.8)})`;
+ // hook
+ const a1=spr(seg(t,0.15,0.6)), o1=seg(t,3.5,3.8); $('hk1').style.opacity=cl(seg(t,.15,.25))*(1-o1); $('hk1').style.transform=`scale(${lerp(.6,1,a1)})`;
+ const a2=spr(seg(t,1.9,2.4)); $('hk2').style.opacity=cl(seg(t,1.9,2.0))*(1-o1); $('hk2').style.transform=`scale(${lerp(.6,1,a2)}) rotate(${(1-a2)*-6}deg)`;
+ // end
+ const en=eio(seg(t,END,END+0.5)); $('end').style.opacity=en; $('end').style.transform=`scale(${lerp(1.06,1,en)})`;
+ document.querySelectorAll('#end .mini').forEach((m,i)=>{const k=spr(seg(t,END+0.2+i*0.25,END+0.8+i*0.25));m.style.transform=`translateY(${(1-k)*60}px) rotate(${(i?1:-1)*lerp(10,4,k)}deg)`;});
+ // flashes
+ let fl=0;[[ZOOM[1],.55],[EXP[0]+0.1,.35],[END,.3]].forEach(([a,v])=>{if(t>=a)fl=Math.max(fl,v*Math.exp(-(t-a)*8));}); $('flash').style.opacity=fl;
+};
+render(0);
+</script></body></html>
