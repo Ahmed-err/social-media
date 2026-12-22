@@ -1,0 +1,130 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=540">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&family=Reem+Kufi:wght@600;700&family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#F7F3EC;color:#14110C;font-family:'Tajawal',sans-serif}
+::-webkit-scrollbar{display:none}
+.en{font-family:'Inter';direction:ltr;display:inline-block;unicode-bidi:isolate}
+.g{color:#C9A35B}
+nav{position:fixed;top:0;left:0;right:0;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;z-index:50}
+.brand{font-family:'Reem Kufi';font-size:32px;font-weight:700;color:#fff;letter-spacing:1px;text-shadow:0 2px 14px #0007}
+.brand span{color:#E8C984}
+.navbtn{background:#ffffff26;backdrop-filter:blur(10px);border:1px solid #ffffff66;color:#fff;font-weight:800;font-size:16px;border-radius:30px;padding:10px 20px}
+#hero{position:relative;height:3600px;background:#14110C}
+#hs{position:absolute;top:0;left:0;right:0;height:960px;overflow:hidden}
+#fr{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,#14110Caa 0%,transparent 26%,transparent 58%,#14110Ce6 100%)}
+.ht{position:absolute;left:28px;right:28px;color:#fff;opacity:0}
+.ht .k{display:inline-block;color:#E8C984;font-size:16px;font-weight:800;letter-spacing:2px}
+.ht h1{font-family:'Reem Kufi';font-size:58px;line-height:1.15;font-weight:700;margin-top:8px;text-shadow:0 4px 30px #0008}
+.ht p{font-size:21px;margin-top:10px;font-weight:600;color:#EFE6D6}
+.chip{position:absolute;display:flex;align-items:center;gap:10px;opacity:0}
+.chip .dot{width:18px;height:18px;border-radius:50%;background:#E8C984;box-shadow:0 0 0 6px #E8C98455,0 0 20px #E8C984}
+.chip .lb{background:#14110Ccc;backdrop-filter:blur(10px);border:1px solid #E8C98466;color:#fff;border-radius:18px;padding:10px 16px;font-size:18px;font-weight:800;white-space:nowrap}
+.chip .lb small{display:block;color:#E8C984;font-size:13px;font-weight:700}
+#price{position:absolute;left:28px;right:28px;bottom:70px;display:flex;align-items:center;justify-content:space-between;opacity:0}
+#price .btn{background:#E8C984;color:#14110C;font-weight:900;font-size:20px;border-radius:40px;padding:16px 26px;box-shadow:0 14px 30px #00000066}
+#price .loc{color:#fff;font-size:18px;font-weight:700}
+#bar{position:absolute;right:16px;top:200px;width:4px;height:300px;border-radius:4px;background:#ffffff33}
+#bar b{position:absolute;left:0;right:0;top:0;height:100%;background:#E8C984;border-radius:4px;transform-origin:top;transform:scaleY(0)}
+section.pad{padding:80px 26px 60px;overflow:hidden}
+html,body{overflow-x:clip}
+.sk{color:#B08A45;font-size:15px;font-weight:900;letter-spacing:2px}
+.sh{font-family:'Reem Kufi';font-size:44px;font-weight:700;line-height:1.2;margin-top:6px}
+.lst{display:flex;gap:18px;margin-top:28px;padding-bottom:10px}
+.pc{flex:0 0 380px;background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 24px 50px #14110C1a}
+.pc img{width:100%;height:240px;object-fit:cover;display:block}
+.pc .b{padding:18px 20px 22px}
+.pc h3{font-size:24px;font-weight:900}
+.pc .m{display:flex;gap:14px;margin-top:10px;font-size:16px;font-weight:800;color:#7A6A52}
+.pc .tag{display:inline-block;margin-top:12px;background:#F3E8D2;color:#8A6A2E;border-radius:14px;padding:6px 12px;font-size:14px;font-weight:900}
+#mapS{background:#14110C;color:#fff}
+#mapS .sh{color:#fff}
+#map{position:relative;margin-top:26px;height:420px;border-radius:32px;overflow:hidden;background:#1F1A13;background-image:linear-gradient(#2A241A 2px,transparent 2px),linear-gradient(90deg,#2A241A 2px,transparent 2px);background-size:48px 48px}
+.road{position:absolute;background:#3A3122}
+.nile{position:absolute;left:-40px;right:-40px;top:170px;height:70px;background:linear-gradient(90deg,#1E4E5E,#2B6A7A);transform:rotate(-14deg);opacity:.9}
+.pin{position:absolute;width:44px;height:44px;margin:-44px 0 0 -22px;border-radius:50% 50% 50% 0;background:#E8C984;transform:rotate(-45deg);box-shadow:0 10px 20px #0008}
+.pin::after{content:"";position:absolute;inset:13px;border-radius:50%;background:#14110C}
+.pl{position:absolute;background:#fff;color:#14110C;font-size:14px;font-weight:900;border-radius:12px;padding:6px 10px;white-space:nowrap;opacity:0;transform:translate(50%,-80px)}
+#book{padding:80px 26px 70px}
+.days{display:flex;gap:10px;margin-top:24px}
+.days div{flex:1;background:#fff;border-radius:20px;padding:14px 6px;text-align:center;box-shadow:0 10px 24px #14110C12;font-weight:800}
+.days b{display:block;font-family:'Inter';font-size:26px;margin-top:4px}
+.days .sel{background:#14110C;color:#E8C984}
+#wa{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:24px;background:#25D366;color:#06301A;font-size:24px;font-weight:900;border-radius:50px;padding:20px;box-shadow:0 18px 40px #25D36655}
+footer{padding:30px 26px 80px;text-align:center;color:#9A8B72;font-size:14px}
+#ov{position:fixed;inset:0;z-index:100;pointer-events:none}
+#hook{position:absolute;top:330px;left:20px;right:20px;text-align:center;opacity:0}
+#hook .a{display:inline-block;background:#F7F3EC;color:#14110C;font-size:44px;font-weight:900;border-radius:22px;padding:10px 26px;box-shadow:0 20px 50px #0008}
+#hook .b{display:block;margin-top:14px;font-size:38px;font-weight:900;color:#fff;text-shadow:0 4px 30px #000}
+#endV{position:absolute;inset:0;background:#14110Cf2;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px}
+#endV .t1{font-family:'Reem Kufi';font-size:52px;font-weight:700;color:#E8C984;line-height:1.3}
+#endV img{height:52px;margin-top:34px}
+</style></head><body>
+<nav id="nav"><div class="brand">دار<span>ك</span></div><div class="navbtn">احجز معاينة</div></nav>
+<section id="hero"><div id="hs">
+ <img id="fr" src="frames/f001.jpg"><div id="shade"></div>
+ <div class="ht" id="t1" style="bottom:130px"><span class="k">عقارات فاخرة</span><h1>بيتك الجاي<br><span class="g">شوفو من فوق</span></h1><p>انزل… والكاميرا بتوديك لحدي الباب</p></div>
+ <div class="chip" id="c1" style="left:52%;top:26%"><span class="dot"></span><span class="lb">5 غرف نوم<small>طابقين</small></span></div>
+ <div class="chip" id="c2" style="left:8%;top:60%;flex-direction:row-reverse"><span class="dot"></span><span class="lb">حوض سباحة<small>خاص</small></span></div>
+ <div class="chip" id="c3" style="left:46%;top:74%"><span class="dot"></span><span class="lb">حديقة كبيرة<small>نخيل وزهور</small></span></div>
+ <div class="ht" id="t2" style="bottom:150px"><span class="k">فيلا الريّان</span><h1>وصلت<br><span class="g">لحدي الباب</span> 🏡</h1></div>
+ <div id="price"><div class="loc">📍 الخرطوم</div><div class="btn">احجز معاينة</div></div>
+ <div id="bar"><b></b></div>
+</div></section>
+<section class="pad" id="lst"><div class="sk">عقارات مميزة</div><div class="sh">اختار <span class="g">بيتك</span></div>
+ <div class="lst" id="track">
+  <div class="pc"><img src="thumb001.jpg"><div class="b"><h3>فيلا الريّان</h3><div class="m"><span>🛏 5 غرف</span><span>🛁 4 حمامات</span><span>🏊 حوض</span></div><span class="tag">للبيع</span></div></div>
+  <div class="pc"><img src="thumb120.jpg"><div class="b"><h3>فيلا النخيل</h3><div class="m"><span>🛏 4 غرف</span><span>🛁 3 حمامات</span><span>🌴 حديقة</span></div><span class="tag">للإيجار</span></div></div>
+  <div class="pc"><img src="thumb236.jpg"><div class="b"><h3>بيت الغروب</h3><div class="m"><span>🛏 6 غرف</span><span>🛁 5 حمامات</span><span>🚗 جراج</span></div><span class="tag">للبيع</span></div></div>
+ </div></section>
+<section class="pad" id="mapS"><div class="sk" style="color:#E8C984">مواقعنا</div><div class="sh">كل العقارات<br><span class="g">في خريطة وحدة</span></div>
+ <div id="map"><div class="nile"></div><div class="road" style="left:120px;top:-20px;width:30px;height:480px;transform:rotate(8deg)"></div><div class="road" style="left:-20px;top:320px;width:560px;height:26px;transform:rotate(4deg)"></div>
+  <div class="pin" style="left:110px;top:110px"></div><div class="pl" style="left:110px;top:110px">فيلا الريّان</div>
+  <div class="pin" style="left:330px;top:130px"></div><div class="pl" style="left:330px;top:130px">فيلا النخيل</div>
+  <div class="pin" style="left:250px;top:300px"></div><div class="pl" style="left:250px;top:300px">بيت الغروب</div>
+  <div class="pin" style="left:410px;top:360px"></div><div class="pl" style="left:410px;top:360px">شقق النيل</div>
+ </div></section>
+<section id="book"><div class="sk">المعاينة</div><div class="sh">اختار يوم<br><span class="g">ونجيك هناك</span></div>
+ <div class="days"><div>السبت<b>27</b></div><div>الحد<b>28</b></div><div class="sel" id="dsel">الاتنين<b>29</b></div><div>التلاتا<b>30</b></div></div>
+ <div id="wa"><svg width="30" height="30" viewBox="0 0 24 24" fill="#06301A"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>احجز معاينة بالواتساب</div>
+</section>
+<footer>دارك للعقارات · موقع تجريبي من تصميم SarmadaX</footer>
+<div id="ov"><div id="hook"><span class="a">موقع عقارات 🏡</span><span class="b">انزل… وادخل البيت 👇</span></div>
+ <div id="endV"><div class="t1">شوف البيت<br><span style="color:#fff">قبل ما تمشي ليهو</span></div><img src="../../brand/logo-horizontal-dark.png"></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=x=>Math.max(0,Math.min(1,x)), seg=(v,a,b)=>cl((v-a)/(b-a)), lerp=(a,b,k)=>a+(b-a)*k;
+const eo=x=>1-Math.pow(1-x,3), ess=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, spr=x=>x<=0?0:x>=1?1:1-Math.exp(-6.5*x)*Math.cos(8.5*x)*(1-x);
+const VH=960, NF=240;
+const imgs=[...Array(NF)].map((_,i)=>{const im=new Image();im.src=`frames/f${String(i+1).padStart(3,'0')}.jpg`;return im;});
+window.__ready=Promise.all(imgs.map(im=>im.decode().catch(()=>{})));
+let lastF=-1;
+function update(y,t){
+ const H=$('hero').offsetHeight-VH, p=seg(y,0,H);
+ $('hs').style.transform=`translateY(${Math.min(Math.max(y,0),H)}px)`;
+ const f=Math.min(NF-1,Math.round(p*(NF-1))); if(f!==lastF){$('fr').src=imgs[f].src;lastF=f;}
+ const k1=eo(seg(p,0,.06)),o1=seg(p,.22,.3); $('t1').style.opacity=k1*(1-o1); $('t1').style.transform=`translateY(${-o1*40}px)`;
+ [['c1',.3,.62],['c2',.38,.68],['c3',.46,.74]].forEach(([id,a,b],i)=>{const k=spr(seg(p,a,a+.08)),o=seg(p,b,b+.05);const e=$(id);e.style.opacity=cl(seg(p,a,a+.03))*(1-o);e.style.transform=`translateY(${(1-k)*30-p*120}px) scale(${lerp(.6,1,k)})`;});
+ const k2=eo(seg(p,.8,.88)); $('t2').style.opacity=k2; $('t2').style.transform=`translateY(${(1-k2)*40}px)`;
+ const k3=spr(seg(p,.86,.96)); $('price').style.opacity=cl(seg(p,.86,.89)); $('price').style.transform=`translateY(${(1-k3)*40}px)`;
+ $('bar').querySelector('b').style.transform=`scaleY(${p})`; $('bar').style.opacity=1-seg(y,H,H+100);
+ $('nav').style.background=y>H?'#14110Cee':'transparent';
+ const ls=$('lst'), lp=seg(y,ls.offsetTop-VH*0.6,ls.offsetTop+300); $('track').style.transform=`translateX(${lerp(-60,800,ess(lp))}px)`;
+ document.querySelectorAll('.pc').forEach((c,i)=>{const k=eo(seg(lp,i*.12,.3+i*.12));c.style.opacity=k;c.style.transform=`translateY(${(1-k)*60}px)`;});
+ const ms=$('mapS'), mp=seg(y,ms.offsetTop-VH*0.5,ms.offsetTop);
+ document.querySelectorAll('.pin').forEach((e,i)=>{const k=spr(seg(mp,.15+i*.15,.4+i*.15));e.style.opacity=cl(seg(mp,.15+i*.15,.2+i*.15));e.style.transform=`translateY(${(1-k)*-120}px) rotate(-45deg)`;});
+ document.querySelectorAll('.pl').forEach((e,i)=>{const k=eo(seg(mp,.35+i*.15,.5+i*.15));e.style.opacity=k;});
+ const bk=$('book'), bp=seg(y,bk.offsetTop-VH*0.8,bk.offsetTop-300); $('dsel').style.transform=`scale(${1+0.08*Math.sin(seg(bp,.3,.6)*Math.PI)})`;
+ $('wa').style.transform=`scale(${lerp(.7,1,eo(seg(bp,.4,.9)))*(1+0.035*Math.sin((t||0)*5)*seg(bp,.9,1))})`; $('wa').style.opacity=seg(bp,.4,.6);
+}
+const KEYS=[[0,0],[1.4,0],[8.8,2640,'lin'],[9.1,2640],[10.7,3560],[10.9,3560],[12.3,4200],[12.5,4200],[13.6,4600],[14.3,4600]];
+function scrollAt(t){let i=0;while(i<KEYS.length-2&&t>KEYS[i+1][0])i++;const a=KEYS[i],b=KEYS[i+1];const k=seg(t,a[0],b[0]);let e;
+ if(b[2]==='lin'){const ein=.12,eout=.15;e=k<ein?(k*k)/(2*ein):k>1-eout?(1-ein/2-eout/2)-((1-k)*(1-k))/(2*eout):(k-ein/2);e/=(1-ein/2-eout/2);}else e=ess(k);return lerp(a[1],b[1],e);}
+window.TOTAL=15.9;
+window.render=function(t){const max=document.documentElement.scrollHeight-VH;const y=Math.min(max,scrollAt(t));window.scrollTo(0,y);update(y,t);
+ const hk=eo(seg(t,0.15,0.5))*(1-seg(t,1.6,1.95)); $('hook').style.opacity=hk; $('hook').style.transform=`scale(${lerp(.9,1,eo(seg(t,.15,.5)))})`;
+ $('t1').style.visibility=t<1.8?'hidden':'visible'; $('endV').style.opacity=seg(t,14.3,14.7);};
+window.addEventListener('scroll',()=>{if(!window.__video)update(window.scrollY,performance.now()/1000)});
+update(0,0);
+</script></body></html>
