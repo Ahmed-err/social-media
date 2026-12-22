@@ -198,7 +198,7 @@ function update(y,t){
 // ---- video driver
 const KEYS=[[0,0],[1.6,0],[3.2,1000],[3.5,1000],[4.9,2017,'in'],[8.4,3357,'lin'],[8.6,3357],[10.0,4330],[10.3,4330],[11.8,5278],[13.6,5278]];
 function scrollAt(t){let i=0;while(i<KEYS.length-2&&t>KEYS[i+1][0])i++;const a=KEYS[i],b=KEYS[i+1];const k=seg(t,a[0],b[0]);const f=b[2]==='lin'?(k<.12?k*k/(2*.12)/0.94*1:k)/1:null;
- let e;if(b[2]==='lin'){const ein=.12,eout=.12;e=k<ein?(k*k)/(2*ein):k>1-eout?1-((1-k)*(1-k))/(2*eout):(k-ein/2);e/= (1-ein/2-eout/2);}else if(b[2]==='in'){e=k*k*k*0+ (k<1?1-Math.pow(1-k,2)*(1-k*0):1); e=k*k*(3-2*k)*0.5+k*0.5;}else e=ess(k);
+ let e;if(b[2]==='lin'){const ein=.12,eout=.12;e=k<ein?(k*k)/(2*ein):k>1-eout?(1-ein/2-eout/2)-((1-k)*(1-k))/(2*eout):(k-ein/2);e/= (1-ein/2-eout/2);}else if(b[2]==='in'){e=k*k*k*0+ (k<1?1-Math.pow(1-k,2)*(1-k*0):1); e=k*k*(3-2*k)*0.5+k*0.5;}else e=ess(k);
  return lerp(a[1],b[1],e);}
 window.TOTAL=15.2;
 window.render=function(t){

@@ -11,6 +11,7 @@ const fs = require('fs'), path = require('path'), os = require('os');
   const p = await b.newPage({ viewport: { width: 540, height: 960 }, deviceScaleFactor: 2 });
   await p.goto('file://' + html, { waitUntil: 'networkidle' });
   await p.evaluate(() => { window.__video = true; return document.fonts.ready; });
+  await p.evaluate(() => window.__ready || null);
   const total = await p.evaluate(() => window.TOTAL);
   const n = Math.round(total * fps);
   for (let i = 0; i < n; i++) {

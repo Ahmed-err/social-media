@@ -1,0 +1,121 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=540">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#F5FAFA;color:#0B2B2E;font-family:'Tajawal',sans-serif}
+::-webkit-scrollbar{display:none}
+.en{font-family:'Inter';direction:ltr;display:inline-block;unicode-bidi:isolate}
+.t{color:#0E8C8A}
+nav{position:fixed;top:0;left:0;right:0;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;z-index:50}
+.brand{display:flex;align-items:center;gap:10px;font-size:28px;font-weight:900;color:#fff;text-shadow:0 2px 12px #0006}
+.brand i{width:36px;height:36px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:20px}
+.navbtn{background:#fff;color:#0B2B2E;font-weight:900;font-size:16px;border-radius:30px;padding:10px 20px;box-shadow:0 6px 18px #0003}
+#hero{position:relative;height:3100px;background:#0B2B2E}
+#hs{position:absolute;top:0;left:0;right:0;height:960px;overflow:hidden}
+#fr{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,#0B2B2E99 0%,transparent 28%,transparent 55%,#0B2B2Ecc 100%)}
+.hl{position:absolute;left:28px;right:28px;bottom:120px;color:#fff;opacity:0}
+.hl .k{display:inline-block;background:#ffffff26;backdrop-filter:blur(8px);border:1px solid #ffffff55;border-radius:30px;padding:7px 16px;font-size:16px;font-weight:800}
+.hl h1{font-size:58px;line-height:1.12;font-weight:900;margin-top:14px;text-shadow:0 4px 30px #0007}
+.hl p{font-size:21px;margin-top:10px;font-weight:600;color:#E3F4F3}
+#bar{position:absolute;left:28px;right:28px;bottom:60px;height:5px;border-radius:5px;background:#ffffff33;overflow:hidden}
+#bar b{position:absolute;inset:0;background:#fff;transform-origin:right;transform:scaleX(0)}
+section.pad{padding:80px 26px 60px}
+.sk{color:#0E8C8A;font-size:16px;font-weight:900;letter-spacing:1px}
+.sh{font-size:46px;font-weight:900;line-height:1.15;margin-top:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.svc{background:#fff;border-radius:28px;padding:22px 18px;box-shadow:0 20px 40px #0b2b2e14;border:1px solid #E1EFEE}
+.svc .ic{width:62px;height:62px;border-radius:20px;background:linear-gradient(135deg,#19B3AE,#0E8C8A);display:flex;align-items:center;justify-content:center;font-size:32px}
+.svc h3{font-size:23px;font-weight:900;margin-top:14px}
+.svc p{font-size:15px;color:#557578;margin-top:4px;font-weight:600;line-height:1.4}
+#book{background:#0B2B2E;color:#fff}
+#book .sh{color:#fff}
+.cal{margin-top:28px;background:#123A3E;border-radius:30px;padding:20px}
+.days,.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.days div{text-align:center;font-size:16px;font-weight:800;color:#8CB8B6}
+.slots{margin-top:12px}
+.sl{height:54px;border-radius:14px;background:#1B4B50;display:flex;align-items:center;justify-content:center;font-family:'Inter';font-size:15px;font-weight:700;color:#8CB8B6;transition:none}
+.sl.on{background:#19B3AE;color:#04201F}
+.sl.free{background:#fff;color:#0B2B2E;box-shadow:0 0 0 4px #19B3AE88}
+#count{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:19px;font-weight:800;color:#CFE7E6}
+#count b{font-family:'Inter';font-size:30px;color:#fff}
+#wa{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:26px;background:#25D366;color:#06301A;font-size:24px;font-weight:900;border-radius:50px;padding:20px}
+#info{display:flex;gap:14px;margin-top:22px}
+#info div{flex:1;background:#123A3E;border-radius:22px;padding:18px 12px;text-align:center;font-size:16px;font-weight:800;color:#CFE7E6}
+#info b{display:block;font-size:28px;margin-bottom:6px}
+footer{padding:30px 26px 70px;text-align:center;color:#8CB8B6;font-size:14px;background:#0B2B2E}
+#ov{position:fixed;inset:0;z-index:100;pointer-events:none}
+#hook{position:absolute;top:350px;left:20px;right:20px;text-align:center;opacity:0}
+#hook .a{display:inline-block;background:#fff;color:#0B2B2E;font-size:44px;font-weight:900;border-radius:22px;padding:10px 26px;box-shadow:0 20px 50px #0007}
+#hook .b{display:block;margin-top:14px;font-size:38px;font-weight:900;color:#fff;text-shadow:0 4px 30px #000}
+#tagS{position:absolute;top:84px;right:20px;background:#000000aa;color:#fff;font-size:15px;font-weight:800;border-radius:20px;padding:7px 14px;opacity:0;backdrop-filter:blur(6px)}
+#endV{position:absolute;inset:0;background:#0B2B2Ef2;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+#endV .t1{font-size:54px;font-weight:900;color:#19B3AE}
+#endV .t2{font-size:25px;font-weight:800;color:#fff;line-height:1.5}
+#endV img{height:52px;margin-top:34px}
+</style></head><body>
+<nav id="nav"><div class="brand"><i>🦷</i>بَسمة</div><div class="navbtn">احجز موعد</div></nav>
+<section id="hero"><div id="hs">
+ <img id="fr" src="frames/f001.jpg">
+ <div id="shade"></div>
+ <div class="hl" id="h1"><span class="k">عيادة أسنان · الخرطوم</span><h1>ابتسامتك<br>في إيد أمينة</h1><p>من أول خطوة جوه العيادة… لحدي الكرسي</p></div>
+ <div class="hl" id="h2"><span class="k">مكان مريح</span><h1>هادي، نضيف،<br>وما فيهو توتر</h1></div>
+ <div class="hl" id="h3"><span class="k">جاهزين ليك</span><h1>كرسيك<br>منتظرك 🤍</h1></div>
+ <div id="bar"><b></b></div>
+</div></section>
+<section class="pad" id="svc"><div class="sk">خدماتنا</div><div class="sh">كل اللي<br><span class="t">سنونك محتاجاه</span></div>
+ <div class="grid">
+  <div class="svc"><div class="ic">✨</div><h3>تنظيف وتلميع</h3><p>جلسة واحدة وابتسامة أنضف</p></div>
+  <div class="svc"><div class="ic">🦷</div><h3>حشو تجميلي</h3><p>بلون السن الطبيعي</p></div>
+  <div class="svc"><div class="ic">😁</div><h3>تقويم</h3><p>متابعة شهرية منتظمة</p></div>
+  <div class="svc"><div class="ic">💎</div><h3>تبييض</h3><p>بعد الكشف والتقييم</p></div>
+ </div></section>
+<section class="pad" id="book"><div class="sk">الحجز</div><div class="sh">احجز موعدك<br><span style="color:#19B3AE">في ثواني</span></div>
+ <div class="cal"><div class="days"><div>السبت</div><div>الحد</div><div>الاتنين</div><div>التلاتا</div><div>الأربعا</div></div>
+  <div class="slots" id="slots"></div>
+  <div id="count"><span>المواعيد المحجوزة الأسبوع ده</span><b id="cnt">0</b></div></div>
+ <div id="wa"><svg width="30" height="30" viewBox="0 0 24 24" fill="#06301A"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>احجز بالواتساب</div>
+ <div id="info"><div><b>🕘</b>9 الصباح – 9 بالليل</div><div><b>📍</b>شوف الخريطة</div><div><b>📞</b>اتصل بينا</div></div>
+</section>
+<footer>بَسمة لطب الأسنان · موقع تجريبي من تصميم SarmadaX</footer>
+<div id="ov"><div id="tagS">مواقع بتتحرك 🎬 الحلقة 2</div>
+ <div id="hook"><span class="a">موقع عيادة أسنان 🦷</span><span class="b">انزل معاي لجوه 👇</span></div>
+ <div id="endV"><div class="t1">مواقع بتتحرك 🎬</div><div class="t2">الزائر بيدخل العيادة<br>قبل ما يجيها</div><img src="../../brand/logo-horizontal-dark.png"></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=x=>Math.max(0,Math.min(1,x)), seg=(v,a,b)=>cl((v-a)/(b-a)), lerp=(a,b,k)=>a+(b-a)*k;
+const eo=x=>1-Math.pow(1-x,3), ess=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const VH=960, NF=192;
+const imgs=[...Array(NF)].map((_,i)=>{const im=new Image();im.src=`frames/f${String(i+1).padStart(3,'0')}.jpg`;return im;});
+window.__ready=Promise.all(imgs.map(im=>im.decode().catch(()=>{})));
+// slots: 5 days x 4 times
+const TIMES=['10:00','12:00','5:00','7:00']; const ORDER=[3,10,17,6,1,14,9,19,4,12,0,16,7,11,18,2];
+const FREE=13;
+for(let r=0;r<4;r++)for(let c=0;c<5;c++){const d=document.createElement('div');d.className='sl';d.textContent=TIMES[r];$('slots').appendChild(d);}
+const SL=[...document.querySelectorAll('.sl')];
+let lastF=-1;
+function update(y,t){
+ const hero=$('hero'), H=hero.offsetHeight-VH, p=seg(y,0,H);
+ $('hs').style.transform=`translateY(${Math.min(Math.max(y,0),H)}px)`;
+ const f=Math.min(NF-1,Math.round(p*(NF-1))); if(f!==lastF){$('fr').src=imgs[f].src;lastF=f;}
+ $('fr').style.transform=`scale(${1.04-0.04*p})`;
+ [['h1',0,.34],['h2',.36,.66],['h3',.7,1.2]].forEach(([id,a,b])=>{const ki=eo(seg(p,a,a+.08)),ko=seg(p,b-.06,b);$(id).style.opacity=ki*(1-ko);$(id).style.transform=`translateY(${(1-ki)*40-ko*30}px)`;});
+ $('bar').querySelector('b').style.transform=`scaleX(${p})`; $('bar').style.opacity=1-seg(y,H,H+200);
+ $('nav').style.background=y>H?'#0B2B2Eee':'transparent';
+ document.querySelectorAll('.svc').forEach((c,i)=>{const r=c.getBoundingClientRect().top;const k=eo(seg(VH-r,0,260));c.style.transform=`translateY(${(1-k)*80}px) scale(${lerp(.9,1,k)})`;c.style.opacity=k;});
+ const bk=$('book'), bp=seg(y,bk.offsetTop-VH*0.55,bk.offsetTop+260);
+ const n=Math.round(bp*ORDER.length); SL.forEach((s,i)=>{const on=ORDER.indexOf(i);s.className='sl'+(on>-1&&on<n?' on':'')+(i===FREE&&bp>=1?' free':'');});
+ $('cnt').textContent=n;
+ const wk=seg(y,bk.offsetTop+180,bk.offsetTop+320); $('wa').style.transform=`scale(${lerp(.7,1,eo(wk))*(1+0.035*Math.sin((t||0)*5)*seg(wk,.9,1))})`;$('wa').style.opacity=seg(wk,0,.3);
+}
+const KEYS=[[0,0],[1.4,0],[8.2,2140,'lin'],[8.5,2140],[10.0,3000],[10.3,3000],[12.4,3480],[13.8,3480]];
+function scrollAt(t){let i=0;while(i<KEYS.length-2&&t>KEYS[i+1][0])i++;const a=KEYS[i],b=KEYS[i+1];const k=seg(t,a[0],b[0]);let e;
+ if(b[2]==='lin'){const ein=.15,eout=.15;e=k<ein?(k*k)/(2*ein):k>1-eout?(1-ein/2-eout/2)-((1-k)*(1-k))/(2*eout):(k-ein/2);e/=(1-ein/2-eout/2);}else e=ess(k);return lerp(a[1],b[1],e);}
+window.TOTAL=15.4;
+window.render=function(t){const max=document.documentElement.scrollHeight-VH;const y=Math.min(max,scrollAt(t));window.scrollTo(0,y);update(y,t);
+ const hk=eo(seg(t,0.15,0.5))*(1-seg(t,1.7,2.05)); $('hook').style.opacity=hk; $('hook').style.transform=`scale(${lerp(.9,1,eo(seg(t,.15,.5)))})`;
+ $('h1').style.visibility=t<1.9?'hidden':'visible';
+ $('tagS').style.opacity=seg(t,2.1,2.4)*(1-seg(t,13.6,13.8)); $('endV').style.opacity=seg(t,13.8,14.2);};
+window.addEventListener('scroll',()=>{if(!window.__video)update(window.scrollY,performance.now()/1000)});
+update(0,0);
+</script></body></html>
