@@ -1,0 +1,210 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=540">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:540px;height:960px;overflow:hidden;background:#070304;font-family:'Tajawal',sans-serif}
+#stage{position:relative;width:540px;height:960px;overflow:hidden;background:#070304}
+canvas{position:absolute;inset:0;width:540px!important;height:960px!important}
+nav{position:absolute;top:0;left:0;right:0;height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;z-index:20}
+.brand{font-family:'Reem Kufi';font-size:30px;font-weight:700;color:#F4C9A4;letter-spacing:1px}
+.brand b{color:#E2364F}
+.nb{border:1px solid #F4C9A466;color:#F4C9A4;border-radius:30px;padding:8px 18px;font-size:15px;font-weight:800;backdrop-filter:blur(8px);background:#ffffff0a}
+#prog{position:absolute;right:14px;top:220px;width:3px;height:300px;border-radius:3px;background:#ffffff1f;z-index:20}
+#prog b{position:absolute;left:0;right:0;top:0;height:100%;background:linear-gradient(#E2364F,#F4C9A4);transform-origin:top;transform:scaleY(0);border-radius:3px}
+.tx{position:absolute;left:26px;right:26px;color:#fff;opacity:0;z-index:15}
+.tx .k{display:inline-block;color:#F4C9A4;font-size:15px;font-weight:800;letter-spacing:2px}
+.tx h1{font-family:'Reem Kufi';font-size:56px;line-height:1.15;font-weight:700;margin-top:6px;text-shadow:0 6px 40px #000}
+.tx h1 em{font-style:normal;color:#FF5470}
+.tx p{font-size:19px;font-weight:700;color:#EAD2C6;margin-top:8px}
+.lab{position:absolute;display:flex;align-items:center;gap:8px;opacity:0;z-index:16;white-space:nowrap}
+.lab i{width:12px;height:12px;border-radius:50%;background:#F4C9A4;box-shadow:0 0 0 5px #F4C9A433,0 0 16px #F4C9A4}
+.lab span{background:#14060acc;border:1px solid #F4C9A455;color:#fff;border-radius:14px;padding:7px 12px;font-size:16px;font-weight:800;backdrop-filter:blur(8px)}
+#sizes{position:absolute;left:26px;right:26px;bottom:150px;display:flex;gap:10px;opacity:0;z-index:16}
+#sizes div{flex:1;text-align:center;border:1px solid #F4C9A444;color:#EAD2C6;border-radius:18px;padding:12px 0;font-size:17px;font-weight:800;background:#ffffff08}
+#sizes div.on{background:#E2364F;border-color:#E2364F;color:#fff;box-shadow:0 10px 30px #E2364F66}
+#order{position:absolute;left:26px;right:26px;bottom:62px;height:70px;border-radius:35px;background:#25D366;color:#06301A;display:flex;align-items:center;justify-content:center;gap:10px;font-size:22px;font-weight:900;opacity:0;z-index:16;box-shadow:0 18px 40px #25D36655}
+#hook{position:absolute;left:20px;right:20px;top:560px;text-align:center;z-index:30}
+.hk{display:inline-block;font-weight:900;border-radius:20px;padding:9px 22px;font-size:36px;opacity:0}
+#hk1{background:#F4C9A4;color:#1a0609}
+#hk2{display:block;width:max-content;margin:12px auto 0;color:#fff;font-size:34px;text-shadow:0 4px 30px #000}
+#end{position:absolute;inset:0;z-index:40;background:#070304f0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#end h2{font-family:'Reem Kufi';font-size:54px;color:#F4C9A4;line-height:1.25}
+#end h2 em{font-style:normal;color:#FF5470}
+#end p{color:#EAD2C6;font-size:20px;font-weight:700;margin-top:14px}
+#end img{height:48px;margin-top:36px}
+#vig{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 50%,transparent 60%,#000a 100%);z-index:10;pointer-events:none}
+#grain{position:absolute;inset:0;opacity:.05;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:3px 3px;z-index:50;pointer-events:none;mix-blend-mode:overlay}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:45;pointer-events:none}
+</style></head><body><div id="stage">
+<nav><div class="brand">كركد<b>ي</b></div><div class="nb">اطلب هسه</div></nav>
+<div id="prog"><b></b></div>
+<div class="tx" id="t1" style="top:120px"><span class="k">مشروب سوداني أصلي</span><h1>كركدي<br><em>زي ما بتعملو حبوبتك</em> 🌺</h1></div>
+<div class="tx" id="t2" style="top:120px"><span class="k">من الطبيعة</span><h1>مكوّنات<br><em>بتعرفها كلها</em></h1></div>
+<div class="tx" id="t3" style="top:120px"><span class="k">بارد وجاهز</span><h1>اختار<br><em>حجمك</em></h1></div>
+<div class="lab" id="l1"><i></i><span>ورد كركدي طبيعي</span></div>
+<div class="lab" id="l2"><i></i><span>نعناع فريش</span></div>
+<div class="lab" id="l3"><i></i><span>ليمون</span></div>
+<div class="lab" id="l4"><i></i><span>تلج</span></div>
+<div id="sizes"><div>250 مل</div><div class="on">500 مل</div><div>1 لتر</div></div>
+<div id="order"><svg width="28" height="28" viewBox="0 0 24 24" fill="#06301A"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>اطلب بالواتساب</div>
+<div id="hook"><span class="hk" id="hk1">موقع لمشروب سوداني 🌺</span><span class="hk" id="hk2">بس انزل معاي 👇</span></div>
+<div id="vig"></div>
+<div id="end"><h2>طعم البيت<br><em>في قزازة</em></h2><p>موقع تجريبي من تصميم</p><img src="logo.png"></div>
+<div id="flash"></div><div id="grain"></div>
+</div>
+<script type="module">
+import * as THREE from './lib/three.module.js';
+import { RoomEnvironment } from './lib/RoomEnvironment.js';
+import { RoundedBoxGeometry } from './lib/RoundedBoxGeometry.js';
+const $=id=>document.getElementById(id);
+const cl=x=>Math.max(0,Math.min(1,x)), seg=(t,a,b)=>cl((t-a)/(b-a)), lerp=(a,b,k)=>a+(b-a)*k;
+const eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, spr=x=>x<=0?0:x>=1?1:1-Math.exp(-6.5*x)*Math.cos(8.5*x)*(1-x);
+// deterministic random
+let _s=7; const rnd=()=>{_s=(_s*16807)%2147483647;return (_s-1)/2147483646;};
+
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,preserveDrawingBuffer:true});
+renderer.setPixelRatio(2); renderer.setSize(540,960); renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+$('stage').prepend(renderer.domElement);
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x070304);
+const bgCan=document.createElement('canvas');bgCan.width=512;bgCan.height=1024;const bgc=bgCan.getContext('2d');const bg=bgc.createRadialGradient(256,560,10,256,560,520);bg.addColorStop(0,'#6a0e20');bg.addColorStop(0.35,'#2a070f');bg.addColorStop(1,'#070304');bgc.fillStyle=bg;bgc.fillRect(0,0,512,1024);
+const bgTex=new THREE.CanvasTexture(bgCan);bgTex.colorSpace=THREE.SRGBColorSpace;
+const pmrem=new THREE.PMREMGenerator(renderer);
+scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
+scene.environmentIntensity=0.55;
+const cam=new THREE.PerspectiveCamera(32,540/960,0.1,100);
+
+// lights
+const key=new THREE.SpotLight(0xffd2a8,60,30,0.5,0.6); key.position.set(-4,7,-3); scene.add(key); key.target.position.set(0,1.5,0); scene.add(key.target);
+const rim=new THREE.SpotLight(0xff3355,80,30,0.55,0.7); rim.position.set(4,5,-4); scene.add(rim); rim.target.position.set(0,1.5,0); scene.add(rim.target);
+const fill=new THREE.PointLight(0xffe7d6,6,20); fill.position.set(2,3,6); scene.add(fill);
+const glow=new THREE.PointLight(0xff2244,14,8); glow.position.set(0,1.6,-1.6); scene.add(glow);
+
+// floor
+const floorMat=new THREE.MeshLambertMaterial({color:0x0c0506});
+const bgPlane=new THREE.Mesh(new THREE.PlaneGeometry(26,52),new THREE.MeshBasicMaterial({map:bgTex,depthWrite:false}));bgPlane.position.set(0,6,-9);scene.add(bgPlane);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(30,64),floorMat); floor.rotation.x=-Math.PI/2; scene.add(floor);
+// contact shadow
+const shCan=document.createElement('canvas');shCan.width=shCan.height=128;const sc=shCan.getContext('2d');const gr=sc.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(0,0,0,0.85)');gr.addColorStop(1,'rgba(0,0,0,0)');sc.fillStyle=gr;sc.fillRect(0,0,128,128);
+const shTex=new THREE.CanvasTexture(shCan);
+const mkShadow=(r)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(r,r),new THREE.MeshBasicMaterial({map:shTex,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.y=0.005;scene.add(m);return m;};
+
+// ---- glass
+const R=1.15, H=3.5;
+const glassMat=new THREE.MeshPhysicalMaterial({color:0xffffff,transmission:1,thickness:0.25,roughness:0.03,ior:1.5,metalness:0,envMapIntensity:1.4,clearcoat:1,clearcoatRoughness:0.02,side:THREE.DoubleSide,transparent:true,depthWrite:false});
+const prof=[];prof.push(new THREE.Vector2(0,0));prof.push(new THREE.Vector2(R*0.92,0));prof.push(new THREE.Vector2(R*0.98,0.08));prof.push(new THREE.Vector2(R,0.3));prof.push(new THREE.Vector2(R*1.04,H));prof.push(new THREE.Vector2(R*1.04-0.06,H));prof.push(new THREE.Vector2(R-0.06,0.35));prof.push(new THREE.Vector2(R*0.85-0.06,0.28));prof.push(new THREE.Vector2(0,0.28));
+const glassG=new THREE.Group(); scene.add(glassG);
+const glass=new THREE.Mesh(new THREE.LatheGeometry(prof,96),glassMat); glassG.add(glass);
+const liqMat=new THREE.MeshPhysicalMaterial({color:0x8a0620,emissive:0x6a0414,emissiveIntensity:0.6,roughness:0.05,metalness:0,envMapIntensity:1.3,clearcoat:1,clearcoatRoughness:0.03,sheen:0.4,sheenColor:new THREE.Color(0xff3355)});
+const liq=new THREE.Mesh(new THREE.CylinderGeometry(1,1,1,96,1),liqMat); glassG.add(liq);
+const surf=new THREE.Mesh(new THREE.CircleGeometry(1,96),new THREE.MeshPhysicalMaterial({color:0xd41a3c,roughness:0.02,transmission:0.3,thickness:0.5,envMapIntensity:2,clearcoat:1})); surf.rotation.x=-Math.PI/2; glassG.add(surf);
+const glassSh=mkShadow(4.2);
+// droplets on glass
+const dropMat=new THREE.MeshPhysicalMaterial({color:0xffffff,transmission:1,roughness:0.02,ior:1.33,thickness:0.05,envMapIntensity:2,transparent:true});
+const NDROP=140; const drops=new THREE.InstancedMesh(new THREE.SphereGeometry(1,12,8),dropMat,NDROP); glassG.add(drops);
+const dropData=[...Array(NDROP)].map(()=>({a:rnd()*Math.PI*2,y:0.5+rnd()*(H-0.8),s:0.018+rnd()*0.035}));
+const dm=new THREE.Matrix4();
+function setDrops(k,radius,ofs=0){dropData.forEach((d,i)=>{const s=d.s*k;const rr=radius(d.y)+s*0.4;dm.makeScale(s,s*1.25,s*0.6);dm.setPosition(Math.sin(d.a)*rr,d.y+ofs,Math.cos(d.a)*rr);const r=new THREE.Matrix4().makeRotationY(d.a);dm.multiply(r);drops.setMatrixAt(i,dm);});drops.instanceMatrix.needsUpdate=true;}
+// ---- ice
+const iceMat=new THREE.MeshPhysicalMaterial({color:0xf4fbff,transmission:1,thickness:0.6,roughness:0.12,ior:1.31,envMapIntensity:1.6,clearcoat:0.5,transparent:true});
+const ices=[0,1,2].map(i=>{const m=new THREE.Mesh(new RoundedBoxGeometry(0.62,0.62,0.62,4,0.12),iceMat);glassG.add(m);return m;});
+// ---- petals / flowers
+function petalGeo(len=0.7,wid=0.45){const s=new THREE.Shape();s.moveTo(0,0);s.bezierCurveTo(wid*0.6,len*0.15,wid,len*0.55,wid*0.35,len*0.95);s.bezierCurveTo(wid*0.15,len*1.05,-wid*0.15,len*1.05,-wid*0.35,len*0.95);s.bezierCurveTo(-wid,len*0.55,-wid*0.6,len*0.15,0,0);
+ const g=new THREE.ShapeGeometry(s,24);const p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);p.setZ(i,0.18*Math.pow(y/len,2)+0.12*x*x);}g.computeVertexNormals();return g;}
+const petalMat=new THREE.MeshPhysicalMaterial({color:0x8a0f22,roughness:0.55,sheen:1,sheenColor:new THREE.Color(0xff4466),sheenRoughness:0.5,side:THREE.DoubleSide,clearcoat:0.3,clearcoatRoughness:0.6,envMapIntensity:0.8});
+const petalDry=new THREE.MeshPhysicalMaterial({color:0x7a0a1c,roughness:0.75,sheen:0.6,sheenColor:new THREE.Color(0xc02040),side:THREE.DoubleSide,envMapIntensity:0.6});
+function flower(dry,scale=1){const g=new THREE.Group();const pg=petalGeo();for(let i=0;i<5;i++){const m=new THREE.Mesh(pg,dry?petalDry:petalMat);m.rotation.z=i*Math.PI*2/5;m.rotation.x=dry?-0.9:-0.5;const w=new THREE.Group();w.rotation.z=i*Math.PI*2/5;const mm=new THREE.Mesh(pg,dry?petalDry:petalMat);mm.rotation.x=dry?-1.0:-0.55;w.add(mm);g.add(w);}
+ const c=new THREE.Mesh(new THREE.SphereGeometry(0.12,16,12),new THREE.MeshStandardMaterial({color:0x3a0408,roughness:0.6}));g.add(c);g.scale.setScalar(scale);return g;}
+const heroFlower=flower(true,1.0); scene.add(heroFlower);
+const fallers=[...Array(6)].map((_,i)=>{const f=flower(true,0.42+rnd()*0.18);scene.add(f);return {f,x:(rnd()-0.5)*1.1,z:(rnd()-0.5)*0.8,t0:3.3+i*0.42,rx:rnd()*6,ry:rnd()*6};});
+// ---- splash particles
+const splMat=new THREE.MeshPhysicalMaterial({color:0xd0183a,transmission:0.4,roughness:0.05,thickness:0.2,envMapIntensity:1.6,clearcoat:1});
+const NS=70; const spl=new THREE.InstancedMesh(new THREE.SphereGeometry(1,10,8),splMat,NS); scene.add(spl);
+const splData=[...Array(NS)].map((_,i)=>({burst:i%3,a:rnd()*Math.PI*2,v:1.2+rnd()*2.2,up:2.5+rnd()*3,s:0.03+rnd()*0.05}));
+// ---- bottle
+const bottleG=new THREE.Group(); scene.add(bottleG);
+const bp=[[0,0],[0.95,0],[1.02,0.12],[1.05,0.5],[1.05,2.6],[0.98,3.05],[0.62,3.45],[0.38,3.75],[0.36,4.35],[0.4,4.4],[0.4,4.6],[0,4.6]].map(([x,y])=>new THREE.Vector2(x,y));
+const bottle=new THREE.Mesh(new THREE.LatheGeometry(bp,96),new THREE.MeshPhysicalMaterial({color:0xffffff,transmission:1,thickness:0.3,roughness:0.03,ior:1.5,envMapIntensity:1.4,clearcoat:1,transparent:true})); bottleG.add(bottle);
+const bl=[[0,0.08],[0.96,0.08],[0.99,0.5],[0.99,2.6],[0.92,3.0],[0.58,3.38],[0.34,3.65],[0,3.65]].map(([x,y])=>new THREE.Vector2(x,y));
+const bliq=new THREE.Mesh(new THREE.LatheGeometry(bl,96),liqMat); bottleG.add(bliq);
+const cap=new THREE.Mesh(new THREE.CylinderGeometry(0.43,0.43,0.42,48),new THREE.MeshPhysicalMaterial({color:0xc9a35b,metalness:1,roughness:0.25})); cap.position.y=4.62; bottleG.add(cap);
+const band=new THREE.Mesh(new THREE.CylinderGeometry(1.062,1.062,0.9,96,1,true),new THREE.MeshPhysicalMaterial({color:0xf4c9a4,metalness:0.6,roughness:0.35,side:THREE.DoubleSide,transparent:true,opacity:0.95})); band.position.y=1.55; bottleG.add(band);
+const bottleSh=mkShadow(4.0);
+// ---- ingredients orbit
+const lemonCan=document.createElement('canvas');lemonCan.width=lemonCan.height=256;const lc=lemonCan.getContext('2d');lc.fillStyle='#f3d23a';lc.beginPath();lc.arc(128,128,126,0,7);lc.fill();lc.fillStyle='#fff6c8';lc.beginPath();lc.arc(128,128,110,0,7);lc.fill();
+for(let i=0;i<10;i++){lc.fillStyle='#f7de5a';lc.beginPath();lc.moveTo(128,128);lc.arc(128,128,100,i*0.628+0.05,(i+1)*0.628-0.05);lc.closePath();lc.fill();}lc.fillStyle='#fff6c8';lc.beginPath();lc.arc(128,128,12,0,7);lc.fill();
+const lemonTex=new THREE.CanvasTexture(lemonCan);lemonTex.colorSpace=THREE.SRGBColorSpace;
+const lemonMat=[new THREE.MeshPhysicalMaterial({color:0xf0c823,roughness:0.5}),new THREE.MeshPhysicalMaterial({map:lemonTex,roughness:0.3,transmission:0.25,thickness:0.1,clearcoat:1}),new THREE.MeshPhysicalMaterial({map:lemonTex,roughness:0.3,clearcoat:1})];
+function leafGeo(){const s=new THREE.Shape();s.moveTo(0,0);s.bezierCurveTo(0.35,0.2,0.35,0.7,0,1.0);s.bezierCurveTo(-0.35,0.7,-0.35,0.2,0,0);const g=new THREE.ShapeGeometry(s,20);const p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i);p.setZ(i,0.25*x*x);}g.computeVertexNormals();return g;}
+const mintMat=new THREE.MeshPhysicalMaterial({color:0x2e8a3a,roughness:0.45,sheen:0.6,sheenColor:new THREE.Color(0x9cff9c),side:THREE.DoubleSide,clearcoat:0.5});
+const orb=[];
+const mkOrb=(obj,r,y,ph,sp)=>{scene.add(obj);orb.push({obj,r,y,ph,sp});};
+mkOrb(flower(true,0.55),2.2,3.6,0.2,1);mkOrb(flower(false,0.5),2.0,1.2,2.4,1);mkOrb(flower(true,0.45),2.4,2.3,4.3,1);
+for(let i=0;i<3;i++){const l=new THREE.Mesh(new THREE.CylinderGeometry(0.5,0.5,0.09,48),lemonMat);mkOrb(l,2.3,0.9+i*1.3,1.2+i*2.1,0.9);}
+for(let i=0;i<3;i++){const g=new THREE.Group();const m=new THREE.Mesh(leafGeo(),mintMat);m.scale.setScalar(0.7);g.add(m);mkOrb(g,1.9,1.7+i*1.1,3.2+i*2.0,1.1);}
+for(let i=0;i<3;i++){const m=new THREE.Mesh(new RoundedBoxGeometry(0.5,0.5,0.5,4,0.1),iceMat);mkOrb(m,2.1,2.8-i*1.2,0.7+i*2.2,0.8);}
+
+// ---- timeline
+const TOTAL=18.0; window.TOTAL=TOTAL;
+const KEYS=[ // t, cam pos(x,y,z), target(x,y,z)
+ [0,  0,7.4,8.0, 0,6.0,0],
+ [2.6,0,6.4,9.5, 0,5.0,0],
+ [3.6,0,3.7,12.8, 0,2.95,0],
+ [7.8,0,3.4,11.0, 0,2.75,0],
+ [8.8,2.2,3.9,12.8, 0.5,2.9,0],
+ [11.6,-3.2,4.3,12.6, 0,3.05,0],
+ [12.4,0,3.9,12.6, 0,3.05,0],
+ [15.2,0,3.7,11.2, 0,3.0,0],
+ [18,0,3.7,10.9, 0,3.0,0]];
+function camAt(t){let i=0;while(i<KEYS.length-2&&t>KEYS[i+1][0])i++;const a=KEYS[i],b=KEYS[i+1];const k=eio(seg(t,a[0],b[0]));return a.slice(1).map((v,j)=>lerp(v,b[j+1],k));}
+const tmp=new THREE.Vector3();
+window.render=function(t){
+ const c=camAt(t); cam.position.set(c[0],c[1],c[2]); cam.lookAt(c[3],c[4],c[5]);
+ // glass group: center until 8.4 then slides left & out
+ const gOut=eio(seg(t,8.4,9.6)); glassG.position.set(lerp(0,-3.4,gOut),0,lerp(0,-1.5,gOut)); glassG.visible=gOut<0.999; glassSh.position.x=glassG.position.x; glassSh.position.z=glassG.position.z; glassSh.material.opacity=1-gOut;
+ glassG.rotation.y=t*0.05;
+ // liquid pour 4.2..7.4
+ const lvl=eio(seg(t,4.3,7.2)); const lh=Math.max(0.001,(H-0.75)*lvl);
+ const wob=Math.sin(t*9)*0.04*Math.sin(seg(t,4.3,8)*Math.PI);
+ liq.scale.set(R-0.09,lh,R-0.09); liq.position.y=0.29+lh/2; liq.visible=lvl>0.002;
+ surf.scale.setScalar(R-0.085); surf.position.y=0.29+lh+0.001; surf.rotation.z=wob; surf.rotation.y=wob; surf.visible=lvl>0.002;
+ setDrops(eo(seg(t,6.4,7.6)),y=>R+0.02+0.04*y/H);
+ // ice drop at 5.2, 5.6, 6.0
+ ices.forEach((m,i)=>{const t0=5.15+i*0.38;const k=seg(t,t0,t0+0.55);const restY=0.29+lh-0.12-i*0.18;const startY=6.5+i*0.5;
+  const fallY=lerp(startY,restY,Math.pow(k,2));const bob=k>=1?Math.sin((t-t0)*3+i)*0.03:0;
+  m.position.set([-0.35,0.38,0.05][i],k<1?fallY:restY+bob,[0.2,-0.15,-0.35][i]); m.rotation.set(t*0.6+i,t*0.4+i*2,i); m.visible=t>t0-0.05;});
+ // hero flower: hovers & falls 0..3.6
+ const hf=seg(t,0.3,3.8); heroFlower.position.set(Math.sin(t*1.3)*0.2,lerp(6.4,3.3,eio(hf))-(t>3?Math.pow(seg(t,3,4.2),2)*4:0),0.4); heroFlower.rotation.set(-1.1+Math.sin(t)*0.3,t*0.7,Math.sin(t*0.8)*0.4); heroFlower.visible=t<4.3;
+ fallers.forEach(o=>{const k=seg(t,o.t0,o.t0+1.4);o.f.visible=k>0&&k<1&&t<8.6;o.f.position.set(o.x+Math.sin(k*6+o.rx)*0.25,lerp(6.2,0.35+lh*0.6,Math.pow(k,1.6)),o.z);o.f.rotation.set(o.rx+k*5,o.ry+k*3,k*2);});
+ // splash bursts at ice impacts
+ const bursts=[5.15+0.55,5.53+0.55,5.91+0.55];
+ splData.forEach((d,i)=>{const t0=bursts[d.burst];const u=t-t0;if(u<0||u>0.9){dm.makeScale(0,0,0);spl.setMatrixAt(i,dm);return;}
+  const y0=0.29+lh;const x=Math.cos(d.a)*d.v*u*0.5,z=Math.sin(d.a)*d.v*u*0.5,y=y0+d.up*u-4.9*u*u;const s=d.s*(1-u/0.9);dm.makeScale(s,s*1.3,s);dm.setPosition(x+glassG.position.x,y,z);spl.setMatrixAt(i,dm);});
+ spl.instanceMatrix.needsUpdate=true;
+ // bottle enters 8.6..9.8, rotates
+ const bIn=eio(seg(t,8.6,9.9)); bottleG.position.set(lerp(3.6,0,bIn),0,lerp(-1.2,0,bIn)); bottleG.visible=bIn>0.001; bottleSh.position.x=bottleG.position.x; bottleSh.material.opacity=bIn;
+ bottleG.rotation.y=t*0.55;
+ // orbiting ingredients 9.2..12.6
+ const oIn=eio(seg(t,9.2,10.2)), oOut=eio(seg(t,12.2,12.9));
+ orb.forEach((o,i)=>{const a=o.ph+t*0.55*o.sp;const r=o.r*lerp(0.2,1,oIn)*(1+oOut*1.5);o.obj.position.set(Math.cos(a)*r+bottleG.position.x,o.y+Math.sin(t*1.2+i)*0.15+oOut*1.5,Math.sin(a)*r*0.8);o.obj.rotation.set(t*0.7+i,t*0.5+i*1.3,t*0.3);o.obj.visible=oIn>0.01&&oOut<0.99;o.obj.scale.setScalar((o.obj.userData.s||(o.obj.userData.s=o.obj.scale.x))*lerp(0.2,1,oIn));});
+ renderer.render(scene,cam);
+ // labels track orbit items (project)
+ const labs=[['l1',0],['l3',3],['l2',6],['l4',9]];
+ labs.forEach(([id,idx],i)=>{const o=orb[idx].obj;tmp.copy(o.position).project(cam);const x=(tmp.x*0.5+0.5)*540,y=(-tmp.y*0.5+0.5)*960;const e=$(id);const k=eo(seg(t,9.8+i*0.3,10.3+i*0.3))*(1-seg(t,12.0,12.4));e.style.opacity=k*(tmp.z<1?1:0);e.style.left=Math.min(400,Math.max(10,x-20))+'px';e.style.top=(y-50)+'px';});
+ // text overlays
+ const show=(id,a,b)=>{const k=eo(seg(t,a,a+0.6)),o=seg(t,b-0.4,b);$(id).style.opacity=k*(1-o);$(id).style.transform=`translateY(${(1-k)*30-o*20}px)`;};
+ show('t1',4.4,8.6); show('t2',9.4,12.3); show('t3',12.6,15.6);
+ const sz=spr(seg(t,13.0,13.6));$('sizes').style.opacity=cl(seg(t,13.0,13.2))*(1-seg(t,16.6,16.9));$('sizes').style.transform=`translateY(${(1-sz)*40}px)`;
+ const on=t<14.0?1:t<14.8?2:t<15.6?0:1;[...$('sizes').children].forEach((d,i)=>d.className=i===on?'on':'');
+ bottleG.scale.setScalar([0.78,1,1.14][on]*(t>13?1:1)); 
+ const ok=spr(seg(t,15.0,15.6));$('order').style.opacity=cl(seg(t,15.0,15.15))*(1-seg(t,16.6,16.9));$('order').style.transform=`translateY(${(1-ok)*60}px) scale(${1+0.03*Math.sin(t*5)*seg(t,15.6,15.8)})`;
+ $('prog').querySelector('b').style.transform=`scaleY(${seg(t,1.6,16.5)})`;
+ // hook
+ const h1=spr(seg(t,0.2,0.7)),hO=seg(t,2.6,3.0);$('hk1').style.opacity=cl(seg(t,.2,.3))*(1-hO);$('hk1').style.transform=`scale(${lerp(.6,1,h1)})`;
+ const h2=spr(seg(t,1.3,1.8));$('hk2').style.opacity=cl(seg(t,1.3,1.4))*(1-hO);$('hk2').style.transform=`translateY(${(1-h2)*20}px)`;
+ const en=eio(seg(t,16.7,17.2));$('end').style.opacity=en;
+ let fl=0;[[3.6,.18],[8.6,.15]].forEach(([a,v])=>{if(t>=a)fl=Math.max(fl,v*Math.exp(-(t-a)*7));});$('flash').style.opacity=fl;
+};
+window.render(0);
+window.__ready=document.fonts.ready;
+</script></body></html>
