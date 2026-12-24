@@ -1,0 +1,164 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:800px;overflow:hidden;background:#F6F0E4;font-family:'Almarai',sans-serif;color:#2F3318}
+:root{--ol:#626B36;--old:#3E4421;--cr:#F6F0E4;--pk:#E0418B;--rd:#8E1330}
+#page{position:absolute;left:0;top:0;width:1280px}
+section{position:absolute;left:0;width:1280px;height:800px;overflow:hidden}
+nav{position:absolute;top:0;left:0;right:0;height:84px;display:flex;align-items:center;gap:34px;padding:0 48px;z-index:50;background:#F6F0E4cc;backdrop-filter:blur(14px);border-bottom:1px solid #626B3622}
+nav img{height:56px}
+nav .ln{display:flex;gap:28px;font-size:17px;font-weight:700;color:#3E4421}
+nav .ln span.on{color:var(--ol);border-bottom:3px solid var(--ol);padding-bottom:6px}
+nav .cta{margin-right:auto;background:var(--ol);color:#fff;font-weight:800;font-size:16px;padding:13px 24px;border-radius:40px}
+.clip{position:absolute;left:-250px;top:0;width:1280px;height:800px;object-fit:cover}
+/* hero */
+#s1 .fade{position:absolute;inset:0;background:linear-gradient(270deg,#F6F0E4 0%,#F6F0E4f2 26%,#F6F0E400 52%)}
+.ht{position:absolute;right:64px;top:210px;width:520px}
+.k{display:inline-flex;align-items:center;gap:10px;color:var(--ol);font-size:16px;font-weight:800;letter-spacing:.5px}
+.k i{width:28px;height:3px;background:var(--ol);border-radius:2px}
+.ht h1{font-family:'Reem Kufi';font-size:84px;line-height:1.08;color:var(--old);margin-top:16px}
+.ht h1 em{font-style:normal;color:var(--rd)}
+.ht p{font-size:21px;line-height:1.7;color:#55593A;margin-top:18px;font-weight:700}
+.btns{display:flex;gap:14px;margin-top:30px}
+.b1{background:var(--ol);color:#fff;font-weight:800;font-size:18px;padding:17px 30px;border-radius:44px;box-shadow:0 16px 30px #626B3644}
+.b2{border:2px solid var(--ol);color:var(--ol);font-weight:800;font-size:18px;padding:15px 28px;border-radius:44px}
+.ln span{display:inline-block}
+.rv{display:block;overflow:hidden;padding:.2em 4px .1em;margin:-.2em 0 -.1em}
+.rv>span{display:inline-block}
+/* glass */
+#s2{background:var(--cr)}
+#s2 .cw{position:absolute;left:0;top:0;width:800px;height:800px;overflow:hidden}
+#s2 .cw img{position:absolute;left:0;top:0;height:800px;width:auto}
+#s2 .cw::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,#F6F0E4 0%,#F6F0E400 22%)}
+#s2 .gt{position:absolute;right:64px;top:150px;width:430px}
+#s2 h2{font-family:'Reem Kufi';font-size:64px;line-height:1.12;color:var(--old);margin-top:14px}
+#s2 h2 em{font-style:normal;color:var(--rd)}
+#s2 p{font-size:19px;line-height:1.75;color:#55593A;margin-top:14px;font-weight:700}
+.feat{display:flex;gap:12px;margin-top:24px}
+.feat div{flex:1;background:#fff;border-radius:20px;padding:16px 10px;text-align:center;font-size:15px;font-weight:800;color:var(--old);box-shadow:0 10px 24px #3E44210f}
+.feat b{display:block;font-size:26px;margin-bottom:4px}
+#gpouch{position:absolute;right:300px;bottom:-30px;height:330px;filter:drop-shadow(0 30px 40px #3E442144);transform-origin:50% 100%}
+/* products */
+#s3 .h{position:absolute;right:64px;top:130px;width:600px}
+#s3 h2{font-family:'Reem Kufi';font-size:58px;color:var(--old);margin-top:10px;line-height:1.1}
+#track{position:absolute;top:300px;right:64px;display:flex;gap:30px}
+.pc{width:340px;flex:0 0 340px;background:#fff;border-radius:34px;overflow:hidden;box-shadow:0 30px 60px #3E44211f}
+.pc img{width:100%;height:300px;object-fit:cover;display:block}
+.pc .b{padding:20px 24px 24px}
+.pc h3{font-size:23px;font-weight:800;color:var(--old)}
+.pc p{font-size:15px;color:#6B6E50;margin-top:8px;line-height:1.6;font-weight:700}
+/* world */
+#s4{background:radial-gradient(80% 90% at 30% 50%,#4A5128 0%,#2E3317 70%)}
+#s4 .h{position:absolute;right:64px;top:150px;width:470px;color:#fff}
+#s4 .k{color:#D8C99A} #s4 .k i{background:#D8C99A}
+#s4 h2{font-family:'Reem Kufi';font-size:60px;line-height:1.12;margin-top:12px}
+#s4 h2 em{font-style:normal;color:#F2B5CF}
+#s4 p{font-size:19px;line-height:1.7;color:#E4E0C8;margin-top:14px;font-weight:700}
+.stats{display:flex;gap:16px;margin-top:30px}
+.stats div{flex:1;border:1px solid #ffffff2a;border-radius:22px;padding:18px 10px;text-align:center;background:#ffffff0a}
+.stats b{display:block;font-family:'Reem Kufi';font-size:44px;color:#fff}
+.stats span{font-size:15px;color:#D8D3B5;font-weight:700}
+#globe{position:absolute;left:40px;top:110px;width:640px;height:640px}
+/* cta */
+#s5{background:var(--cr)}
+#s5 .c{position:absolute;left:0;right:0;top:200px;text-align:center}
+#s5 h2{font-family:'Reem Kufi';font-size:76px;color:var(--old);line-height:1.1}
+#s5 h2 em{font-style:normal;color:var(--rd)}
+#s5 p{font-size:21px;color:#55593A;margin-top:16px;font-weight:700}
+#wa{display:inline-flex;align-items:center;gap:12px;margin-top:34px;background:#25D366;color:#06301A;font-weight:800;font-size:22px;padding:20px 40px;border-radius:50px;box-shadow:0 18px 40px #25D36655}
+.fl{position:absolute;filter:drop-shadow(0 30px 40px #3E442144)}
+#s5 .foot{position:absolute;bottom:0;left:0;right:0;height:84px;background:var(--old);display:flex;align-items:center;justify-content:space-between;padding:0 48px;color:#D8D3B5;font-size:15px;font-weight:700}
+#s5 .foot img{height:52px}
+</style></head><body>
+<nav><img src="logo.png"><div class="ln"><span class="on" id="n1">الرئيسية</span><span id="n2">منتجاتنا</span><span id="n3">من نحن</span><span id="n4">للشركات</span><span id="n5">تواصل معنا</span></div><div class="cta">اطلب لشركتك</div></nav>
+<div id="page">
+ <section id="s1" style="top:0"><img class="clip" id="c1" src="f1/f001.jpg"><div class="fade"></div>
+  <div class="ht"><div class="k"><i></i>منتجات سودانية طبيعية</div>
+   <h1 id="h1"><span class="rv"><span>أصالة المذاق</span></span><span class="rv"><span><em>السوداني</em></span></span></h1>
+   <p id="p1">من قلب الطبيعة السودانية… إلى بيتك وين ما كنت في العالم.</p>
+   <div class="btns" id="bt1"><div class="b1">تصفّح منتجاتنا</div><div class="b2">تعرّف على أرقيتا</div></div></div>
+ </section>
+ <section id="s2" style="top:800px"><div class="cw"><img id="c2" src="f2/f001.jpg"></div>
+  <div class="gt"><div class="k"><i></i>كركديه أرقيتا</div>
+   <h2 id="h2"><span class="rv"><span>من الزهرة…</span></span><span class="rv"><span><em>للكباية</em> في دقايق</span></span></h2>
+   <p id="p2">أزهار كركديه سودانية فاخرة، بتتقطف وبتتجفف بعناية، عشان اللون العنابي والطعم المنعش يوصلوك زي ما هم.</p>
+   <div class="feat" id="ft2"><div><b>🌿</b>طبيعي 100%</div><div><b>🚫</b>بدون مواد حافظة</div><div><b>📦</b>تغليف محكم</div></div></div>
+  
+ </section>
+ <section id="s3" style="top:1600px">
+  <div class="h"><div class="k"><i></i>سلتنا الغذائية</div><h2>تنوّع فريد<br>من خيرات السودان</h2></div>
+  <div id="track">
+   <div class="pc"><img src="pouches-drinks.jpg"><div class="b"><h3>المشروبات والمستخلصات</h3><p>الكركديه، التبلدي، العرديب، القضيم، والحلو مر</p></div></div>
+   <div class="pc"><img src="pouches-dried.jpg"><div class="b"><h3>الأغذية المجففة</h3><p>اللالوب، الصمغ العربي الهشاب، والنبق</p></div></div>
+   <div class="pc"><img src="pouches-grains.jpg"><div class="b"><h3>الحبوب والمحاصيل</h3><p>الدخن، الكبكبي، والعدسية</p></div></div>
+   <div class="pc"><img src="box-baobab-sweet.jpg"><div class="b"><h3>الحلويات التراثية</h3><p>حلاوة التبلدي، العرديب، والدوم</p></div></div>
+  </div>
+ </section>
+ <section id="s4" style="top:2400px">
+  <svg id="globe" viewBox="0 0 640 640"></svg>
+  <div class="h"><div class="k"><i></i>للشركات ومنافذ البيع</div><h2>من قلب السودان<br><em>لأي مكان</em> في العالم</h2>
+   <p>بنورّد كل المنتجات والمحاصيل لمنافذ البيع والشركات في دول المهجر، بجودة عالية وتغليف جاهز للتجزئة.</p>
+   <div class="stats"><div><b id="st1">0</b><span>منتج</span></div><div><b id="st2">0</b><span>سنوات خبرة</span></div><div><b id="st3">0</b><span>وكلاء</span></div></div></div>
+ </section>
+ <section id="s5" style="top:3200px">
+  <img class="fl" id="fp1" src="pouch.png" style="height:420px;left:70px;top:250px">
+  <img class="fl" id="fp2" src="pouch-jujube.png" style="height:380px;right:70px;top:290px">
+  <div class="c"><h2>طعم السودان<br><em>جاهز يسافر</em></h2><p>اطلب لشركتك أو محلك الآن</p>
+   <div id="wa"><svg width="30" height="30" viewBox="0 0 24 24" fill="#06301A"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>اطلب عبر واتساب</div></div>
+  <div class="foot"><img src="logo.png"><span>أرقيتا الغذائية · منتجات ومحاصيل سودانية طبيعية</span><span>تصوّر تصميم من SarmadaX</span></div>
+ </section>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=x=>Math.max(0,Math.min(1,x)), seg=(t,a,b)=>cl((t-a)/(b-a)), lerp=(a,b,k)=>a+(b-a)*k;
+const eo=x=>1-Math.pow(1-x,3), ess=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, spr=x=>x<=0?0:x>=1?1:1-Math.exp(-6.5*x)*Math.cos(8.5*x)*(1-x);
+const pad=n=>String(n).padStart(3,'0');
+const F1=[...Array(192)].map((_,i)=>{const m=new Image();m.src=`f1/f${pad(i+1)}.jpg`;return m;});
+const F2=[...Array(192)].map((_,i)=>{const m=new Image();m.src=`f2/f${pad(i+1)}.jpg`;return m;});
+window.__ready=Promise.all([...F1,...F2,...document.images].map(m=>m.decode?m.decode().catch(()=>{}):0)).then(()=>document.fonts.ready);
+// globe: dotted sphere + arcs
+(function(){const g=$('globe');const ns='http://www.w3.org/2000/svg';let h='<defs><radialGradient id="gg" cx="40%" cy="35%"><stop offset="0" stop-color="#6B7440"/><stop offset="1" stop-color="#2E3317"/></radialGradient></defs><circle cx="320" cy="320" r="270" fill="url(#gg)" stroke="#D8C99A33" stroke-width="2"/>';
+ h+='<g id="grid" fill="none" stroke="#D8C99A22" stroke-width="1.2"></g><g id="arcs"></g><g id="dots"></g>';g.innerHTML=h;})();
+const DEST=[[150,190],[470,170],[520,330],[430,470],[190,450],[110,320]], SRC=[350,340];
+function globe(t){const gr=$('grid');let s='';const rot=t*18;
+ for(let i=-60;i<=60;i+=30){const r=270*Math.cos(i*Math.PI/180),y=320-270*Math.sin(i*Math.PI/180);s+=`<ellipse cx="320" cy="${y}" rx="${r}" ry="${r*0.18}"/>`;}
+ for(let k=0;k<6;k++){const a=((k*30+rot)%180)*Math.PI/180;const rx=Math.abs(270*Math.cos(a));s+=`<ellipse cx="320" cy="320" rx="${rx}" ry="270"/>`;}
+ gr.innerHTML=s;
+ const p=seg(t,13.3,14.4);let a='',d=`<circle cx="${SRC[0]}" cy="${SRC[1]}" r="10" fill="#F2B5CF"/><circle cx="${SRC[0]}" cy="${SRC[1]}" r="${10+((t*1.5)%1)*24}" fill="none" stroke="#F2B5CF" stroke-width="2" opacity="${1-((t*1.5)%1)}"/><text x="${SRC[0]+16}" y="${SRC[1]+6}" fill="#fff" font-size="20" font-weight="800" font-family="Almarai">السودان</text>`;
+ DEST.forEach((q,i)=>{const k=eo(seg(p,i*0.1,0.45+i*0.1));const mx=(SRC[0]+q[0])/2,my=Math.min(SRC[1],q[1])-110;const L=600;a+=`<path d="M${SRC[0]} ${SRC[1]} Q${mx} ${my} ${q[0]} ${q[1]}" fill="none" stroke="#F2B5CF" stroke-width="3" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-k)}" opacity=".9"/>`;
+  if(k>0.98)d+=`<circle cx="${q[0]}" cy="${q[1]}" r="${7*spr(seg(p,0.45+i*0.1,0.6+i*0.1))}" fill="#fff"/>`;
+  const u=((t*0.6+i*0.17)%1);if(k>=1){const x=(1-u)*(1-u)*SRC[0]+2*(1-u)*u*mx+u*u*q[0],y=(1-u)*(1-u)*SRC[1]+2*(1-u)*u*my+u*u*q[1];d+=`<circle cx="${x}" cy="${y}" r="5" fill="#FFD6E7"/>`;}});
+ $('arcs').innerHTML=a;$('dots').innerHTML=d;}
+// scroll keyframes: [t, y]
+const KEYS=[[0,0],[5.2,0],[6.0,800],[9.8,800],[10.5,1600],[12.6,1600],[13.2,2400],[14.6,2400],[15.2,3200],[16.6,3200]];
+function scrollAt(t){let i=0;while(i<KEYS.length-2&&t>KEYS[i+1][0])i++;const a=KEYS[i],b=KEYS[i+1];return lerp(a[1],b[1],ess(seg(t,a[0],b[0])));}
+function lines(el,t,tin,step=0.12){[...el.querySelectorAll('.rv>span')].forEach((s,i)=>{const k=eo(seg(t,tin+i*step,tin+i*step+0.7));s.style.transform=`translateY(${(1-k)*160}%)`;});}
+const up=(el,t,a,d=40)=>{const k=eo(seg(t,a,a+0.7));el.style.opacity=k;el.style.transform=`translateY(${(1-k)*d}px)`;};
+window.TOTAL=16.6;
+window.render=function(t){
+ const y=scrollAt(t); $('page').style.transform=`translateY(${-y}px)`;
+ // hero scrub
+ const f1=Math.min(191,Math.round(lerp(0,191,seg(t,0.4,5.0)))); $('c1').src=F1[f1].src;
+ $('c1').style.transform=`scale(${1.06-0.06*seg(t,0,5.2)}) translateY(${(y)*0.25}px)`;
+ lines($('h1'),t,0.9); up($('p1'),t,1.4); up($('bt1'),t,1.7);
+ // glass scrub
+ const f2=Math.min(191,Math.round(lerp(0,191,seg(t,6.0,9.6)))); $('c2').src=F2[f2].src;
+ lines($('h2'),t,6.0); up($('p2'),t,6.5); up($('ft2'),t,6.8);
+ 
+ // products track
+ const tp=ess(seg(t,10.3,12.7)); $('track').style.transform=`translateX(${lerp(0,300,tp)}px)`;
+ document.querySelectorAll('.pc').forEach((c,i)=>{const k=eo(seg(t,10.1+i*0.12,10.8+i*0.12));c.style.opacity=k;c.style.transform=`translateY(${(1-k)*80}px)`;});
+ const cols=['#F4E7D1','#86A1BB','#E9C9A2','#65441A'];const ci=Math.min(3,Math.floor(tp*3.999));
+ $('s3').style.background=`linear-gradient(180deg,${['#F6F0E4','#EEF1F4','#F6EADB','#F1E6D6'][ci]},#F6F0E4)`;
+ // world
+ globe(t);
+ [['st1',17],['st2',5],['st3',7]].forEach(([id,n],i)=>{const k=eo(seg(t,13.4+i*0.15,14.2+i*0.15));$(id).textContent=(i===2?'+':'')+Math.round(n*k);});
+ // cta
+ const c5=spr(seg(t,15.0,15.8)); $('fp1').style.transform=`translateY(${(1-c5)*300+Math.sin(t*1.4)*10}px) rotate(${-10+Math.sin(t)*2}deg)`; $('fp2').style.transform=`translateY(${(1-c5)*340+Math.cos(t*1.3)*10}px) rotate(${9+Math.cos(t)*2}deg)`;
+ $('wa').style.transform=`scale(${lerp(.7,1,spr(seg(t,15.3,15.9)))*(1+0.03*Math.sin(t*5)*seg(t,15.9,16.1))})`;
+ // nav active
+ const sec=Math.round(y/800);['n1','n2','n2','n4','n5'].forEach((id,i)=>{});document.querySelectorAll('nav .ln span').forEach((s,i)=>s.className=(i===[0,1,1,3,4][sec])?'on':'');
+};
+render(0);
+</script></body></html>
