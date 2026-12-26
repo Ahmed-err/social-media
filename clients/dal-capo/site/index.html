@@ -1,0 +1,155 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive">
+<title>كابو · نسخة تجريبية من SarmadaX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--nv:#1B2A8C;--rd:#D01F40;--milk:#FFF6F7;--pk:#EFCDD4;--d:'Baloo Bhaijaan 2',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--pk);font-family:'Readex Pro',sans-serif;color:var(--nv);overflow-x:hidden}
+#stage{position:fixed;left:50%;top:50%;width:1280px;height:800px;overflow:hidden;background:var(--pk)}
+#space{height:8200px}
+section{position:absolute;inset:0;will-change:transform}
+section>.in{position:absolute;inset:0;overflow:hidden}
+canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+.edge{position:absolute;left:0;top:-118px;width:100%;height:250px;pointer-events:none;z-index:3}
+/* nav */
+nav{position:absolute;z-index:40;top:22px;left:40px;right:40px;height:76px;border-radius:40px;background:#fff;display:flex;align-items:center;padding:0 14px 0 14px;box-shadow:0 14px 40px #7a203a1f}
+nav img{height:50px;margin:0 16px 0 34px}
+nav button{font:500 17px 'Readex Pro';color:var(--nv);background:none;border:0;padding:12px 17px;border-radius:30px;cursor:pointer;opacity:.75}
+nav button.on{opacity:1;font-weight:600;background:#FBE3E8}
+nav .cta{margin-right:auto;background:var(--nv);color:#fff;opacity:1;font-weight:600;padding:14px 26px}
+button:focus-visible{outline:3px solid var(--rd);outline-offset:3px}
+h1,h2{font-family:var(--d);font-weight:800;line-height:1.02}
+.ln{display:block;overflow:hidden;padding:.12em .06em .16em;margin:-.1em 0 -.14em}.ln>span{display:inline-block}
+p{font-size:22px;line-height:1.7;font-weight:500}
+.col{position:absolute;right:76px;width:440px;z-index:5}
+/* hero */
+#s1 .col{top:226px}#s1 h1{font-size:138px;color:var(--rd)}#s1 h1 .b{color:var(--nv)}
+#s1 p{margin-top:16px}
+.go{font:600 20px 'Readex Pro';color:#fff;background:var(--rd);border:0;border-radius:40px;padding:19px 36px;cursor:pointer;margin-top:26px;box-shadow:0 16px 30px #d01f4040}
+/* taste */
+#s2 .col{top:250px}#s2 h2{font-size:104px}#s2 h2 em{font-style:normal;color:var(--rd)}#s2 p{margin-top:16px}
+.st{position:absolute;z-index:4;left:0;top:0}
+/* products */
+#s3 .bg{position:absolute;inset:0}
+#s3 .col{width:470px;top:0;height:800px;color:#fff}
+.pr{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding-top:60px}
+.pr h2{font-size:92px}.pr p{font-size:24px;margin-top:14px;opacity:.95}
+.pic{position:absolute;left:370px;top:440px;width:0;height:0}
+.pic img{position:absolute;left:0;top:0;max-width:none;transform:translate(-50%,-50%)}
+#blob{position:absolute;left:0;top:70px;width:740px;height:740px}
+#pips{position:absolute;right:76px;bottom:62px;display:flex;gap:12px;z-index:6}#pips i{height:10px;border-radius:9px;background:#fff}
+/* trust */
+#s4 .in{background:var(--nv);color:#fff}
+#s4 .col{top:132px;width:600px}#s4 h2{font-size:72px}
+.f{display:flex;align-items:center;gap:26px;padding:17px 0;border-top:2px solid #ffffff2b}.f:first-of-type{margin-top:22px;border-top:0}
+.f b{font:800 66px/1 var(--d);color:#FFC3CF;width:186px;flex:none;direction:ltr;text-align:right}.f span{font-size:23px;line-height:1.6;font-weight:500}
+#mb{position:absolute;left:40px;top:140px;width:560px;height:620px}#mas{position:absolute;left:176px;top:214px;height:440px;transform-origin:50% 100%}
+/* end */
+#s5 .in{background:radial-gradient(90% 100% at 28% 55%,#FFF1F3 0,#F6CFD8 60%,#EDB5C3 100%)}
+#s5 .col{top:172px;width:560px}#s5 h2{font-size:112px;color:var(--nv)}#s5 h2 em{font-style:normal;color:var(--rd)}#s5 p{margin-top:12px;font-size:25px}
+#bt{position:absolute;left:250px;top:118px;height:640px;filter:drop-shadow(0 40px 34px #8a1f3a55)}
+.sig{position:absolute;right:76px;bottom:34px;font-size:15px;font-weight:500;opacity:.8}
+#tag{position:fixed;z-index:60;left:14px;bottom:12px;font:500 12px 'Readex Pro';color:#fff;background:#1B2A8Cd9;border-radius:20px;padding:6px 14px;pointer-events:none}
+#hint{position:fixed;z-index:60;left:50%;bottom:22px;transform:translateX(-50%);font:600 15px 'Readex Pro';background:#fff;border-radius:30px;padding:10px 20px;box-shadow:0 8px 24px #0002;transition:opacity .5s;pointer-events:none}
+#toast{position:fixed;z-index:70;left:50%;top:118px;transform:translate(-50%,-20px);opacity:0;transition:.35s;background:var(--nv);color:#fff;border-radius:18px;padding:14px 22px;font:500 15px/1.6 'Readex Pro';width:max-content;max-width:88vw;text-align:center;pointer-events:none}
+#load{position:fixed;inset:0;z-index:99;background:var(--milk);display:grid;place-content:center;justify-items:center;gap:22px;transition:opacity .5s}#load img{height:190px}#load div{width:210px;height:8px;border-radius:8px;background:#f4d3da;overflow:hidden}#load i{display:block;height:100%;width:0;background:var(--rd)}
+body.v #tag,body.v #hint,body.v #load{display:none}
+/* phone + upright tablet */
+body.m #hint{left:auto;right:12px;bottom:10px;transform:none;font-size:12px;padding:7px 14px}
+body.m nav{top:12px;left:12px;right:12px;height:60px}body.m nav img{height:38px;margin:0 8px}body.m nav .l{display:none}body.m nav .cta{font-size:14px;padding:11px 17px}
+body.m .col{right:24px;left:24px;width:auto}body.m p{font-size:17px}
+body.m #s1 .in::after,body.m #s2 .in::after{content:"";position:absolute;left:0;right:0;bottom:0;height:330px;background:linear-gradient(0deg,var(--pk) 90%,#EFCDD400)}
+body.m #s1 .col{top:510px}body.m #s1 h1{font-size:72px;line-height:.95}body.m #s1 p{margin-top:6px}body.m .go{font-size:16px;padding:14px 26px;margin-top:14px}
+body.m #s2 .col{top:506px}body.m #s2 h2{font-size:66px}body.m #s2 p{margin-top:8px}
+body.m #s3 .col{width:auto}body.m .pr{justify-content:flex-start;padding-top:512px}body.m .pr h2{font-size:58px}body.m .pr p{font-size:18px;margin-top:8px}
+body.m #blob{width:440px;height:440px;top:74px;left:calc(50% - 220px)}body.m .pic{left:50%;top:294px;zoom:1}body.m #pips{right:24px;bottom:58px}
+body.m #s4 .col{top:362px}body.m #s4 h2{font-size:42px}body.m .f{padding:10px 0;gap:14px}body.m .f:first-of-type{margin-top:8px}body.m .f b{font-size:42px;width:112px}body.m .f span{font-size:15.5px}
+body.m #mb{width:290px;height:300px;top:76px;left:calc(50% - 145px)}body.m #mas{height:210px;top:122px;left:calc(50% - 78px)}
+body.m #s5 .col{top:486px}body.m #s5 h2{font-size:64px}body.m #s5 p{font-size:18px;margin-top:4px}body.m #bt{height:392px;top:88px;left:calc(50% - 72px)}body.m .sig{right:24px;bottom:50px;font-size:12px}
+</style></head><body>
+<div id="stage">
+ <nav><img src="word.png" alt="كابو"><button class="l on" data-t="0">الرئيسية</button><button class="l" data-t="7.2">الطعم</button><button class="l" data-t="9.6">المنتجات</button><button class="l" data-t="14.4">عن كابو</button><button class="cta" data-x>للمحلات والموزعين</button></nav>
+ <section id="s1"><div class="in"><canvas id="c1"></canvas><div class="col"><h1><span class="ln"><span>أحلى</span></span><span class="ln"><span>فراولة</span></span></h1><p>لبن رايب بالفراولة من كابو.<br>250 مل، بارد وجاهز.</p><button class="go" data-t="9.6">شوف المنتجات</button></div></div></section>
+ <section id="s2"><svg class="edge"></svg><div class="in"><canvas id="c2"></canvas><div class="col"><h2><span class="ln"><span>كريمي</span></span><span class="ln"><span><em>من أول رشفة</em></span></span></h2><p>صبّو بارد، وخلي الفراولة تعمل الباقي.</p></div></div><img class="st" src="s-whole.png" alt=""><img class="st" src="s-half.png" alt=""><img class="st" src="s-whole.png" alt=""><img class="st" src="s-half.png" alt=""></section>
+ <section id="s3"><svg class="edge"></svg><div class="in"><div class="bg"></div><div class="bg"></div><div class="bg"></div><div class="bg"></div>
+  <svg id="blob" viewBox="-370 -370 740 740"><path fill="#fff"/></svg>
+  <div class="pic"><img src="rayeb.png" alt="رايب فراولة"><img src="milk.jpg" alt="لبن كامل الدسم"><img src="cream.jpg" alt="قشدة للخفق"><img src="delights.png" alt="ديلايتس"></div>
+  <div class="col"><div class="pr"><h2><span class="ln"><span>رايب</span></span><span class="ln"><span>فراولة</span></span></h2><p>بارد وخفيف، في قزازة 250 مل.</p></div><div class="pr"><h2><span class="ln"><span>لبن كامل</span></span><span class="ln"><span>الدسم</span></span></h2><p>طويل الأجل، لشاي الصباح ولكل البيت.</p></div><div class="pr"><h2><span class="ln"><span>قشدة</span></span><span class="ln"><span>للخفق</span></span></h2><p>للكيك والحلويات الفي البيت.</p></div><div class="pr"><h2><span class="ln"><span>ديلايتس</span></span></h2><p>شوكولاتة، كاسترد، ومهلبية.</p></div></div>
+  <div id="pips"><i></i><i></i><i></i><i></i></div></div></section>
+ <section id="s4"><svg class="edge"></svg><div class="in"><svg id="mb" viewBox="-280 -310 560 620"><path fill="#FFF6F7"/></svg><img id="mas" src="mascot.png" alt=""><div class="col"><h2><span class="ln"><span>طعم بلدنا، من زمان</span></span></h2>
+  <div class="f"><b>1997</b><span>بداية إنتاج الألبان<br>في دال الغذائية</span></div><div class="f"><b>2000</b><span>أول جهة في السودان<br>تنال شهادة الآيزو</span></div><div class="f"><b>❄</b><span>عربات وتلاجات مبرّدة<br>من المصنع لحدي المحل</span></div></div></div></section>
+ <section id="s5"><svg class="edge"></svg><div class="in"><img class="st" src="s-whole.png" alt=""><img class="st" src="s-half.png" alt=""><img id="bt" src="rayeb.png" alt="رايب فراولة كابو"><img class="st" src="s-half.png" alt=""><img class="st" src="s-whole.png" alt=""><div class="col"><h2><span class="ln"><span>طعم وجودة</span></span><span class="ln"><span><em>وثقة</em></span></span></h2><p>أصلو ما بنستغنى عنها.</p><button class="go" data-x>وين تلقى كابو؟</button></div><div class="sig">تصوّر تصميم من SarmadaX</div></div></section>
+</div>
+<div id="space"></div><div id="tag">نسخة تجريبية · تصوّر من SarmadaX</div><div id="hint">اسكرول لتحت ↓</div><div id="toast">دي نسخة تجريبية. الرابط بيتحدد مع كابو.</div>
+<div id="load"><img src="mascot.png" alt=""><div><i></i></div></div>
+<script>
+const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const cl=x=>x<0?0:x>1?1:x,sg=(t,a,b)=>cl((t-a)/(b-a)),mix=(a,b,k)=>a+(b-a)*k,eo=x=>1-(1-x)**4,io=x=>x<.5?8*x**4:1-(-2*x+2)**4/2;
+const back=x=>x<=0?0:x>=1?1:1+2.2*(x-1)**3+1.2*(x-1)**2;
+const N1=130,N2=100,load=(d,n)=>Array.from({length:n},(_,i)=>{const m=new Image;m.src=`${d}/${String(i).padStart(3,'0')}.jpg`;return m});
+const F1=load('f1',N1),F2=load('f2',N2);
+let done=0;[...F1,...F2].forEach(m=>m.addEventListener('load',()=>$('#load i').style.width=++done/(N1+N2)*100+'%'));
+window.TOTAL=16.6;
+let SW=1280,MOB=false,IN=0; // IN: opening clock, so the headline appears without scrolling
+// ---- canvas film: blends neighbouring frames so slow scrubbing stays smooth
+function film(id,F,p,view){const c=$(id),r=c.dpr||1,x=c.getContext('2d'),f=cl(p)*(F.length-1),i=Math.floor(f),k=f-i;const key=(f.toFixed(2)+view+SW);if(c.key===key)return;c.key=key;
+ const [s,ox,oy]=view;x.setTransform(r,0,0,r,0,0);x.imageSmoothingQuality='high';
+ const put=m=>{if(!m||!m.naturalWidth)return;x.drawImage(m,ox,oy,1280*s,720*s);const e=ox+1280*s;if(e<SW)x.drawImage(m,1276,0,4,720,e-1,oy,SW-e+2,720*s);if(ox>0)x.drawImage(m,0,0,4,720,-1,oy,ox+2,720*s)};
+ x.globalAlpha=1;put(F[i]);if(k>.02&&F[i+1]){x.globalAlpha=k;put(F[i+1]);x.globalAlpha=1}}
+// ---- milk shapes
+const wob=(R,a,sd,am)=>{let d='';const n=72,P=[];for(let i=0;i<n;i++){const q=i/n*6.28318,r=1+am*(.5*Math.sin(3*q+a+sd)+.32*Math.sin(5*q-a*1.3+sd*2)+.2*Math.sin(2*q+a*.7));P.push([Math.cos(q)*R[0]*r,Math.sin(q)*R[1]*r])}
+ P.forEach((p,i)=>d+=(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1));return d+'Z'};
+function edge(sv,a,col,k){sv.setAttribute('viewBox',`0 0 ${SW} 250`);const y=x=>58+26*Math.sin(x*.0056+a*1.5)+13*Math.sin(x*.0131-a*2.1),lo=x=>{const u=x*.0105+a*.25;return 142+15*Math.sin(x*.007-a)+46*Math.max(0,Math.sin(u))**5+30*Math.max(0,Math.sin(u*1.7+2))**7};
+ let d='M0 '+y(0);for(let x=0;x<=SW+8;x+=8)d+='L'+x+' '+y(x).toFixed(1);for(let x=SW+8;x>=-8;x-=8)d+='L'+x+' '+(121+(lo(x)-121)*k).toFixed(1);
+ let hi='';for(let x=0;x<=SW+8;x+=8)hi+=(x?'L':'M')+x+' '+(y(x)+13).toFixed(1);
+ sv.innerHTML=`<path d="${d}Z" fill="${col}"/><path d="${hi}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".8"/>`}
+const lines=(el,t,a,out=99)=>$$('.ln>span',el).forEach((s,i)=>{const k=eo(sg(t,a+i*.1,a+.75+i*.1)),o=io(sg(t,out+i*.05,out+.45+i*.05));s.style.transform=`translateY(${(1-k)*135-o*135}%)`});
+const rise=(el,t,a,out=99)=>{const k=eo(sg(t,a,a+.7)),o=sg(t,out,out+.35);el.style.opacity=k*(1-o);el.style.transform=`translateY(${(1-k)*34-o*24}px)`};
+const berry=(el,x,y,s,r,b,o=1)=>{el.style.width=s+'px';el.style.opacity=o;el.style.filter=b?`blur(${b}px)`:'';el.style.transform=`translate(${x-s/2}px,${y-s/2}px) rotate(${r}deg)`};
+const SC=['#s1','#s2','#s3','#s4','#s5'].map($),CUT=[[4.5,5.35],[8.2,9.0],[12.5,13.25],[14.75,15.4]],MILK=['#FFE9ED','#FFF6F7','#FFF6F7','#FFF6F7'];
+const COL=['#E2506C','#2F6FD0','#7A3FA0','#8A3B22'],T3=[8.75,10.0,10.9,11.7,13.6];
+$$('#s3 .bg').forEach((b,i)=>b.style.background=`radial-gradient(80% 95% at 30% 55%,${COL[i]}cc,${COL[i]}),${COL[i]}`);
+const s2b=$$('#s2>.st'),s5b=$$('#s5 .st'),imgs=$$('.pic img'),prs=$$('.pr'),bgs=$$('#s3 .bg'),pips=$$('#pips i'),links=$$('nav .l');
+window.render=function(t,a=t){
+ // section stack: each one is poured over the last with a milk edge
+ SC.forEach((s,i)=>{const kin=i?io(sg(t,...CUT[i-1])):1,kout=i<4?io(sg(t,...CUT[i])):0;s.style.visibility=(kin<=0||kout>=1)?'hidden':'visible';s.style.transform=`translate3d(0,${i?(1-kin)*930:0}px,0) translateY(${-kout*190}px)`;
+  if(i&&kin>0&&kin<1)edge(s.querySelector('.edge'),a+i,MILK[i-1],Math.sin(kin*3.1416));if(i)s.querySelector('.edge').style.display=kin>=1?'none':''});
+ // 1 hero
+ if(t<5.4){film('#c1',F1,sg(t,.15,4.75),MOB?[.7,SW/2-468*.7,0]:[1.1112+.03*(1-eo(sg(t,0,2))),-165,0]);
+  const h=Math.max(t,IN);lines($('#s1 h1'),h,-.25);rise($('#s1 p'),h,.35);rise($('#s1 .go'),h,.55)}
+ // 2 taste
+ if(t>4.4&&t<9.1){film('#c2',F2,sg(t,4.7,8.75),MOB?[.7,SW/2-292*.7,0]:[1.1112,0,0]);
+  lines($('#s2 h2'),t,5.15);rise($('#s2 p'),t,5.6);
+  const u=sg(t,4.9,8.9),X=MOB?[.86,.12,.92,.1]:[.46,.05,.555,.545],K=MOB?.62:1;
+  berry(s2b[0],SW*X[0],mix(-160,760,u)*(MOB?.62:1),170*K,-30+u*150,0);berry(s2b[1],SW*X[1],mix(-420,980,u)*(MOB?.6:1),230*K,40-u*170,5);berry(s2b[2],SW*X[2],mix(-700,1000,u)*(MOB?.6:1),105*K,u*260,1.5);berry(s2b[3],SW*X[3],mix(-560,560,u)*(MOB?.6:1),150*K,-60+u*200,0)}
+ // 3 products
+ if(t>8.1&&t<13.4){$('#blob path').setAttribute('d',wob([300,290],a*1.5,1,.16));
+  for(let i=0;i<4;i++){const A=T3[i],B=T3[i+1],w=i?io(sg(t,A-.12,A+.55)):1;bgs[i].style.clipPath=`circle(${w*1500}px at ${MOB?SW/2:370}px ${MOB?294:440}px)`;
+   const kin=back(sg(t,A,A+.65)),o=i<3?io(sg(t,B-.12,B+.3)):0,H=[[540,330],[430,250],[440,262],[340,232]][i][MOB?1:0],m=imgs[i];m.style.height=H+'px';m.style.mixBlendMode=(i==1||i==2)?'multiply':'';
+   m.style.visibility=(t<A||o>=1)?'hidden':'visible';m.style.opacity=(i==1||i==2)?cl(sg(t,A+.12,A+.4))*(1-cl(o*2)):1;
+   const far=(i==1||i==2)?70:(MOB?420:700);m.style.transform=`translate(-50%,-50%) translateY(${(1-kin)*far-o*(MOB?460:760)*((i==1||i==2)?.1:1)+Math.sin(a*1.6+i)*6}px) rotate(${(1-kin)*22-o*16+(i==0||i==3?Math.sin(a*1.1)*2-4:0)}deg) scale(${mix(.8,1,kin)})`;
+   prs[i].style.visibility=(t<A||t>B+.35)?'hidden':'visible';lines(prs[i].querySelector('h2'),t,A+.05,i<3?B-.22:99);rise(prs[i].querySelector('p'),t,A+.22,i<3?B-.22:99);
+   const on=i<3?sg(t,A-.1,A+.3)*(1-sg(t,B-.1,B+.3)):sg(t,A-.1,A+.3);pips[i].style.width=mix(10,44,on)+'px';pips[i].style.opacity=mix(.45,1,on)}}
+ // 4 trust
+ if(t>12.4&&t<15.5){$('#mb path').setAttribute('d',wob([245,262],a*1.4,3,.14));const k=back(sg(t,12.95,13.6));$('#mas').style.transform=`translateY(${(1-k)*320}px) rotate(${Math.sin(a*4.2)*4*k}deg) scale(${mix(.8,1,k)})`;$('#mas').style.opacity=cl(k*3);
+  lines($('#s4 h2'),t,12.95);$$('.f').forEach((f,i)=>rise(f,t,13.2+i*.16))}
+ // 5 end
+ if(t>14.7){const k=eo(sg(t,14.95,15.9)),b=MOB?SW/2:366,y=MOB?284:436,K=MOB?.56:1;$('#bt').style.transform=`translateY(${(1-k)*260+Math.sin(a*1.5)*7}px) rotate(${mix(14,-5,k)+Math.sin(a*.9)*1.5}deg)`;
+  [[-250,-190,190,-20,0],[240,-245,150,30,2],[-215,205,170,60,0],[232,150,205,-15,0]].forEach((q,i)=>{const w=.35+.65*k;berry(s5b[i],b+q[0]*w*K,y+q[1]*w*K+Math.sin(a*1.3+i*1.7)*11,q[2]*K,q[3]+Math.sin(a+i)*8+(1-k)*90,q[4],cl(k*3))});
+  lines($('#s5 h2'),t,15.1);rise($('#s5 p'),t,15.5);rise($('#s5 .go'),t,15.65)}
+ const n=t<4.9?0:t<8.6?1:t<12.9?2:3;links.forEach((l,i)=>l.classList.toggle('on',i==n));
+};
+let cur=0;const VID=/[?&]v/.test(location.search);if(VID)document.body.classList.add('v');
+function fit(){const a=innerWidth/innerHeight;MOB=a<.9;document.body.classList.toggle('m',MOB);SW=MOB?Math.max(350,Math.min(600,800*a)):Math.max(1160,Math.min(1720,800*a));SW=Math.round(SW);
+ const k=Math.min(innerWidth/SW,innerHeight/800);$('#stage').style.width=SW+'px';$('#stage').style.transform=`translate(-50%,-50%) scale(${k})`;
+ const r=Math.min(2,k*(devicePixelRatio||1));for(const id of['#c1','#c2']){const c=$(id);c.dpr=r;c.width=SW*r;c.height=800*r;c.key=''}
+ render(cur)}
+window.__ready=Promise.all([...F1,...F2,...document.images].map(m=>m.decode().catch(()=>{}))).then(()=>document.fonts.ready);
+fit();
+if(!VID)__ready.then(()=>{fit();addEventListener('resize',fit);$('#load').style.opacity=0;setTimeout(()=>$('#load').remove(),500);
+ const max=()=>document.documentElement.scrollHeight-innerHeight,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let last=performance.now(),amb=0;
+ $$('[data-t]').forEach(b=>b.onclick=()=>scrollTo({top:b.dataset.t/TOTAL*max(),behavior:calm?'auto':'smooth'}));
+ let tm;$$('[data-x]').forEach(b=>b.onclick=()=>{const s=$('#toast').style;s.opacity=1;s.transform='translate(-50%,0)';clearTimeout(tm);tm=setTimeout(()=>{s.opacity=0;s.transform='translate(-50%,-20px)'},2600)});
+ (function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;if(!calm)amb+=dt;IN=calm?9:amb-.3;const g=scrollY/max()*TOTAL;cur=calm?g:cur+(g-cur)*(1-Math.exp(-dt*6));if(Math.abs(g-cur)<.002)cur=g;$('#hint').style.opacity=scrollY>40?0:1;render(cur,cur+amb);requestAnimationFrame(loop)})(last)});
+</script></body></html>
