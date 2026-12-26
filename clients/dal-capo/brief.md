@@ -25,17 +25,19 @@
 4. **الثقة:** أول ISO في السودان · منذ 1997 · مصنع بتقنية Tetra Pak · سلسلة تبريد من المصنع للمحل.
 5. **الختام:** «طعم بلدنا… في كل بيت».
 
-## برومبتات فلو (Veo) – اكتبها بالإنجليزي
-**مهم:** في المقطع 1 و 2 ارفع **صورة حقيقية لعبوة كابو** كـ "Ingredients/Frames" عشان العبوة تطلع زي الحقيقية (مش زي كيس أرقيتا المزيف).
+## برومبتات فلو (Veo) – الهيرو على كرتونة اللبن
+ارفع `web/carton-ref.jpg` في فلو كـ **Ingredients** في المقطع 1 و 2. خلي المقاس **16:9** وطول المقطع **8 ثواني**.
 
-**مقطع 1 – الهيرو (العبوة):**
-> Cinematic product shot of the CAPO yoghurt cup from the reference image, centered on a soft cream studio background. The cup slowly rotates 180 degrees while a smooth ribbon of fresh white milk swirls around it in slow motion, droplets catching soft light. Premium dairy commercial look, shallow depth of field, soft shadows, photorealistic, 8 seconds, static camera, no text, no extra logos.
+**مقطع 1 – الهيرو (الكرتونة):**
+> Premium dairy commercial. The CAPO whole milk carton from the reference image stands centered on a clean soft light-blue studio background. The carton slowly rotates about 30 degrees to show its front design clearly, while a smooth ribbon of fresh white milk rises and swirls elegantly around it in slow motion, with tiny milk droplets sparkling in soft light. Keep the carton design, blue colors, logo and cartoon mascot exactly as in the reference. Photorealistic, shallow depth of field, soft shadow under the carton, static camera, no text overlays, no extra logos, 8 seconds.
 
-**مقطع 2 – اللبن:**
-> Extreme slow motion: fresh white milk pours from above into a clear glass on a light wooden table, forming a perfect crown splash, then the glass fills smoothly. The CAPO milk pack from the reference image stands softly out of focus beside the glass. Bright clean morning light, premium dairy commercial, photorealistic, static camera, no text.
+**مقطع 2 – اللبن في الكباية:**
+> Extreme slow motion premium dairy shot: fresh white milk pours from above into a clear glass on a light wooden breakfast table, forming a beautiful crown splash, then the glass fills smoothly to the top. The CAPO milk carton from the reference image stands slightly out of focus on the right side. Bright clean morning sunlight, blue and white color palette, photorealistic, static camera, no text, 8 seconds.
 
-**مقطع 3 – اللابتوب:** ممكن نستعمل مقطع اللابتوب الأخضر بتاع أرقيتا تاني (التتبع جاهز). لو عايز مشهد مختلف للتنويع:
-> Realistic laptop on a bright modern kitchen counter next to a glass of milk, screen is pure solid chroma green (#00FF00), slow smooth dolly-in toward the laptop, morning sunlight, shallow depth of field, photorealistic, 8 seconds, no people.
+**مقطع 3 – اللابتوب:** بنستعمل لابتوب أرقيتا (التتبع جاهز). لو عايز مشهد جديد يناسب الألبان:
+> Realistic silver laptop on a bright white kitchen counter beside a glass of milk and a small plant, the laptop screen is pure solid chroma green (#00FF00) with no reflections, slow smooth dolly-in toward the laptop, soft morning sunlight, shallow depth of field, photorealistic, no people, 8 seconds.
+
+**نصيحة:** لو فلو غيّر شكل الكرتونة أو اللوقو، أعد التوليد. لازم الكرتونة تطلع زي الحقيقية، لأنو دي النقطة البتبين للعميل إنو شغلنا دقيق.
 
 ## خطة المحتوى «ماذا لو» (بعد موافقة دال فقط)
 1. **الهوك:** «ماذا لو كابو عندها موقع زي ده؟» + لقطة من النتيجة أول 2 ثانية.
