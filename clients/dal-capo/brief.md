@@ -25,19 +25,24 @@
 4. **الثقة:** أول ISO في السودان · منذ 1997 · مصنع بتقنية Tetra Pak · سلسلة تبريد من المصنع للمحل.
 5. **الختام:** «طعم بلدنا… في كل بيت».
 
-## برومبتات فلو (Veo) – الهيرو على كرتونة اللبن
-ارفع `web/carton-ref.jpg` في فلو كـ **Ingredients** في المقطع 1 و 2. خلي المقاس **16:9** وطول المقطع **8 ثواني**.
+## المنتج البطل: لبن رايب فراولة (250 مل)
+بدل كرتونة اللبن. المرجع `web/rayeb-ref.jpg`، والقصة الشفافة `web/rayeb.png` (من بوست كابو الرسلو أحمد).
+الفكرة: «أحلى فراولة» بتتحول لقزازة كابو مع الاسكرول. الألوان: وردي فاتح + أحمر فراولة + كحلي الغطا.
 
-**مقطع 1 – الهيرو (الكرتونة):**
-> Premium dairy commercial. The CAPO whole milk carton from the reference image stands centered on a clean soft light-blue studio background. The carton slowly rotates about 30 degrees to show its front design clearly, while a smooth ribbon of fresh white milk rises and swirls elegantly around it in slow motion, with tiny milk droplets sparkling in soft light. Keep the carton design, blue colors, logo and cartoon mascot exactly as in the reference. Photorealistic, shallow depth of field, soft shadow under the carton, static camera, no text overlays, no extra logos, 8 seconds.
+1. **الهيرو:** القزازة وحولها فراولة ولبن (مقطع 1).
+2. **الطعم:** فراولة بتقع في اللبن (مقطع 2، من غير عبوة).
+3. **المنتجات:** رايب، لبن، قشطة، ديلايتس (صور حقيقية بس).
+4. **الثقة:** منذ 1997 · أول ISO في السودان (2000) · توزيع مبرّد.
+5. **الختام:** القزازة الحقيقية (القصة الشفافة) + نداء للتواصل.
 
-**مقطع 2 – اللبن في الكباية:**
-> Extreme slow motion premium dairy shot: fresh white milk pours from above into a clear glass on a light wooden breakfast table, forming a beautiful crown splash, then the glass fills smoothly to the top. The CAPO milk carton from the reference image stands slightly out of focus on the right side. Bright clean morning sunlight, blue and white color palette, photorealistic, static camera, no text, 8 seconds.
+## برومبتات فلو (16:9، 8 ثواني)
+**مقطع 1 – الهيرو** (ارفع `rayeb-ref.jpg` كـ Ingredients):
+> Premium dairy commercial, photorealistic. The exact bottle from the reference image stands upright in the left third of a wide 16:9 frame, on a seamless soft pale-pink studio background; the right half of the frame stays clean and empty. The bottle always faces the camera and only sways a few degrees, so its front label stays fully visible. Whole and halved fresh strawberries with green leaves burst slowly outward from behind the bottle, and a smooth ribbon of pale pink strawberry milk curls behind it in slow motion. Nothing passes in front of the label. Keep the bottle shape, navy blue cap, logo, mascot and Arabic lettering exactly as in the reference. Soft daylight, gentle shadow, locked-off static camera, one continuous shot, no added text.
 
-**مقطع 3 – اللابتوب:** بنستعمل لابتوب أرقيتا (التتبع جاهز). لو عايز مشهد جديد يناسب الألبان:
-> Realistic silver laptop on a bright white kitchen counter beside a glass of milk and a small plant, the laptop screen is pure solid chroma green (#00FF00) with no reflections, slow smooth dolly-in toward the laptop, soft morning sunlight, shallow depth of field, photorealistic, no people, 8 seconds.
+**مقطع 2 – الطعم** (من غير صورة مرجع):
+> Premium dairy commercial, photorealistic extreme slow motion. A clear glass stands in the left third of a wide 16:9 frame on a seamless soft pale-pink studio background; the right half stays clean and empty. Thick pale pink strawberry milk pours in from above and fills the glass, then two halved fresh strawberries drop in and make a creamy crown splash. Soft daylight, locked-off static camera, one continuous shot. No bottles, no packaging, no labels, no text, no people.
 
-**نصيحة:** لو فلو غيّر شكل الكرتونة أو اللوقو، أعد التوليد. لازم الكرتونة تطلع زي الحقيقية، لأنو دي النقطة البتبين للعميل إنو شغلنا دقيق.
+**مقطع 3 – اللابتوب:** لابتوب أرقيتا جاهز ومتتبع.
 
 ## خطة المحتوى «ماذا لو» (بعد موافقة دال فقط)
 1. **الهوك:** «ماذا لو كابو عندها موقع زي ده؟» + لقطة من النتيجة أول 2 ثانية.
