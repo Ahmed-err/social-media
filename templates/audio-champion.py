@@ -3,7 +3,7 @@
 import sys, wave, numpy as np
 
 SR = 44100
-S = [0, 1.2, 15.4, 32, 36.6]   # hook, drop, site reveal, closing question, total (matches clients/moawia/story)
+S = [0, 1.2, 17.0, 33.6, 38.6]   # hook, drop, site reveal, closing question, total (matches clients/moawia/story)
 PRESS = 0.2
 R = 99
 DUR = S[-1]
@@ -73,8 +73,8 @@ def swish(t0, d=.25, v=.22):
     x = tt(d); fx.put(t0, band(rng.standard_normal(len(x)), 3000, 11000) * np.sin(np.pi * x / d) ** 2, v, .2)
 
 # ---- hook
-soft_impact(.02, .6); pop(.6, 520, .3); soft_impact(1.2, .5)
-for i in range(6): pop(1.25 + i * .24, 560 + i * 60, .14, (-1) ** i * .4)
+soft_impact(.02, .6); pop(1.25, 520, .24); soft_impact(1.9, .5)
+for i in range(6): pop(2.0 + i * .18, 560 + i * 60, .14, (-1) ** i * .4)
 whoosh(2.95, .7, .3, 250, 4500, -.5, .5)
 def pour(t0, d, v):
     x = tt(d); fx.put(t0, band(rng.standard_normal(len(x)), 250, 2600) * (.55 + .45 * np.sin(2 * np.pi * 6 * x) ** 2) * np.clip(x / .3, 0, 1) * np.clip((d - x) / .5, 0, 1), v)
@@ -84,19 +84,20 @@ for i in range(11): tick(5.1 + i * .1, 1500 + i * 60, .08, -.3 + i * .06)
 lock_snap(6.25, .4); swish(6.75, .5, .22); pop(7.5, 640, .22)
 for i in range(18): tick(7.88 + i * .073, 2600 + 240 * (i % 3), .07)
 tick(9.35, 1800, .4); whoosh(9.4, .6, .26, 300, 5000, -.4, .4); soft_impact(9.7, .4)
-for i in range(22): tick(11.6 + 1.0 * (i / 22) ** .8, 2100, .09, -.2)
-for i in range(10): tick(12.62 + i * .06, 1700, .08, .2)
-for i in range(20): tick(13.3 + i * .05, 2300, .08)
-soft_impact(14.5, .55); whoosh(14.75, .75, .34, 200, 5200, -.6, .6); soft_impact(15.42, .7)
+W = lambda t: 11.3 + (t - 11.3) * 4.5 / 2.9
+for i in range(22): tick(W(11.6 + 1.0 * (i / 22) ** .8), 2100, .09, -.2)
+for i in range(10): tick(W(12.62 + i * .06), 1700, .08, .2)
+for i in range(20): tick(W(13.3 + i * .05), 2300, .08)
+soft_impact(16.1, .55); whoosh(16.35, .75, .34, 200, 5200, -.6, .6); soft_impact(17.02, .7)
 # ---- the site
-C = 15.4
+C = 17.0
 for t0 in (4.3, 7.95, 12.0, 14.25): whoosh(C + t0, .85, .18, 200, 2600, .5, -.5); soft_impact(C + t0 + .7, .28)
 pour(C + 4.9, 3.3, .16)
 for i, t0 in enumerate((8.8, 9.4, 10.05, 10.7, 11.35)): pop(C + t0, 600 + i * 70, .28); swish(C + t0 - .2, .35, .12)
 for i in range(6): pop(C + 12.5 + i * .09, 520 + i * 50, .13, (-1) ** i * .3)
 bell(C + 15.0, 1568, .12, 0, 1.6)
 # ---- closing question
-soft_impact(32.1, .45); pop(32.5, 700, .26); pop(33.3, 900, .24); bell(33.35, 2093, .1, .2, 1.8)
+soft_impact(33.7, .45); pop(34.7, 700, .22); pop(36.35, 900, .22); bell(36.4, 2093, .1, .2, 1.8)
 FX = np.stack([fx.L, fx.R], 1)
 FX[:, 0] = reverb(FX[:, 0], 1.6, 3.5, .18, 1); FX[:, 1] = reverb(FX[:, 1], 1.6, 3.5, .18, 2)
 
