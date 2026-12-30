@@ -1,6 +1,6 @@
 # Original score + sound design for the "0.05s test" reel. Everything synthesized here, nothing sampled.
 import sys,wave,numpy as np
-SR=44100;DUR=57.0;N=int(SR*DUR);rng=np.random.default_rng(5);B=.6;G0=8.6
+SR=44100;J=__import__('json').load(open('warp.json'));WT=np.array(J['w']);W=lambda t:float(np.interp(t,np.arange(len(WT))*J['step'],WT));RAW=False;DUR=J['T'];N=int(SR*DUR);rng=np.random.default_rng(5);B=.6;G0=8.6
 tt=lambda d:np.arange(int(d*SR))/SR
 env=lambda x,a,d:np.where(x<a,x/max(a,1e-6),np.exp(-(x-a)/d))
 def band(s,lo,hi):
@@ -10,7 +10,7 @@ nz=lambda n:rng.standard_normal(n)
 class Bus:
     def __init__(s):s.b=np.zeros((2,N))
     def put(s,t,x,v=1,p=0):
-        i=int(t*SR);
+        i=int((t if RAW else W(max(t,0)))*SR)
         if i<0:x=x[-i:];i=0
         n=min(len(x),N-i)
         if n>0:s.b[0,i:i+n]+=x[:n]*v*np.cos((p+1)*np.pi/4);s.b[1,i:i+n]+=x[:n]*v*np.sin((p+1)*np.pi/4)
@@ -33,11 +33,13 @@ def sub(t,m,d,v=.5):
 def felt(t,m,v=.2,p=0,d=1.8):
     x=tt(d);f=hz(m);s=sum(a*np.sin(2*np.pi*f*k*(1+.0004*k*k)*x)*np.exp(-x*(1.6+k*1.3)) for k,a in((1,1),(2,.45),(3,.22),(4,.1),(5,.05)));wet.put(t,s*np.minimum(1,x/.004)+band(nz(len(x)),300,1800)*env(x,.001,.012)*.12,v,p)
 def pad(t,ms,d,v=.05,cut=900):
+    if not RAW:d=W(min(57,t+d))-W(t)
     x=tt(d);e=np.minimum(1,x/1.2)*np.clip((d-x)/1.0,0,1)
     for i,m in enumerate(ms):
         for q in(-1,1):
             f=hz(m)*(1+q*.0035);s=sum(np.sin(2*np.pi*f*k*x+rng.uniform(0,6))/k for k in range(1,8));wet.put(t,band(s,60,cut)*e,v,q*.75)
 def drone(t,m,d,v=.12):
+    d=W(min(57,t+d))-W(t)
     x=tt(d);f=hz(m);s=np.sin(2*np.pi*f*x)+.5*np.sin(2*np.pi*f*1.004*x)+.3*np.sin(4*np.pi*f*x);bass.put(t,s*(.75+.25*np.sin(2*np.pi*.23*x))*np.minimum(1,x/.6)*np.clip((d-x)/.5,0,1),v)
 # ---- effects
 def heart(t,v=.7):
@@ -45,12 +47,14 @@ def heart(t,v=.7):
 def boom(t,v=.9,d=1.1):
     x=tt(3);wet.put(t,np.tanh(1.5*np.sin(2*np.pi*(34*x+5*(1-np.exp(-9*x)))))*env(x,.003,d*.45)+band(nz(len(x)),70,900)*env(x,.002,.16)*.8+band(nz(len(x)),1500,8000)*env(x,.001,.05)*.35,v)
 def whoosh(t,d=.4,v=.3,lo=350,hi=4200,a=-.7,b=.7):
-    x=tt(d);p=x/d;n=band(nz(len(x)),lo,hi)*np.sin(np.pi*p**1.5)**2;i=int(t*SR);m=min(len(n),N-i);pan=np.linspace(a,b,len(n))[:m];fx.b[0,i:i+m]+=n[:m]*v*np.cos((pan+1)*np.pi/4);fx.b[1,i:i+m]+=n[:m]*v*np.sin((pan+1)*np.pi/4)
+    x=tt(d);p=x/d;n=band(nz(len(x)),lo,hi)*np.sin(np.pi*p**1.5)**2;i=int(W(t)*SR);m=min(len(n),N-i);pan=np.linspace(a,b,len(n))[:m];fx.b[0,i:i+m]+=n[:m]*v*np.cos((pan+1)*np.pi/4);fx.b[1,i:i+m]+=n[:m]*v*np.sin((pan+1)*np.pi/4)
 def riser(t0,t1,v=.25,tone=True):
-    d=t1-t0;x=tt(d);p=x/d;s=band(nz(len(x)),1200,9000)*p**2.6
+    d=W(t1)-W(t0);x=tt(d);p=x/d;s=band(nz(len(x)),1200,9000)*p**2.6
     if tone:s=s+.35*np.sin(2*np.pi*np.cumsum(180*2**(p*2.2))/SR)*p**2.4
     wet.put(t0,s*np.clip((d-x)/.012,0,1),v)
-def suck(t,d=.7,v=.4):x=tt(d);fx.put(t-d,band(nz(len(x)),500,9000)*(x/d)**4,v)
+def suck(t,d=.7,v=.4):
+    global RAW
+    x=tt(d);q=W(t)-d;RAW=True;fx.put(q,band(nz(len(x)),500,9000)*(x/d)**4,v);RAW=False
 def tick(t,v=.3,f=2300,p=0):x=tt(.09);fx.put(t,(np.sin(2*np.pi*f*x)+.6*np.sin(2*np.pi*f*1.51*x))*env(x,.0005,.009)+band(nz(len(x)),2500,9000)*env(x,.0004,.004),v,p)
 def shutter(t,v=.6):
     for o,k in((0,1),(.055,.7)):x=tt(.1);fx.put(t+o,band(nz(len(x)),900,9000)*env(x,.0006,.012)+np.sin(2*np.pi*150*x)*env(x,.001,.02)*.7,v*k)
@@ -64,6 +68,8 @@ def buzz(t,v=.2):x=tt(.32);fx.put(t,band(np.sign(np.sin(2*np.pi*98*x))+np.sign(n
 drone(0,26,8.5,.16);drone(15.8,26,10.8,.11);drone(47.7,26,9.3,.15)
 CH=[(38,[50,57,60,65]),(34,[46,53,62,65]),(41,[53,57,60,69]),(36,[48,55,64,67])]
 def groove(a,b,lvl,full):
+    global RAW
+    a,b=W(a),W(b);RAW=True
     k=0;t=a
     while t<b-.01:
         bar=int((t-a)/B/8)%4;r,c=CH[bar];s=k%4
@@ -73,12 +79,13 @@ def groove(a,b,lvl,full):
         for h in(0,.5):hat(t+h*B,(.11 if h else .06)*lvl)
         if full:hat(t+.75*B,.05*lvl)
         for o,l in((0,.42),(.75,.18)):sub(t+o*B,r-(0 if r<37 else 12)+12,l*B*1.5,.34*lvl)
-        for j,o in enumerate((0,.5)):felt(t+o*B,c[(k*2+j*3)%4]+12,(.15 if full else .11)*lvl,(-.45,.45)[j])
+        for j,o in enumerate((0,.5)):felt(t+o*B,c[(k*2+j*3)%4]+12,(.11 if full else .08)*lvl,(-.45,.45)[j])
         k+=1;t=a+k*B
     n=int(round((b-a)/B/8+.49))
     for i in range(n):
         q=a+i*8*B;d=min(8*B,b-q)
         if d>1:pad(q,CH[i%4][1],d+.5,.035*lvl,1100 if full else 700)
+    RAW=False
 groove(8.6,15.8,1,True);groove(17.0,22.4,.6,False);groove(26.6,33.2,.85,True);groove(35,45.2,1.0,True)
 pad(23.1,[50,57,62,65],3.7,.05,900);pad(48.5,[46,53,62,65],4.2,.055,900);pad(52.4,[50,56,62],4.4,.04,700)
 for t,m in((23.4,74),(24.0,69),(24.5,72),(25.05,62),(48.6,70),(49.3,65),(50.5,69),(51.35,74),(51.95,62)):felt(t,m,.3,0,2.6)
@@ -113,7 +120,7 @@ suck(52.4,.6,.35);boom(52.4,.6);[heart(t,.6) for t in(53.0,53.8,55.2,56.0,56.6)]
 # ===== mix
 sc=np.ones(N)
 for a,b in((8.6,15.8),(17,22.4),(26.6,33.2),(35,45.2)):
-    t=a;k=0
+    a,b=W(a),W(b);t=a;k=0
     while t<b-.01:
         if k%2==0:i=int(t*SR);x=tt(.3);sc[i:i+len(x)]*=1-.45*np.exp(-x/.09)
         k+=1;t=a+k*B
