@@ -1,0 +1,141 @@
+<!doctype html><html lang="ar"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Alexandria:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box;margin:0;padding:0}html,body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#fff;font-family:'Alexandria'}
+.s{position:absolute;inset:0;overflow:hidden;visibility:hidden}.w{position:absolute;left:0;top:0;width:2160px;height:3824px;transform-origin:0 0}.w>img{position:absolute;left:0;top:0;width:2160px;height:3824px}
+.scr{position:absolute;overflow:hidden;background:#c9ced6}
+.cap{position:absolute;left:50px;right:50px;text-align:center;direction:rtl;font-family:'Lalezar';line-height:1.12}
+.cap .l{display:flex;justify-content:center;gap:.24em;white-space:nowrap}
+.cap i{font-style:normal;display:inline-block;text-shadow:0 6px 30px #000c,0 3px 5px #000b,0 0 80px #0009;padding:.12em 0}.cap i.e{color:#FFB31A}.cap i.r{color:#FF5140}
+#gr{position:absolute;left:-60px;top:-60px;width:1240px;height:2080px;background:url(grain.png);mix-blend-mode:overlay;opacity:.12}
+#vg{position:absolute;inset:0;background:radial-gradient(75% 62% at 50% 48%,#0000 55%,#0009 100%)}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,#000c 0,#0007 24%,#0000 40%,#0000 60%,#0008 80%,#000d 100%)}
+#lg{position:absolute;left:50%;top:112px;height:40px;transform:translateX(-50%);opacity:.6}
+#src{position:absolute;left:0;right:0;top:172px;text-align:center;font:500 23px 'JetBrains Mono';color:#fffa;text-shadow:0 2px 8px #000}
+/* the bank screen: rebuilt from Figure 1 of the ruling */
+#ui{position:absolute;inset:0;font-family:'JetBrains Mono';color:#1b2430;background:#c9ced6}
+#ui .tb{position:absolute;left:0;top:0;right:0;height:58px;background:#1d3f6e;color:#dfe9f7;font:700 24px/58px 'JetBrains Mono';padding-left:26px}
+#ui .side{position:absolute;top:84px;bottom:30px;width:270px;background:#dde1e7;border:2px solid #9aa4b2}.side u{display:block;height:15px;margin:20px 22px;background:#aeb7c4}
+#tab{position:absolute;left:306px;top:84px;width:800px;background:#fff;border:2px solid #7f8b9b}
+#tab div{position:relative;height:76px;border-top:2px solid #c6cdd7;font:700 34px/74px 'JetBrains Mono';padding-left:28px}
+#tab div:first-child{height:64px;border:0;background:#b9c5d6;font-size:22px;line-height:64px}
+#tab s{text-decoration:none;font:600 27px/74px 'Alexandria';color:#68778a;margin-left:22px;direction:rtl;display:inline-block}
+#tab b{position:absolute;right:52px;top:15px;width:44px;height:44px;border:4px solid #4a5768;background:#fff}
+#tab b svg{position:absolute;left:-6px;top:-14px;width:58px;height:58px;overflow:visible}
+#tab .h{position:absolute;right:16px;top:0;height:64px;padding:0;border:0;font:700 25px/64px 'Alexandria';background:none}
+.hl{position:absolute;inset:0;background:#ff3b2b;opacity:0;pointer-events:none}
+#dlg,#dl2{position:absolute;left:296px;top:210px;width:820px;border-radius:8px;box-shadow:0 40px 90px #000a;transform-origin:50% 50%}
+#dlg{height:380px;background:#eceff3;border:3px solid #1d3f6e}#dlg h1{height:60px;background:#1d3f6e;color:#fff;font:700 25px/60px 'JetBrains Mono';padding-left:24px}#dlg p{font:500 31px/1.5 'JetBrains Mono';padding:34px 36px}
+.bt{position:absolute;height:76px;border-radius:6px;display:grid;place-items:center;font:700 32px 'JetBrains Mono';background:#d3d9e1;border:3px solid #7f8b9b}
+#dl2{top:120px;height:600px;border-radius:34px;background:#fff;text-align:center;direction:rtl;font-family:'Alexandria'}
+#dl2 .bt{border:0;border-radius:22px;font-family:'Alexandria'}
+#cur{position:absolute;left:0;top:0;width:52px;height:66px;filter:drop-shadow(0 5px 7px #0008)}
+#ok{position:absolute;inset:0}#ok g{transform-box:fill-box;transform-origin:center}
+#cnt{position:absolute;left:0;right:0;top:1130px;text-align:center;font:700 124px/1 'JetBrains Mono';letter-spacing:-.07em;color:#fff;text-shadow:0 8px 40px #000,0 0 90px #000}
+#cnt small{display:block;font:700 56px/1.5 'Alexandria';letter-spacing:0;direction:rtl;margin-top:18px;color:#fff}
+#tm{position:absolute;left:190px;width:700px;top:1574px;height:22px;border-radius:20px;background:#fff3;overflow:hidden}#tm i{position:absolute;inset:0;background:#FFB31A;transform-origin:0 50%}
+#bills img{position:absolute;width:420px}
+#cnt:before{content:'';position:absolute;left:-60px;right:-60px;top:-110px;height:430px;background:radial-gradient(50% 50% at 50% 50%,#000d,#0000);z-index:-1}
+</style></head><body>
+<div class="s" id="D"><div class="w" id="dw"><div class="scr" style="left:366px;top:1207px;width:1417px;height:844px"><div id="ui"><div class="tb">LOAN PAYMENT · SETTLEMENT</div><div class="side" style="left:18px" id="sl"></div><div class="side" style="right:18px" id="sr"></div><div id="tab"></div><div id="dim" style="position:absolute;inset:0;background:#0a1420;opacity:0"></div>
+<div id="dlg"><h1>Warning</h1><p>Account used is Wire Account and<br>Funds will be sent out of the bank.<br>Do you want to continue?</p><div class="bt" style="left:140px;bottom:30px;width:230px" id="yes">YES</div><div class="bt" style="right:140px;bottom:30px;width:230px">NO</div></div>
+<div id="dl2"><div id="d2a" style="padding-top:44px;font-weight:700;font-size:40px;color:#26323f">القروش دي حتطلع من البنك</div><div id="d2b" style="font:700 112px/1.25 'JetBrains Mono';letter-spacing:-.07em;color:#D3200F;direction:ltr;margin-top:20px">$894,000,000</div><div id="d2c" style="font-weight:600;font-size:33px;color:#5b6876;margin-top:14px">المطلوب إرساله: 7,800,000 دولار بس</div><div class="bt" id="d2y" style="right:60px;bottom:52px;width:420px;height:108px;font-size:36px">أرسل 894 مليون</div><div class="bt" id="d2n" style="left:60px;bottom:52px;width:250px;height:108px;font-size:36px;background:#eef1f5;color:#26323f">إلغاء</div></div>
+<svg id="cur" viewBox="0 0 26 33"><path d="M2 2v24l6-5 4 10 5-2-4-10h8z" fill="#fff" stroke="#000" stroke-width="2" stroke-linejoin="round"/></svg><div id="lcd" style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,#f002 0 1px,#0f02 1px 2px,#00f2 2px 3px),repeating-linear-gradient(0deg,#0000 0 2px,#0003 2px 3px);opacity:0"></div></div></div><img src="desk.webp"></div><div class="shade"></div><div id="sh2" style="position:absolute;inset:0;background:linear-gradient(180deg,#000d 0,#000a 22%,#0000 42%)"></div><div id="tm"><i></i></div></div>
+<div class="s" id="V"><div class="w" id="vw"><img src="vault.jpg"></div><div id="bills" style="position:absolute;inset:0"></div><div class="shade"></div><div id="cnt"></div></div>
+<div class="s" id="M"><div class="w" id="mw"><img src="mouse.jpg"></div><div class="shade"></div></div>
+<div class="s" id="T"><div class="w" id="tw"><img src="three.jpg" style="filter:brightness(1.45) contrast(1.05)"></div><div class="shade"></div><svg id="ok" width="1080" height="1920"></svg></div>
+<div class="s" id="P"><div class="w" id="pw"><img src="man.jpg"></div><div class="shade"></div></div>
+<div class="s" id="C"><div class="w" id="cw"><img src="court.jpg"></div><div class="shade"></div></div>
+<div id="caps"></div><div id="vg"></div><img id="lg" src="logo2.png"><div id="src">In re Citibank (S.D.N.Y. 2021) · تمثيل للشاشة</div><div id="gr"></div><div id="fl" style="position:absolute;inset:0;background:#fff;opacity:0"></div>
+<script src="warp.js"></script><script>
+const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mx=(a,b,k)=>a+(b-a)*k;
+const io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},out=x=>1-Math.pow(1-cl(x),4),inn=x=>Math.pow(cl(x),3),back=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const seg=(t,a,b)=>cl((t-a)/(b-a));window.TOTAL=WARP.T;
+let RT=0;const wv=t=>{if(t<=0)return t;const i=Math.min(WARP.w.length-2,Math.floor(t/WARP.step)),k=t/WARP.step-i;return mx(WARP.w[i],WARP.w[i+1],Math.min(1,k))},sv=v=>{let a=0,b=WARP.w.length-1;while(b-a>1){const m=a+b>>1;WARP.w[m]<=v?a=m:b=m}return(a+cl((v-WARP.w[a])/(WARP.w[b]-WARP.w[a])))*WARP.step};
+const C=[];function cap(t0,t1,y,lines){const d=document.createElement('div');d.className='cap';d.style.top=y+'px';const W=[];
+ for(const [size,...ws] of lines){const l=document.createElement('div');l.className='l';l.style.fontSize=size+'px';for(const w of ws){const i=document.createElement('i');let[s,a]=w;if(s[0]=='*'){s=s.slice(1);i.className='e'}else if(s[0]=='!'){s=s.slice(1);i.className='r'}i.textContent=s;l.appendChild(i);W.push([i,a])}d.appendChild(l)}$('caps').appendChild(d);C.push({d,t0,t1,W})}
+/* ---------- words ---------- */
+cap(-1,1.28,236,[[150,['المربع',-1],['*الصغير',-1],['ده',-1]]]);
+cap(1.3,3.35,236,[[150,['طيّر',1.3]],[232,['!900',1.5],['!مليون',1.65]],[130,['دولار',1.95]]]);
+cap(3.5,5.2,250,[[190,['*إنت',3.5],['الموظف',3.7]]]);
+cap(5.25,6.75,250,[[118,['ودي',5.25],['نفس',5.4],['الشاشة',5.55]]]);
+cap(6.85,9.15,236,[[112,['المطلوب:',6.85],['أصل',7.3],['الدين',7.45]],[126,['*ما',7.75],['*يطلع',7.9],['من',8.05],['البنك',8.2]]]);
+cap(9.25,11.75,250,[[150,['تأشر',9.25],['على',9.45],['*شنو؟',9.65]]]);
+cap(11.95,13.55,236,[[110,['أكيد',11.95],['*PRINCIPAL',12.1]],[110,['يعني',12.75],['أصل',12.9],['الدين',13.05]]]);
+cap(13.65,15.3,250,[[118,['الموظف',13.65],['عمل',13.85],['*زيك',14.05]],[118,['بالظبط',14.35]]]);
+cap(15.5,17.75,236,[[120,['المعاملة',15.5],['عدّت',15.8]],[140,['على',16.05],['*تلاتة',16.25]]]);
+cap(17.8,19.55,250,[[108,['وكلهم',17.8],['قالو:',18.0]],[180,['*تمام!',18.3]]]);
+cap(19.8,21.15,250,[[150,['النظام',19.8],['*حذّرو',20.0]]]);
+cap(21.2,23.3,236,[[104,['«القروش',21.2],['حتطلع',21.4],['من',21.55],['البنك»',21.65]],[118,['«تواصل؟»',22.2]]]);
+cap(23.4,25.05,236,[[118,['بس',23.4],['ما',23.5],['قال',23.65],['ليهو',23.8]],[170,['!كم!',24.05]]]);
+cap(25.2,26.3,250,[[150,['ضغط…'.replace('…',''),25.2],['*YES',25.45]]]);
+cap(26.55,28.4,236,[[112,['المفروض',26.55],['تطلع',26.75]],[140,['*7.8',27.05],['*مليون',27.25]]]);
+cap(28.5,32.1,236,[[130,['طلعت',28.5],['معاها',28.7]]]);
+cap(32.4,34.4,236,[[108,['كان',32.4],['لازم',32.55],['يأشر',32.7],['على',32.85]],[165,['!تلاتة',33.1]]]);
+cap(34.5,36.8,236,[[130,['!FRONT',34.5],['و',34.75],['!FUND',34.9]],[112,['منو',35.4],['البعرف',35.55],['ديل',35.75],['شنو؟',35.9]]]);
+cap(37.1,39.1,236,[[140,['تاني',37.1],['يوم',37.3],['بس',37.5]],[150,['*عرفو',37.8]]]);
+cap(39.35,43.1,236,[[180,['!نص',39.35],['!مليار',39.55]],[108,['قعدت',40.3],['في',40.5],['المحاكم',40.65]],[150,['*سنتين',41.2]]]);
+cap(43.4,45.05,250,[[118,['دي',43.4],['ما',43.55],['غلطة',43.7],['موظف',43.9]]]);
+cap(45.1,46.9,250,[[150,['دي',45.1],['غلطة',45.25],['*تصميم',45.5]]]);
+cap(47.2,49.9,236,[[130,['1',47.2],['اكتب',47.35],['كلام',47.55]],[130,['*يفهمو',47.85],['*أي',48.05],['*زول',48.2]]]);
+cap(50,52.9,236,[[122,['2',50],['ورّي',50.15],['*الرقم',50.35]],[112,['جوة',50.75],['التحذير',50.9],['نفسو',51.15]]]);
+cap(53,55.9,236,[[128,['3',53],['وزرار',53.15],['الخطر',53.35]],[140,['*خليهو',53.75],['*يخوّف',54.0]]]);
+cap(56.2,58.55,236,[[118,['وإنت؟',56.2],['أشّرت',56.5]],[150,['على',56.75],['*كم',56.95],['مربع؟',57.15]]]);
+cap(58.65,60.9,236,[[120,['قولها',58.65],['*بصراحة',58.9]]]);
+/* ---------- the screen ---------- */
+const R=['COLLAT','COMPINTSF','DEFAULT','DFLFTC','FRONT','FUND','INTEREST','PRINCIPAL'],G={INTEREST:'الفوايد',PRINCIPAL:'أصل الدين'};
+$('tab').innerHTML='<div>COMPONENT<div class="h">يقعد جوة البنك؟</div></div>'+R.map(r=>`<div id="r${r}"><span class="hl"></span>${r}${G[r]?`<s>${G[r]}</s>`:''}<b><svg viewBox="0 0 58 58"><path pathLength="100" d="M10 32L25 46L54 8" fill="none" stroke="#0B7A3B" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="100" stroke-dashoffset="100"/></svg></b></div>`).join('');
+for(const i of['sl','sr'])$(i).innerHTML=Array.from({length:13},(_,k)=>`<u style="width:${90+(k*67)%120}px"></u>`).join('');
+const RY=i=>84+64+i*76+37,CBX=306+800-52-22;// centre of a row's box in screen px
+const tick=(r,k)=>$('r'+r).querySelector('path').setAttribute('stroke-dashoffset',100*(1-cl(k)));
+const hot=(r,o)=>$('r'+r).querySelector('.hl').style.opacity=o;
+const OX=366,OY=1207;// screen -> plate
+const sway=(k=1)=>{const t=RT;return[(Math.sin(t*1.3)*5+Math.sin(t*2.9+1)*2.4)*k,(Math.cos(t*1.1)*6+Math.sin(t*3.3)*2)*k,(Math.sin(t*.9)*.22+Math.sin(t*2.1)*.09)*k]};
+function cam(id,t,x,y,z,k=1,sh=0){const s=sway(k),jx=Math.sin(t*97)*sh,jy=Math.cos(t*83)*sh;z=Math.max(z,.506)*1.012;const hx=552/z,hy=972/z;x=cl(x,hx,2160-hx);y=cl(y,hy,3824-hy);$(id).style.transform=`translate(540px,960px) rotate(${s[2]}deg) translate(${s[0]+jx}px,${s[1]+jy}px) scale(${z}) translate(${-x}px,${-y}px)`}
+const key=(t,K)=>{if(t<=K[0][0])return K[0].slice(1);for(let i=1;i<K.length;i++)if(t<K[i][0]){const a=K[i-1],b=K[i],e=io((t-a[0])/(b[0]-a[0]));return a.slice(1).map((v,j)=>mx(v,b[j+1],e))}return K[K.length-1].slice(1)};
+const ms=[];{let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<13;i++){const b=new Image;b.src=`n${i%2*3}.webp`;$('bills').appendChild(b);ms.push([b,r(),r(),r(),r(),r()])}}
+$('ok').innerHTML=[0,1,2].map(i=>`<g id="k${i}"><circle r="62" fill="#0E8F47"/><path d="M-28 2L-8 22L30 -20" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></g>`).join('');
+const PR=[OX+CBX,OY+RY(7)];
+/* camera on the desk: [t, x, y, zoom] in plate px */
+const DK=[[0,PR[0]-120,PR[1]-60,2.3],[1.0,PR[0]-90,PR[1]-50,2.55],[1.3,PR[0]-90,PR[1]-50,2.7],[3.3,1074,1900,.52],[6.5,1074,1760,.64],[6.95,1074,1512,1.26],[11.75,1074,1510,1.29],[12.35,1110,1512,1.26],[15.35,1120,1508,1.31],[19.6,1074,1520,1.2],[21,1074,1500,1.26],[23.35,1074,1500,1.28],[23.65,1074,1470,1.27],[25.1,1074,1470,1.31],[32.2,1074,1700,1.05],[32.7,1074,1508,1.26],[34.4,1074,1508,1.29],[34.7,1074,1512,1.26],[36.9,1074,1508,1.31],[43.2,1074,1900,.52],[46.9,1074,1800,.6],[47.3,1074,1512,1.26],[49.8,1074,1510,1.29],[50.2,1074,1512,1.26],[52.9,1074,1508,1.29],[53.2,1074,1512,1.26],[55.95,1074,1508,1.31],[56.2,PR[0]-330,PR[1]-90,1.5],[60.9,PR[0]-120,PR[1]-60,2.3]];
+function desk(t){$('sh2').style.opacity=t<2||t>56?1:0;let[x,y,z]=key(t,DK);const imp=[1.0,12.75,48.6].reduce((a,h)=>a+(t>h?6*Math.exp(-(t-h)*16):0),0);
+ if(z>1.1)y-=150/z*0;cam('dw',t,x,y-(z>1.1&&z<2?-0:0),z,z>2?.55:1,imp);$('lcd').style.opacity=cl((z-1.7)*1.1)*.8;
+ for(const r of R){tick(r,0);hot(r,0)}
+ let cx=700,cy=640,dl=0,d2=0,cu=1;
+ const mv=(a,b,p,q)=>{const e=io(seg(t,a,b));cx=mx(p[0],q[0],e);cy=mx(p[1],q[1],e)};
+ if(t<3){mv(.05,.8,[CBX-150,RY(7)+66],[CBX+12,RY(7)+16]);tick('PRINCIPAL',seg(t,1.0,1.16))}
+ else if(t<12){const w=t>9.2?1:0;cx=560+Math.sin(t*2.2)*150*w;cy=430+Math.sin(t*1.5+1)*210*w}
+ else if(t<19){mv(12,12.65,[560+Math.sin(26.4)*150,430+Math.sin(19)*210],[CBX+12,RY(7)+16]);tick('PRINCIPAL',seg(t,12.75,12.95));hot('PRINCIPAL',.16*seg(t,12.75,12.95))}
+ else if(t<26){tick('PRINCIPAL',1);dl=back(seg(t,19.95,20.2));mv(23.6,25,[760,690],[296+255,210+312])}
+ else if(t<42){tick('PRINCIPAL',1);const b=.5+.5*Math.sin((t-33.1)*9),o=seg(t,33.05,33.2);for(const r of['FRONT','FUND'])hot(r,o*(.25+.3*b)*(1-seg(t,36.0,36.3)));cu=0}
+ else if(t<50){tick('PRINCIPAL',1);cu=0}
+ else if(t<56.05){d2=back(seg(t,50.05,50.35));tick('PRINCIPAL',1);cu=0}
+ else{tick('PRINCIPAL',0);mv(57.4,60.2,[CBX-420,RY(4)],[CBX-150,RY(7)+66])}
+ // fix 1: the three coded rows fold into one plain sentence
+ const f=t>43&&t<56.05?io(seg(t,48.0,48.8)):0;R.forEach((r,i)=>{const e=$('r'+r),keep=r=='PRINCIPAL'||r=='INTEREST';e.style.opacity=keep?1:1-f;e.style.transform=keep?`translateY(${-f*76*4.2}px) scale(${1+.0*f})`:`translateX(${-f*120}px)`});
+ const pr=$('rPRINCIPAL');pr.childNodes[1].textContent=f>.5?'':'PRINCIPAL';pr.querySelector('s').textContent=f>.5?'أصل الدين يقعد جوة البنك':'أصل الدين';pr.querySelector('s').style.cssText=f>.5?'font-size:42px;color:#12202e;margin-left:0':'';
+ if(t>48.4&&t<56)tick('PRINCIPAL',seg(t,49,49.2));
+ {const s2=$('rINTEREST').querySelector('s');$('rINTEREST').childNodes[1].textContent=f>.5?'':'INTEREST';s2.textContent=f>.5?'الفوايد تطلع للدائنين':'الفوايد';s2.style.cssText=f>.5?'font-size:42px;color:#12202e;margin-left:0':''}$('tab').style.borderColor=f>.5?'#0B7A3B':'#7f8b9b';
+ $('dim').style.opacity=.45*Math.max(cl(dl),cl(d2));$('dlg').style.visibility=dl>.01?'inherit':'hidden';$('dlg').style.transform=`scale(${.6+.4*dl})`;$('dl2').style.visibility=d2>.01?'inherit':'hidden';$('dl2').style.transform=`scale(${.6+.4*d2})`;
+ const n=back(seg(t,50.6,50.95));$('d2b').style.transform=`scale(${n})`;$('d2b').style.opacity=cl(n*2);$('d2c').style.opacity=seg(t,51.3,51.6);
+ const q=seg(t,53.5,53.75);$('d2y').style.background=q>.5?'#D3200F':'#d3d9e1';$('d2y').style.color=q>.5?'#fff':'#26323f';$('d2y').style.transform=`scale(${1+.14*Math.sin(q*Math.PI)+(t>53.8?.025*Math.sin(t*9):0)})`;$('d2y').style.boxShadow=q>.5?'0 16px 40px #d3200f77':'none';
+ $('yes').style.background=t>24.9?'#b8c6da':'#d3d9e1';
+ $('cur').style.visibility=cu?'inherit':'hidden';$('cur').style.transform=`translate(${cx-4}px,${cy-4}px) scale(${1-.15*Math.max(...[1.0,12.75].map(h=>Math.sin(seg(t,h-.08,h+.14)*Math.PI)))})`;
+ const u=seg(t,9.4,11.7);$('tm').style.opacity=seg(t,9.3,9.45)*(1-seg(t,11.68,11.8));$('tm').firstElementChild.style.transform=`scaleX(${1-u})`}
+function vault(t,a){const[x,y,z]=key(t,[[1.28,1000,1500,.95],[1.7,1000,1650,.62],[3.3,1000,1700,.56],[26.3,1000,1600,.9],[26.8,1000,1750,.54],[28.4,1000,1700,.58],[31.2,1000,1650,.66],[32.3,1000,1600,.72]]);cam('vw',t,x,y,z,1.3,t>28.4&&t<30.7?4:7*Math.exp(-Math.abs(t-1.35)*6));
+ ms.forEach(([b,p,q,r,s,u],i)=>{const v=.35+.5*q,c=((RT-a)*v+p)%1,k=c*c,ang=u*6.283,X=520+Math.cos(ang)*k*980,Y=820+Math.sin(ang)*k*1300,S=.1+k*(1.0+r);b.style.transform=`translate(${X-210}px,${Y-160}px) scale(${S}) rotate(${(s-.5)*200+RT*90*(r-.5)}deg) rotateX(${50*Math.sin(RT*(2+q*2)+i)}deg) rotateY(${45*Math.sin(RT*(1.6+s*2)+i*2)}deg)`;b.style.opacity=cl(c*6)*cl((1-c)*5);b.style.filter=`blur(${Math.max(0,k*7-2)}px)`});
+ const on=t>27.9;$('cnt').style.visibility=on?'inherit':'hidden';if(on){const e=io(seg(t,28.6,30.6)),n=e>=1?894e6:Math.floor(7.8e6+Math.pow(e,2.2)*886.2e6);$('cnt').innerHTML='$'+n.toLocaleString('en-US')+`<small style="opacity:${seg(t,30.7,30.9)}">من قروش البنك نفسو</small>`;const h=t>30.6?1+.16*Math.exp(-(t-30.6)*9):1;$('cnt').style.transform=`scale(${h*back(seg(t,27.9,28.2))})`;$('cnt').style.color=t>30.6?'#FF5140':'#fff'}}
+window.render=v=>{RT=v;const t=sv(v);let on={},flash=0;const show=i=>on[i]=1,hit=(h,a)=>{if(t>=h)flash=Math.max(flash,a*Math.exp(-(t-h)*13))};
+ if(t<1.28||(t>=3.35&&t<15.4)||(t>=19.65&&t<25.12)||(t>=32.25&&t<36.95)||t>=43.25&&t<61.5){show('D');desk(t)}
+ else if(t<3.35||t>=26.35&&t<32.25){show('V');vault(t,t<3.35?1.0:25.9)}
+ else if(t<19.65){show('T');const[x,y,z]=key(t,[[15.4,1500,1700,.9],[15.8,1080,1570,.62],[19.65,1080,1440,.68]]);cam('tw',t,x,y,z);
+  const zz=z*1.012,cxx=cl(x,552/zz,2160-552/zz),cyy=cl(y,972/zz,3824-972/zz);[[715,1180,16.35],[1075,1210,16.75],[1440,1070,17.15]].forEach(([X,Y,a],i)=>{const k=back(seg(t,a,a+.28));$('k'+i).setAttribute('transform',`translate(${540+(X-cxx)*zz} ${960+(Y-cyy)*zz}) scale(${Math.max(.001,k)})`)})}
+ else if(t<26.35){show('M');const[x,y,z]=key(t,[[25.12,1330,1500,.9],[26.0,1290,1560,1.0],[26.35,1290,1600,1.3]]);cam('mw',t,x,y+(12*Math.sin(seg(t,25.5,25.66)*Math.PI)),z,1,10*Math.exp(-Math.abs(t-25.58)*18));hit(25.56,.35)}
+ else if(t<39.2){show('P');const[x,y,z]=key(t,[[36.95,1080,2000,.8],[37.4,1080,1900,.56],[39.2,1080,1950,.64]]);cam('pw',t,x,y,z)}
+ else{show('C');const[x,y,z]=key(t,[[39.2,1080,1500,.85],[39.7,1080,1850,.53],[43.25,1080,2000,.62]]);cam('cw',t,x,y,z);hit(39.35,.3)}
+ if(t<2)hit(1.28,.55);if(t<13.5)hit(12.75,.14);if(t<27)hit(26.35,.5);if(t<32)hit(30.6,.4);if(t<34)hit(33.05,.12);
+ for(const i of'DVMTPC')$(i).style.visibility=on[i]?'visible':'hidden';
+ $('src').style.opacity=t>6.9&&t<37?1:0;$('gr').style.transform=`translate(${(Math.floor(RT*30)*37)%50}px,${(Math.floor(RT*30)*53)%50}px)`;$('fl').style.opacity=flash;
+ for(const c of C){const v=t>=c.t0&&t<c.t1;c.d.style.display=v?'block':'none';if(!v)continue;const o=1-seg(RT,wv(c.t1)-.09,wv(c.t1));c.d.style.opacity=o;c.d.style.transform=`translateY(${-14*(1-o)}px)`;for(const[i,a]of c.W){const k=seg(RT,wv(a),wv(a)+.24),q=back(k);i.style.opacity=a<0?1:cl(k*3);i.style.transform=a<0?'none':`translateY(${(1-q)*46}px) scale(${.72+.28*q})`}}
+};
+window.__ready=(async()=>{await document.fonts.load('100px Lalezar','مخك');await document.fonts.load('700 30px Alexandria','عطر');await document.fonts.load('700 30px "JetBrains Mono"','1');await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode?.().catch(()=>{})));render(0)})();
+</script></body></html>
