@@ -1,0 +1,10 @@
+// draw the glyph masks (white on black) that stone.py carves: hook row, the 23 letters, a name
+const {chromium}=require('playwright'),{hier,mero}=require('./build/mero.js');
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1400,height:2490}});
+const H=i=>String.fromCodePoint(0x10980+i),L=[0,1,2,3,4,5,6,8,9,10,12,14,16,17,18,19,21,22,23,24,26,28,29];
+const css=`<style>@font-face{font-family:MH;src:url(build/mh.woff2)}*{margin:0;box-sizing:border-box}body{width:1400px;height:2490px;background:#000;color:#fff;font-family:MH;direction:ltr;position:relative}div{position:absolute;display:grid;place-items:center}hr{position:absolute;left:90px;right:90px;border:0;height:9px;background:#fff}</style>`;
+const pages={hook:`<hr style="top:760px"><hr style="top:1310px">`+[18,9,29,0,16].map((g,i)=>`<div style="left:${105+i*238}px;top:800px;width:230px;height:470px;font-size:${i==4?185:i==3?265:235}px">${H(g)}</div>`).join('')+[3,24,12,5,17,21].map((g,i)=>`<div style="left:${100+i*205}px;top:1340px;width:200px;height:330px;font-size:190px">${H(g)}</div>`).join('')+[11,20,14,2,22,6].map((g,i)=>`<div style="left:${100+i*205}px;top:420px;width:200px;height:320px;font-size:190px">${H(g)}</div>`).join(''),
+ all:L.map((g,i)=>{const r=Math.floor(i/5),c=i%5,n=r==4?3:5;return`<div style="left:${700-n*125+c*250}px;top:${560+r*290}px;width:250px;height:290px;font-size:${g==16?140:g==18||1?178:0}px">${H(g)}</div>`}).join(''),
+ sudan:`<hr style="top:800px"><hr style="top:1330px">`+[...hier(mero('سودان'))].map((g,i)=>`<div style="left:${110+(3-i)*295}px;top:840px;width:295px;height:450px;font-size:255px">${g}</div>`).join('')};
+for(const[k,h]of Object.entries(pages)){await p.goto('file://'+__dirname+'/names.html');await p.evaluate(x=>{},0);require('fs').writeFileSync(__dirname+'/_t.html',css+h);await p.goto('file://'+__dirname+'/_t.html');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(200);await p.screenshot({path:`img/g_${k}.png`})}
+require('fs').unlinkSync(__dirname+'/_t.html');await b.close()})()
