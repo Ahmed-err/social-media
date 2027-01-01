@@ -1,0 +1,4 @@
+- Flag raised 1 Jan 1956, blue/yellow/green, designed by El-Sirra Makki El-Sufi: Sky News Arabia, ar.wikipedia, mihwer.net.
+- Dartmouth workshop 18 Jun - 17 Aug 1956, "widely considered" the start of AI as a field: IEEE Spectrum. Term coined in the 1955 proposal.
+- IBM 305 RAMAC announced 14 Sep 1956, over a ton, ~5 MB (5 million characters, about 3.75 MB in today's bytes): IBM, Wikipedia, Computer History Museum.
+- All scenes are AI-generated reconstructions, labelled "مشهد تخيّلي". "دايرين آلة بتفكّر" paraphrases the proposal. The 5.2 MB photo size and the chat are illustrations.
