@@ -1,3 +1,4 @@
 - Meroitic: two scripts (hieroglyphic for monuments, cursive for everyday), about 3rd c. BC to 5th c. AD; 23 signs; deciphered by Griffith 1909-1911; language still mostly not understood: Unicode core spec ch. 11, Wikipedia. Encoded in Unicode 6.1, January 2012.
 - Glyphs: Noto Sans Meroitic (SIL OFL). Wall = our own render, labelled "إعادة تصميم". Name spellings are approximate (build/mero.js).
 - The comment names in the phone scene are made up as an example.
+- Pyramids photo: "Archaeological Sites of the Island of Meroe-114973", Ron Van Oers / UNESCO, 2011, CC BY-SA 3.0 IGO (https://creativecommons.org/licenses/by-sa/3.0/igo/deed.en), via Wikimedia Commons; cropped and relit. Credit is on screen and in the caption.
