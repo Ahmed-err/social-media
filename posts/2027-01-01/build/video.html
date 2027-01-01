@@ -40,7 +40,7 @@ let RT=0;const wv=t=>{if(t<=0)return t;const i=Math.min(WARP.w.length-2,Math.flo
 const C=[];function cap(t0,t1,y,lines){const d=document.createElement('div');d.className='cap';d.style.top=y+'px';const W=[];
  for(const [size,...ws] of lines){const l=document.createElement('div');l.className='l';l.style.fontSize=size+'px';for(const w of ws){const i=document.createElement('i');let[s,a]=w;const k={'*':'e','!':'r','^':'b','~':'g'}[s[0]];if(k){s=s.slice(1);i.className=k}i.textContent=s;l.appendChild(i);W.push([i,a])}d.appendChild(l)}$('caps').appendChild(d);C.push({d,t0,t1,W})}
 const LO=1270,HI=226;
-cap(-1,2.0,LO,[[178,['استقلال',-1],['*السودان',-1]],[130,['والذكاء',-1],['الاصطناعي',-1]]]);
+cap(-1,2.0,LO,[[146,['استقلال',-1],['*السودان',-1]],[126,['والذكاء',-1],['الاصطناعي',-1]]]);
 cap(2.1,4.3,1178,[[140,['حصلو',2.1],['في',2.3]],[190,['*نفس',2.5],['*السنة!',2.7]]]);
 cap(4.5,7.9,LO,[[150,['علم',5.6],['السودان',5.75]],[150,['*اترفع',6.1],['في',6.35],['الخرطوم',6.5]]]);
 cap(8.0,8.95,LO+40,[[200,['^أزرق',8.0]],[140,['للنيل',8.3]]]);
