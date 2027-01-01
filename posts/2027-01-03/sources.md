@@ -1,0 +1,5 @@
+- Late fee $91,250, tape "100 years overdue", Super Video, Colonie NY, 1 Jan 2000; fee was zeroed and the customer got a free rental: LA Times 4 Jan 2000, Reuters via IOL, TIME, CNET.
+- Cost: Gartner estimate $300-600bn worldwide (an estimate, not an audited total).
+- 1 Jan 2022: on-premises Exchange 2016/2019 mail stuck in queues; value 2201010001 > int32 max 2147483647: Microsoft Exchange Team blog, The Verge, Ars Technica. Not every Exchange customer was hit.
+- "غالباً مافي زول بيراجعو" is our opinion. Some sites keep the first-publication year on purpose.
+- sarmadax.com footer already uses getFullYear().
