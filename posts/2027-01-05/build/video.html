@@ -100,6 +100,6 @@ window.render=v=>{RT=v;const t=sv(v);let on={},flash=0;const show=i=>on[i]=1,hit
  $('gr').style.transform=`translate(${(Math.floor(RT*30)*37)%50}px,${(Math.floor(RT*30)*53)%50}px)`;$('fl').style.opacity=flash;
  for(const c of C){const v=t>=c.t0&&t<c.t1;c.d.style.display=v?'block':'none';if(!v)continue;const o=c.t1>60?1:1-seg(RT,wv(c.t1)-.09,wv(c.t1));c.d.style.opacity=o;c.d.style.transform=`translateY(${-14*(1-o)}px)`;for(const[i,a]of c.W){const k=seg(RT,wv(a),wv(a)+.24),q=back(k);i.style.opacity=a<0?1:cl(k*3);i.style.transform=a<0?'none':`translateY(${(1-q)*46}px) scale(${.72+.28*q})`}}
 };
-window.LX=930;window.LY=1190;window.LZ=.84;window.OX=2000;window.OY=2000;window.OZ=.5;
+window.LX=930;window.LY=1190;window.LZ=.84;window.OX=975;window.OY=860;window.OZ=1.12;
 window.__ready=(async()=>{for(const[f,s]of[['100px Lalezar','مخك'],['700 30px Alexandria','عطر'],['700 30px "JetBrains Mono"','1'],['700 90px "Aref Ruqaa"','الصوفي']])await document.fonts.load(f,s);await document.fonts.ready;await Promise.all([...document.images,...FS].map(i=>i.decode?.().catch(()=>{})));render(0)})();
 </script></body></html>
